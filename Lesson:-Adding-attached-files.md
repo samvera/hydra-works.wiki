@@ -6,7 +6,7 @@
 
 # Explanation
 
-So far, we've only added metadata to our objects.  Let's attach a file that has some content to it.  For example, for our BookFile model, this could be a image of the book's cover or a pdf of the book content, or for the PageFile model, an image or pdf of a single page.
+So far, we've only added metadata to our objects.  Let's attach a file that has some content to it.  For example, for our BibliographicFile model, this could be a image of the bibliographic resource's cover or a pdf of the bibliographic resource's content, or for the PageFile model, an image or pdf of a single page.
 
 In this case, we'll add a file where we can store a pdf of a page.
 
@@ -21,7 +21,7 @@ require 'open-uri'
 pf1 = PageFile.find('page-1')
 => #<PageFile id: "page-1", page_number: 1, text: "It was a dark and stormy night...", head_id: nil, tail_id: nil>
 
-file1 = open("https://github.com/projecthydra-labs/hydra-works/wiki/raven_files/TheRaven_page1.pdf","r",'Accept'=>'application/pdf')
+file1 = open("https://github.com/projecthydra-labs/hydra-works/wiki/raven_files/TheRaven_page1.pdf","r")
 => #<Tempfile:/var/folders/cm/zq5vgsj946n5hws81m85h5fr0000gn/T/open-uri20150922-869-2uceq0>
 
 Hydra::Works::UploadFileToGenericFile.call(pf1, file1)
@@ -42,7 +42,9 @@ NOTE: There are several ways to create a file that is acceptable to the UploadFi
 
 ### Step 2: View the contents from Fedora
 
-Copy the URL you get when you run pf1.files and paste it into your browser.  Some browsers will recognize that this is a pdf file and open it appropriately.  Or it may try to open it as text and you will need to choose to open it with Adobe Reader.  You will need to enter your fedora user and password (default username/password  `fedoraAdmin/fedoraAdmin`).
+Copy the URL you get when you run `pf1.files` and paste it into your browser.  You will need to enter your fedora user and password (default username/password  `fedoraAdmin/fedoraAdmin`).
+
+_NOTE: Some browsers will recognize that this is a pdf file and open it appropriately.  Or it may try to open it as text and you will need to choose to open it with Adobe Reader._
 
 ### Step 3: Fix the mimetype set by github
 
@@ -66,7 +68,6 @@ pf1.files.first.mime_type
 
 There are dependencies that have to be installed prior to being able to generate a thumbnail.  See [hydra-derivatives](https://github.com/projecthydra/hydra-derivatives) for the dependency list and other useful information on working with the hydra-derivatives gem.
 
-Before we can generate the thumbnail and other derivative
 Once dependencies have been installed, type the following in the rails console to generate a thumbnail.
 
 ```ruby
@@ -79,12 +80,10 @@ pf1.files
 pf1.thumbnail
 => #<Hydra::PCDM::File uri="http://127.0.0.1:8983/fedora/rest/dev/page-1/files/3b1492be-55c3-4415-a28b-713311f4bdf9" >
 ```
-_NOTE: The code appears to run correctly, but when I try to look at the generate thumbnail file, Fedora says it doesn't exist.  Hydra-works tests for generating thumbnails complains about mini-magic.
-
 
 ### Step 5: View the thumbnail from Fedora
 
-Copy the new URL from pf1.thumbnail and paste it into your browser.    You will need to enter your fedora user and password (default username/password  `fedoraAdmin/fedoraAdmin`).
+Copy the URL from `pf1.thumbnail` and paste it into your browser.  You will need to enter your fedora user and password (default username/password  `fedoraAdmin/fedoraAdmin`).
 
 ### Step 6: Generate full text derivative
 
@@ -102,7 +101,7 @@ _NOTE: I get a NOT FOUND error when trying to run this code._
 
 ### Step 7: View the extracted text from Fedora
 
-Copy the new URL from pf1.extracted_text and paste it into your browser.    You will need to enter your fedora user and password (default username/password  `fedoraAdmin/fedoraAdmin`).
+Copy the URL from `pf1.extracted_text` and paste it into your browser.    You will need to enter your fedora user and password (default username/password  `fedoraAdmin/fedoraAdmin`).
 
 # Next Step
-Proceed to **BONUS** [[Lesson: Generate Rails Scaffolding for Creating and Editing Books]] or explore other [Dive into Hydra-Works](Dive into Hydra-Works#Bonus) tutorial bonus lessons.
+Proceed to **BONUS** [[Lesson: Generate Rails Scaffolding for Creating and Editing Bibliographic Resources]] or explore other [Dive into Hydra-Works](Dive into Hydra-Works#Bonus) tutorial bonus lessons.

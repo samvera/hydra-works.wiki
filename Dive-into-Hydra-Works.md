@@ -23,7 +23,7 @@ Your system should have the following installed to successfully complete this tu
 * Create a working Hydra Head
 * Get development instances of Solr & Fedora installed and running
 * Start & Stop the development instance of the Application
-* Define Models for Content to put into your Hydra Head (in this case Books, Manuscripts and Pages)
+* Define Models for Content to put into your Hydra Head (in this case Bibliographic Works and Pages)
 * Use your Models to Create objects in Fedora and Solr
 * See where content is persisted in Fedora and indexed in Solr
 * Modify how metadata is indexed in Solr
@@ -40,9 +40,9 @@ Your system should have the following installed to successfully complete this tu
 ## Bonus
 You've completed the main tutorial, the following lessons can be completed in any order based on your interests:  
 
-1. [[Lesson: Adding pages to a book work]]  
+1. [[Lesson: Adding pages to a bibliographic work]]  
 1. [[Lesson: Adding attached files]]
-1. Lesson: Generate Rails Scaffolding for Creating and Editing Books   -- COMING SOON
+1. Lesson: Generate Rails Scaffolding for Creating and Editing Bibliographic Works   -- COMING SOON
 
 # Next Steps
 You've finished the initial Hydra tutorial and learned about setting up the basic hydra framework and building basic data models with Hydra-Works provided in a default hydra install.  There is still lots more to learn.  At this point, you can explore the ideas in this tutorial further by spending some time building out your models to support more complex metadata, further customizing your application views, and/or adding tests to make your applications more robust and easy to maintain.

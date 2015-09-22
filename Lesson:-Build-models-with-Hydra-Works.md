@@ -1,14 +1,14 @@
 # Goals
 * Start the Rails console and run code interactively in the console
-* Define an ActiveFedora model class for Collection, BookWork, and BookFile objects 
-* Create objects for a collection and a book with its file that use your Collection, BookWork, and BookFile model classes
+* Define an ActiveFedora model class for Collection, BibliographicWork, and BibliographicFile objects 
+* Create objects for a collection and a bibliographic resource with its file that use your Collection, BibliographicWork, and BibliographicFile model classes
 * See how objects are indexed into Solr
 * See how and where objects and metadata are stored in Fedora
 * Set indexers to manage how your metadata is indexed into Solr
 * Re-index objects into Solr (update the Solr index based on any changes to an object)
 
 # Explanation
-We are going to create models using Hydra::Works which extends the concepts of Hydra::PCDM.  We will define models for a collection to hold book works which will hold book generic files.  These models will have sets of RDF statements which will describe the properties of the collection, book work, and file representing the book, respectively.
+We are going to create models using Hydra::Works which extends the concepts of Hydra::PCDM.  We will define models for a collection to hold bibliographic resource works which will hold bibliographic resource generic files.  These models will have sets of RDF statements which will describe the properties of the collection, bibliographic resource work, and file representing the bibliographic resource, respectively.
 
 Once you've created an object and saved it in Fedora, you also want to be able to search for it in Solr.  ActiveFedora makes it easy to get your metadata into Solr and manage if/when/how your metadata is indexed. 
 
@@ -52,11 +52,11 @@ This class extends from ActiveFedora::Base the abstract class which all ActiveFe
 
 *NOTE:* The less than intuitive class name is to allow all names in the tutorial to be unique in the case where the PCDM models and Works models are all created in the same rails app.
 
-### Step 2: Create a BookWork model
-Create a new file at `app/models/book_work.rb`. We'll paste in this code:
+### Step 2: Create a BibliographicWork model
+Create a new file at `app/models/bibliographic_work.rb`. We'll paste in this code:
 
 ```ruby
-class BookWork < ActiveFedora::Base
+class BibliographicWork < ActiveFedora::Base
   include Hydra::Works::GenericWorkBehavior
   property :title, predicate: ::RDF::DC.title, multiple: false
   property :author, predicate: ::RDF::DC.creator, multiple: false
@@ -64,19 +64,19 @@ class BookWork < ActiveFedora::Base
 end
 ```
 
-This class extends from ActiveFedora::Base the abstract class which all ActiveFedora models should descend.  It includes Hydra::Works::GenericWorkBehavior to use the Hydra::Works behaviors for generic works.  The code says, create one property called title, which will be expressed in RDF using the Dublin Core RDF title predicate.  Since multiple is set to false, there may only be one title on each BookWork.   Author and abstract are similar, except they uses the Dublin Core RDF 'creator' and 'abstract' predicates, respectively.
+This class extends from ActiveFedora::Base the abstract class which all ActiveFedora models should descend.  It includes Hydra::Works::GenericWorkBehavior to use the Hydra::Works behaviors for generic works.  The code says, create one property called title, which will be expressed in RDF using the Dublin Core RDF title predicate.  Since multiple is set to false, there may only be one title on each BibliographicWork.   Author and abstract are similar, except they uses the Dublin Core RDF 'creator' and 'abstract' predicates, respectively.
 
-### Step 3: Create a BookFile model
-Create a new file at `app/models/book_file.rb`. We'll paste in this code:
+### Step 3: Create a BibliographicFile model
+Create a new file at `app/models/bibliographic_file.rb`. We'll paste in this code:
 
 ```ruby
-class BookFile < ActiveFedora::Base
+class BibliographicFile < ActiveFedora::Base
   include Hydra::Works::GenericFileBehavior
   property :title, predicate: ::RDF::DC.title, multiple: false
 end
 ```
 
-This class extends from ActiveFedora::Base the abstract class which all ActiveFedora models should descend.  It includes Hydra::Works::GenericFileBehavior to use the Hydra::Workds behaviors for generic files.  The code says, create one property called title, which will be expressed in RDF using the Dublin Core RDF title predicate.  Since multiple is set to false, there may only be one title on each BookFile.
+This class extends from ActiveFedora::Base the abstract class which all ActiveFedora models should descend.  It includes Hydra::Works::GenericFileBehavior to use the Hydra::Workds behaviors for generic files.  The code says, create one property called title, which will be expressed in RDF using the Dublin Core RDF title predicate.  Since multiple is set to false, there may only be one title on each BibliographicFile.
 
 ### Step 4: Commit your changes
 
@@ -110,8 +110,8 @@ ActiveFedora: loading solr config from /Users/elr37/Documents/__DEVELOPMENT__/__
 Attempted to init base path `dev`, but it already exists
 => #<Collection id: "col-1", title: nil, head_id: nil, tail_id: nil>
 
-col.title = "Books by Tolstoy"
-=> "Books by Tolstoy"
+col.title = "Publications by Edgar Allan Poe"
+=> "Publications by Edgar Allan Poe"
 
 col.save
 => true
@@ -130,7 +130,7 @@ puts col.resource.dump(:ttl)
      <http://fedora.info/definitions/v4/repository#Resource>,
      <http://www.jcp.org/jcr/mix/1.0lastModified>,
      <http://www.jcp.org/jcr/mix/1.0referenceable>;
-   <http://purl.org/dc/terms/title> "Books by Tolstoy";
+   <http://purl.org/dc/terms/title> "Publications by Edgar Allan Poe";
    <http://fedora.info/definitions/v4/repository#created> "2015-09-18T21:21:39.477Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
    <http://fedora.info/definitions/v4/repository#createdBy> "bypassAdmin";
    <http://fedora.info/definitions/v4/repository#exportsAs> <http://127.0.0.1:8983/fedora/rest/dev/col-1/fcr:export?format=jcr/xml>;
@@ -153,7 +153,7 @@ We've created a new Collection object in the repository.  You can see that it ha
 
 ```text
 col.title
- => "Books by Tolstoy"
+ => "Publications by Edgar Allan Poe"
 ```
 
 Finally we'll get the Fedora URI and the abbreviated version (`id`) of the object:
@@ -189,22 +189,22 @@ col = Collection.find("col-1")
 
 NOTE: This is useful if you have to take a break from the tutorial and want to get the objects back.  You can't use new twice with the same id.
 
-### Step 7: In the console, create a book work
+### Step 7: In the console, create a bibliographic resource work
 
-Let's create a new BookWork instance. I've shown the expected output after each command:
+Let's create a new BibliographicWork instance. I've shown the expected output after each command:
 
 ```text
-bw = BookWork.new(id: 'work-1')
-=> #<BookWork id: "work-1", title: nil, author: nil, abstract: nil, head_id: nil, tail_id: nil>
+bw = BibliographicWork.new(id: 'work-1')
+=> #<BibliographicWork id: "work-1", title: nil, author: nil, abstract: nil, head_id: nil, tail_id: nil>
 
-bw.title = "Anna Karenina"
-=> "Anna Karenina"
+bw.title = "The Raven"
+=> "The Raven"
 
-bw.author = "Tolstoy, Leo"
-=> "Tolstoy, Leo"
+bw.author = "Poe, Edgar Allan"
+=> "Poe, Edgar Allan"
 
-bw.abstract = "Considered by some to be the greatest novel ever written, Anna Karenina is Tolstoy's classic tale of love and adultery set against the backdrop of high society in Moscol and Saint Petersburg."
-=> "Considered by some to be the greatest novel ever written, Anna Karenina is Tolstoy's classic tale of love and adultery set against the backdrop of high society in Moscol and Saint Petersburg."
+bw.abstract = "A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'."
+=> "A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'."
 
 bw.save
 => true
@@ -223,7 +223,7 @@ puts bw.resource.dump(:ttl)
      <http://pcdm.org/models#Object>,
      <http://www.jcp.org/jcr/mix/1.0lastModified>,
      <http://www.jcp.org/jcr/mix/1.0referenceable>;
-   <http://purl.org/dc/terms/title> "Anna Karenina";
+   <http://purl.org/dc/terms/title> "The Raven";
    <http://fedora.info/definitions/v4/repository#created> "2015-09-18T21:23:18.121Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
    <http://fedora.info/definitions/v4/repository#createdBy> "bypassAdmin";
    <http://fedora.info/definitions/v4/repository#exportsAs> <http://127.0.0.1:8983/fedora/rest/dev/work-1/fcr:export?format=jcr/xml>;
@@ -236,23 +236,23 @@ puts bw.resource.dump(:ttl)
      "ns002:Object";
    <http://fedora.info/definitions/v4/repository#primaryType> "nt:folder";
    <http://fedora.info/definitions/v4/repository#writable> true;
-   <http://purl.org/dc/terms/abstract> "Considered by some to be the greatest novel ever written, Anna Karenina is Tolstoy's classic tale of love and adultery set against the backdrop of high society in Moscol and Saint Petersburg.";
-   <http://purl.org/dc/terms/creator> "Tolstoy, Leo";
-   <info:fedora/fedora-system:def/model#hasModel> "BookWork" .
+   <http://purl.org/dc/terms/abstract> "A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'.";
+   <http://purl.org/dc/terms/creator> "Poe, Edgar Allan";
+   <info:fedora/fedora-system:def/model#hasModel> "BibliographicWork" .
 
 <http://127.0.0.1:8983/fedora/rest/dev/work-1/fcr:export?format=jcr/xml> <http://purl.org/dc/elements/1.1/format> <http://fedora.info/definitions/v4/repository#jcr/xml> .
 => nil
 ```
 
-We've created a new book work in the repository.  You can see that it has a URI (Fedora Commons persistence identifier) of 'http://127.0.0.1:8983/fedora/rest/dev/work-1' (default username/password  `fedoraAdmin/fedoraAdmin`).  Because you set title, author, and abstract, you can see they are also stored in the RDF graph.  We can use those values by calling their accessors.
+We've created a new bibliographic resource work in the repository.  You can see that it has a URI (Fedora Commons persistence identifier) of 'http://127.0.0.1:8983/fedora/rest/dev/work-1' (default username/password  `fedoraAdmin/fedoraAdmin`).  Because you set title, author, and abstract, you can see they are also stored in the RDF graph.  We can use those values by calling their accessors.
 
 ```text
 bw.author
-=> "Tolstoy, Leo"
+=> "Poe, Edgar Allan"
 bw.title
-=> "Anna Karenina"
+=> "The Raven"
 bw.abstract
-=> "Considered by some to be the greatest novel ever written, Anna Karenina is Tolstoy's classic tale of love and adultery set against the backdrop of high society in Moscol and Saint Petersburg."
+=> "A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'."
 ```
 
 Finally we'll get the Fedora URI and the abbreviated version (`id`) of the object:
@@ -280,24 +280,24 @@ bw.pcdm_object?
 => true
 ```
 
-Reference: How to retrieve a saved book work?
+Reference: How to retrieve a saved bibliographic resource work?
 
 ```
-bw = BookWork.find("work-1")
+bw = BibliographicWork.find("work-1")
 ```
 
 NOTE: This is useful if you have to take a break from the tutorial and want to get the objects back.  You can't use new twice with the same id.
 
-### Step 8: In the console, create a book file
+### Step 8: In the console, create a bibliographic resource file
 
-Let's create a new BookFile instance. I've shown the expected output after each command:
+Let's create a new BibliographicFile instance. I've shown the expected output after each command:
 
 ```text
-bf = BookFile.new(id: 'gfile-1')
-=> #<BookFile id: "gfile-1", title: nil, head_id: nil, tail_id: nil>
+bf = BibliographicFile.new(id: 'gfile-1')
+=> #<BibliographicFile id: "gfile-1", title: nil, head_id: nil, tail_id: nil>
 
-bf.title = "Anna Karenina pdf"
-=> "Anna Karenina pdf"
+bf.title = "The Raven pdf"
+=> "The Raven pdf"
 
 bf.save
 => true
@@ -316,7 +316,7 @@ puts bf.resource.dump(:ttl)
      <http://pcdm.org/models#Object>,
      <http://www.jcp.org/jcr/mix/1.0lastModified>,
      <http://www.jcp.org/jcr/mix/1.0referenceable>;
-   <http://purl.org/dc/terms/title> "Anna Karenina pdf";
+   <http://purl.org/dc/terms/title> "The Raven pdf";
    <http://fedora.info/definitions/v4/repository#created> "2015-09-18T21:24:38.67Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
    <http://fedora.info/definitions/v4/repository#createdBy> "bypassAdmin";
    <http://fedora.info/definitions/v4/repository#exportsAs> <http://127.0.0.1:8983/fedora/rest/dev/gfile-1/fcr:export?format=jcr/xml>;
@@ -329,17 +329,17 @@ puts bf.resource.dump(:ttl)
      "ns002:Object";
    <http://fedora.info/definitions/v4/repository#primaryType> "nt:folder";
    <http://fedora.info/definitions/v4/repository#writable> true;
-   <info:fedora/fedora-system:def/model#hasModel> "BookFile" .
+   <info:fedora/fedora-system:def/model#hasModel> "BibliographicFile" .
 
 <http://127.0.0.1:8983/fedora/rest/dev/gfile-1/fcr:export?format=jcr/xml> <http://purl.org/dc/elements/1.1/format> <http://fedora.info/definitions/v4/repository#jcr/xml> .
 => nil
 ```
 
-We've created a new book file in the repository.  You can see that it has a URI (Fedora Commons persistence identifier) of 'http://127.0.0.1:8983/fedora/rest/dev/work-1' (default username/password  `fedoraAdmin/fedoraAdmin`).  Because you set title, author, and abstract, you can see they are also stored in the RDF graph.  We can use those values by calling their accessors.
+We've created a new bibliographic resource file in the repository.  You can see that it has a URI (Fedora Commons persistence identifier) of 'http://127.0.0.1:8983/fedora/rest/dev/work-1' (default username/password  `fedoraAdmin/fedoraAdmin`).  Because you set title, author, and abstract, you can see they are also stored in the RDF graph.  We can use those values by calling their accessors.
 
 ```text
 bf.title
-=> "Anna Karenina"
+=> "The Raven"
 ```
 
 Finally we'll get the Fedora URI and the abbreviated version (`id`) of the object:
@@ -367,39 +367,39 @@ bf.pcdm_object?
 => true
 ```
 
-Reference: How to retrieve a saved book file?
+Reference: How to retrieve a saved bibliographic resource file?
 
 ```
-bf = BookFile.find("gfile-1")
+bf = BibliographicFile.find("gfile-1")
 ```
 
 NOTE: This is useful if you have to take a break from the tutorial and want to get the objects back.  You can't use new twice with the same id.
 
-### Step 9: In the console, add BookWork to Collection and BookFile to BookWork
+### Step 9: In the console, add BibliographicWork to Collection and BibliographicFile to BibliographicWork
 
 Add a work into a collection and add a generic file into a work (all created in previous steps):
 
 ```
 col.generic_works << bw
-=> [#<BookWork id: "work-1", title: "Anna Karenina", author: "Tolstoy, Leo", abstract: "Considered by some to be the greatest novel ever written, Anna Karenina is Tolstoy's classic tale of love and adultery set against the backdrop of high society in Moscol and Saint Petersburg.", head_id: nil, tail_id: nil>]
+=> [#<BibliographicWork id: "work-1", title: "The Raven", author: "Poe, Edgar Allan", abstract: "A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'.", head_id: nil, tail_id: nil>]
 
 bw.generic_files << bf
-=> [#<BookFile id: "gfile-1", title: "Anna Karenina pdf", head_id: nil, tail_id: nil>]
+=> [#<BibliographicFile id: "gfile-1", title: "The Raven pdf", head_id: nil, tail_id: nil>]
 ```
 
 See a list of all works in a collection and all generic files in a work and their reverse relationships:
 ```
 col.generic_works
-=> [#<BookWork id: "work-1", title: "Anna Karenina", author: "Tolstoy, Leo", head_id: nil, tail_id: nil>]
+=> [#<BibliographicWork id: "work-1", title: "The Raven", author: "Poe, Edgar Allan", head_id: nil, tail_id: nil>]
 
 bw.in_collections
-=> [#<Collection id: "col-1", title: "Books by Tolstoy", head_id: nil, tail_id: nil>]
+=> [#<Collection id: "col-1", title: "Publications by Edgar Allan Poe", head_id: nil, tail_id: nil>]
 
 bw.generic_files
-=> [#<BookFile id: "gfile-1", title: "Anna Karenina pdf", head_id: nil, tail_id: nil>]
+=> [#<BibliographicFile id: "gfile-1", title: "The Raven pdf", head_id: nil, tail_id: nil>]
 
 bf.in_generic_works
-=> [#<BookWork id: "work-1", title: "Anna Karenina", author: "Tolstoy, Leo", abstract: "Considered by some to be the greatest novel ever written, Anna Karenina is Tolstoy's classic tale of love and adultery set against the backdrop of high society in Moscol and Saint Petersburg.", head_id: nil, tail_id: nil>]
+=> [#<BibliographicWork id: "work-1", title: "The Raven", author: "Poe, Edgar Allan", abstract: "A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'.", head_id: nil, tail_id: nil>]
 ```
 
 There are several other methods that can be used to add a pcdm-object to a pcdm-collection.  They are shown here for reference.
@@ -441,7 +441,7 @@ Let's also see that this collection has been ingested into the Solr search index
       </arr>
       <str name="id">col-1</str>
       <arr name="object_profile_ssm">
-        <str>{"id":"col-1","title":"Books by Tolstoy","head_id":null,"tail_id":null}</str>
+        <str>{"id":"col-1","title":"Publications by Edgar Allan Poe","head_id":null,"tail_id":null}</str>
       </arr>
       <long name="_version_">1512687586453225472</long>
       <date name="timestamp">2015-09-18T21:21:39.905Z</date>
@@ -474,7 +474,7 @@ If we go to the URI of your object in a browser; i.e. [http://127.0.0.1:8983/fed
 
 ![screen shot 2015-09-12](https://raw.githubusercontent.com/wiki/projecthydra-labs/hydra-works/images/fedora_work-1.png)
 
-Let's also see that this book work has been ingested into the Solr search index. If you followed the example and used work-1 for your book work's ID, the solr page will be [[http://localhost:8983/solr/select?q=work-1]] - the generic pattern looks like this: [[http://localhost:8983/solr/select?q=XXX]] and replace the `XXX` with the `id` from your console session. The page should look like the sample below.  Note that, at this point, the title, author, and abstract have not been indexed in solr.  You only get fields like `system_create_dtsi`, `system_modified_dtsi`, `id`, `object_profile_ssm`, and `has_model_ssim`.  In the next step we will modify our BookWork model to add the book work metadata to the solr document.
+Let's also see that this bibliographic resource work has been ingested into the Solr search index. If you followed the example and used work-1 for your bibliographic resource work's ID, the solr page will be [[http://localhost:8983/solr/select?q=work-1]] - the generic pattern looks like this: [[http://localhost:8983/solr/select?q=XXX]] and replace the `XXX` with the `id` from your console session. The page should look like the sample below.  Note that, at this point, the title, author, and abstract have not been indexed in solr.  You only get fields like `system_create_dtsi`, `system_modified_dtsi`, `id`, `object_profile_ssm`, and `has_model_ssim`.  In the next step we will modify our BibliographicWork model to add the bibliographic resource work metadata to the solr document.
 
 ```xml
 <response>
@@ -489,13 +489,13 @@ Let's also see that this book work has been ingested into the Solr search index.
     <doc>
       <date name="system_create_dtsi">2015-09-18T21:23:18Z</date>
       <date name="system_modified_dtsi">2015-09-18T21:23:18Z</date>
-      <str name="active_fedora_model_ssi">BookWork</str>
+      <str name="active_fedora_model_ssi">BibliographicWork</str>
       <arr name="has_model_ssim">
-        <str>BookWork</str>
+        <str>BibliographicWork</str>
       </arr>
       <str name="id">work-1</str>
       <arr name="object_profile_ssm">
-        <str>{"id":"work-1","title":"Anna Karenina","author":"Tolstoy, Leo","abstract":"Considered by some to be the greatest novel ever written, Anna Karenina is Tolstoy's classic tale of love and adultery set against the backdrop of high society in Moscol and Saint Petersburg.","head_id":null,"tail_id":null}</str>
+        <str>{"id":"work-1","title":"The Raven","author":"Poe, Edgar Allan","abstract":"A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'.","head_id":null,"tail_id":null}</str>
       </arr>
       <long name="_version_">1512687848300478464</long>
       <date name="timestamp">2015-09-18T21:25:49.663Z</date>
@@ -506,7 +506,7 @@ Let's also see that this book work has been ingested into the Solr search index.
     <lst name="facet_queries"/>
     <lst name="facet_fields">
       <lst name="active_fedora_model_ssi">
-        <int name="BookWork">1</int>
+        <int name="BibliographicWork">1</int>
       </lst>
       <lst name="object_type_si"/>
     </lst>
@@ -528,7 +528,7 @@ If we go to the URI of your object in a browser; i.e. [http://127.0.0.1:8983/fed
 
 ![screen shot 2015-09-12](https://raw.githubusercontent.com/wiki/projecthydra-labs/hydra-works/images/fedora_gfile-1.png)
 
-Let's also see that this book file has been ingested into the Solr search index. If you followed the example and used gfile-1 for your book file's ID, the solr page will be [[http://localhost:8983/solr/select?q=gfile-1]] - the generic pattern looks like this: [[http://localhost:8983/solr/select?q=XXX]] and replace the `XXX` with the `id` from your console session. The page should look like the sample below.  Note that, at this point, the title has not been indexed in solr.  You only get fields like `system_create_dtsi`, `system_modified_dtsi`, `id`, `object_profile_ssm`, and `has_model_ssim`.  In the next step we will modify our BookFile model to add the book file metadata to the solr document.
+Let's also see that this bibliographic resource file has been ingested into the Solr search index. If you followed the example and used gfile-1 for your bibliographic resource file's ID, the solr page will be [[http://localhost:8983/solr/select?q=gfile-1]] - the generic pattern looks like this: [[http://localhost:8983/solr/select?q=XXX]] and replace the `XXX` with the `id` from your console session. The page should look like the sample below.  Note that, at this point, the title has not been indexed in solr.  You only get fields like `system_create_dtsi`, `system_modified_dtsi`, `id`, `object_profile_ssm`, and `has_model_ssim`.  In the next step we will modify our BibliographicFile model to add the bibliographic resource file metadata to the solr document.
 
 ```xml
 <response>
@@ -543,14 +543,14 @@ Let's also see that this book file has been ingested into the Solr search index.
     <doc>
       <date name="system_create_dtsi">2015-09-18T21:24:38Z</date>
       <date name="system_modified_dtsi">2015-09-18T21:24:38Z</date>
-      <str name="active_fedora_model_ssi">BookFile</str>
+      <str name="active_fedora_model_ssi">BibliographicFile</str>
       <arr name="has_model_ssim">
-        <str>BookFile</str>
+        <str>BibliographicFile</str>
       </arr>
       <str name="id">gfile-1</str>
       <arr name="object_profile_ssm">
         <str>
-          {"id":"gfile-1","title":"Anna Karenina pdf","head_id":null,"tail_id":null}
+          {"id":"gfile-1","title":"The Raven pdf","head_id":null,"tail_id":null}
         </str>
       </arr>
       <long name="_version_">1512687863018291200</long>
@@ -562,7 +562,7 @@ Let's also see that this book file has been ingested into the Solr search index.
     <lst name="facet_queries"/>
     <lst name="facet_fields">
       <lst name="active_fedora_model_ssi">
-        <int name="BookFile">1</int>
+        <int name="BibliographicFile">1</int>
       </lst>
       <lst name="object_type_si"/>
     </lst>
@@ -580,17 +580,17 @@ Let's also see that this book file has been ingested into the Solr search index.
 
 ### Step 13: In the console, see how your Collection, Book Work, and Book File metadata are indexed into Solr
 
-The to_solr method is what generates the solr document for your objects.  To see the full solr document for the collection, book work, and book file we created, call:
+The to_solr method is what generates the solr document for your objects.  To see the full solr document for the collection, bibliographic resource work, and bibliographic resource file we created, call:
 
 ```text
 col.to_solr
-=> {"system_create_dtsi"=>"2015-09-21T01:50:40Z", "system_modified_dtsi"=>"2015-09-21T01:54:28Z", "active_fedora_model_ssi"=>"Collection", "has_model_ssim"=>["Collection"], :id=>"col-1", "object_profile_ssm"=>"{\"id\":\"col-1\",\"title\":\"Books by Tolstoy\",\"head_id\":\"col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0\",\"tail_id\":\"col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0\"}", "first_ssim"=>["col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0"], "last_ssim"=>["col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0"], "object_ids_ssim"=>["work-1"], "member_ids_ssim"=>["work-1"], "collection_ids_ssim"=>[]}
+=> {"system_create_dtsi"=>"2015-09-21T01:50:40Z", "system_modified_dtsi"=>"2015-09-21T01:54:28Z", "active_fedora_model_ssi"=>"Collection", "has_model_ssim"=>["Collection"], :id=>"col-1", "object_profile_ssm"=>"{\"id\":\"col-1\",\"title\":\"Publications by Edgar Allan Poe\",\"head_id\":\"col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0\",\"tail_id\":\"col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0\"}", "first_ssim"=>["col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0"], "last_ssim"=>["col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0"], "object_ids_ssim"=>["work-1"], "member_ids_ssim"=>["work-1"], "collection_ids_ssim"=>[]}
 
 bw.to_solr
-=> {"system_create_dtsi"=>"2015-09-21T01:51:55Z", "system_modified_dtsi"=>"2015-09-21T01:51:55Z", "active_fedora_model_ssi"=>"BookWork", "has_model_ssim"=>["BookWork"], :id=>"work-1", "object_profile_ssm"=>"{\"id\":\"work-1\",\"title\":\"Anna Karenina\",\"author\":\"Tolstoy, Leo\",\"abstract\":\"Considered by some to be the greatest novel ever written, Anna Karenina is Tolstoy's classic tale of love and adultery set against the backdrop of high society in Moscol and Saint Petersburg.\",\"head_id\":\"work-1/members/87a766a2-c7ba-4875-898d-fd51f78ea437\",\"tail_id\":\"work-1/members/87a766a2-c7ba-4875-898d-fd51f78ea437\"}", "first_ssim"=>["work-1/members/87a766a2-c7ba-4875-898d-fd51f78ea437"], "last_ssim"=>["work-1/members/87a766a2-c7ba-4875-898d-fd51f78ea437"], "object_ids_ssim"=>["gfile-1"]}
+=> {"system_create_dtsi"=>"2015-09-21T01:51:55Z", "system_modified_dtsi"=>"2015-09-21T01:51:55Z", "active_fedora_model_ssi"=>"BibliographicWork", "has_model_ssim"=>["BibliographicWork"], :id=>"work-1", "object_profile_ssm"=>"{\"id\":\"work-1\",\"title\":\"The Raven\",\"author\":\"Poe, Edgar Allan\",\"abstract\":\"A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of "forgotten lore.\",\"head_id\":\"work-1/members/87a766a2-c7ba-4875-898d-fd51f78ea437\",\"tail_id\":\"work-1/members/87a766a2-c7ba-4875-898d-fd51f78ea437\"}", "first_ssim"=>["work-1/members/87a766a2-c7ba-4875-898d-fd51f78ea437"], "last_ssim"=>["work-1/members/87a766a2-c7ba-4875-898d-fd51f78ea437"], "object_ids_ssim"=>["gfile-1"]}
 
 bf.to_solr
-=> {"system_create_dtsi"=>"2015-09-21T01:53:36Z", "system_modified_dtsi"=>"2015-09-21T01:53:36Z", "active_fedora_model_ssi"=>"BookFile", "has_model_ssim"=>["BookFile"], :id=>"gfile-1", "object_profile_ssm"=>"{\"id\":\"gfile-1\",\"title\":\"Anna Karenina pdf\",\"head_id\":null,\"tail_id\":null}", "object_ids_ssim"=>[]}
+=> {"system_create_dtsi"=>"2015-09-21T01:53:36Z", "system_modified_dtsi"=>"2015-09-21T01:53:36Z", "active_fedora_model_ssi"=>"BibliographicFile", "has_model_ssim"=>["BibliographicFile"], :id=>"gfile-1", "object_profile_ssm"=>"{\"id\":\"gfile-1\",\"title\":\"The Raven pdf\",\"head_id\":null,\"tail_id\":null}", "object_ids_ssim"=>[]}
 ```
 
 As you can see, the the author, title, and abstract values are not indexed (excluding `object_profile_ssm`).
@@ -610,10 +610,10 @@ class Collection < ActiveFedora::Base 
 end
 ```
 
-To make the BookWork model index the author, title, and abstract fields, you need to reopen `app/models/book_work.rb` and change the class to look like this:
+To make the BibliographicWork model index the author, title, and abstract fields, you need to reopen `app/models/bibliographic_work.rb` and change the class to look like this:
 
 ```ruby
-class BookWork < ActiveFedora::Base
+class BibliographicWork < ActiveFedora::Base
   include Hydra::Works::GenericWorkBehavior 
   property :title, predicate: ::RDF::DC.title, multiple: false do |index|
     index.as :stored_searchable
@@ -627,10 +627,10 @@ class BookWork < ActiveFedora::Base
 end
 ```
 
-To make the BookFile model index title field, you need to reopen `app/models/book_file.rb` and change the class to look like this:
+To make the BibliographicFile model index title field, you need to reopen `app/models/bibliographic_file.rb` and change the class to look like this:
 
 ```ruby
-class BookFile < ActiveFedora::Base
+class BibliographicFile < ActiveFedora::Base
   include Hydra::Works::GenericFileBehavior 
   property :title, predicate: ::RDF::DC.title, multiple: false do |index|
     index.as :stored_searchable
@@ -644,25 +644,25 @@ Now, **restart the rails console** and we can load the objects we previously cre
 
 ```text
 col = Collection.find("col-1")
-=> #<Collection id: "col-1", title: "Books by Tolstoy", head_id: "col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0", tail_id: "col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0">
-bw = BookWork.find("work-1")
-=> #<BookWork id: "work-1", title: "Anna Karenina", author: "Tolstoy, Leo", abstract: "Considered by some to be the greatest novel ever written, Anna Karenina is Tolstoy's classic tale of love and adultery set against the backdrop of high society in Moscol and Saint Petersburg.", head_id: nil, tail_id: nil>
-bf = BookFile.find("gfile-1")
-=> #<BookFile id: "gfile-4", title: "Anna Karenina pdf", head_id: nil, tail_id: nil>
+=> #<Collection id: "col-1", title: "Publications by Edgar Allan Poe", head_id: "col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0", tail_id: "col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0">
+bw = BibliographicWork.find("work-1")
+=> #<BibliographicWork id: "work-1", title: "The Raven", author: "Poe, Edgar Allan", abstract: "A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'.", head_id: nil, tail_id: nil>
+bf = BibliographicFile.find("gfile-1")
+=> #<BibliographicFile id: "gfile-4", title: "The Raven pdf", head_id: nil, tail_id: nil>
 ```
 
 Check and see that to_solr includes the title, author, and abstract fields.
 
 ```text
 col.to_solr
-=> {"system_create_dtsi"=>"2015-09-21T01:50:40Z", "system_modified_dtsi"=>"2015-09-21T01:54:28Z", "active_fedora_model_ssi"=>"Collection", "has_model_ssim"=>["Collection"], :id=>"col-1", "object_profile_ssm"=>"{\"id\":\"col-1\",\"title\":\"Books by Tolstoy\",\"head_id\":\"col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0\",\"tail_id\":\"col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0\"}", "first_ssim"=>["col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0"], "last_ssim"=>["col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0"], "title_tesim"=>["Books by Tolstoy"], "object_ids_ssim"=>["work-1"], "member_ids_ssim"=>["work-1"], "collection_ids_ssim"=>[]}
+=> {"system_create_dtsi"=>"2015-09-21T01:50:40Z", "system_modified_dtsi"=>"2015-09-21T01:54:28Z", "active_fedora_model_ssi"=>"Collection", "has_model_ssim"=>["Collection"], :id=>"col-1", "object_profile_ssm"=>"{\"id\":\"col-1\",\"title\":\"Publications by Edgar Allan Poe\",\"head_id\":\"col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0\",\"tail_id\":\"col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0\"}", "first_ssim"=>["col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0"], "last_ssim"=>["col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0"], "title_tesim"=>["Publications by Edgar Allan Poe"], "object_ids_ssim"=>["work-1"], "member_ids_ssim"=>["work-1"], "collection_ids_ssim"=>[]}
 bw.to_solr
-=> {"system_create_dtsi"=>"2015-09-21T01:51:55Z", "system_modified_dtsi"=>"2015-09-21T01:54:21Z", "active_fedora_model_ssi"=>"BookWork", "has_model_ssim"=>["BookWork"], :id=>"work-1", "object_profile_ssm"=>"{\"id\":\"work-1\",\"title\":\"Anna Karenina\",\"author\":\"Tolstoy, Leo\",\"abstract\":\"Considered by some to be the greatest novel ever written, Anna Karenina is Tolstoy's classic tale of love and adultery set against the backdrop of high society in Moscol and Saint Petersburg.\",\"head_id\":null,\"tail_id\":null}", "title_tesim"=>["Anna Karenina"], "author_tesim"=>["Tolstoy, Leo"], "abstract_tesim"=>["Considered by some to be the greatest novel ever written, Anna Karenina is Tolstoy's classic tale of love and adultery set against the backdrop of high society in Moscol and Saint Petersburg."], "object_ids_ssim"=>["gfile-1"]}
+=> {"system_create_dtsi"=>"2015-09-21T01:51:55Z", "system_modified_dtsi"=>"2015-09-21T01:54:21Z", "active_fedora_model_ssi"=>"BibliographicWork", "has_model_ssim"=>["BibliographicWork"], :id=>"work-1", "object_profile_ssm"=>"{\"id\":\"work-1\",\"title\":\"The Raven\",\"author\":\"Poe, Edgar Allan\",\"abstract\":\"A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of "forgotten lore.\",\"head_id\":null,\"tail_id\":null}", "title_tesim"=>["The Raven"], "author_tesim"=>["Poe, Edgar Allan"], "abstract_tesim"=>["A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'."], "object_ids_ssim"=>["gfile-1"]}
 bf.to_solr
-=> {"system_create_dtsi"=>"2015-09-21T01:53:36Z", "system_modified_dtsi"=>"2015-09-21T01:54:21Z", "active_fedora_model_ssi"=>"BookFile", "has_model_ssim"=>["BookFile"], :id=>"gfile-1", "object_profile_ssm"=>"{\"id\":\"gfile-1\",\"title\":\"Anna Karenina pdf\",\"head_id\":null,\"tail_id\":null}", "title_tesim"=>["Anna Karenina pdf"], "object_ids_ssim"=>[]}
+=> {"system_create_dtsi"=>"2015-09-21T01:53:36Z", "system_modified_dtsi"=>"2015-09-21T01:54:21Z", "active_fedora_model_ssi"=>"BibliographicFile", "has_model_ssim"=>["BibliographicFile"], :id=>"gfile-1", "object_profile_ssm"=>"{\"id\":\"gfile-1\",\"title\":\"The Raven pdf\",\"head_id\":null,\"tail_id\":null}", "title_tesim"=>["The Raven pdf"], "object_ids_ssim"=>[]}
 ```
 
-Now when you call `.to_solr` on a Collection, BookWork, and BookFile it returns a solr document with fields named `title_tesim`, `author_tesim`, and `abstract_tesim` that contain your title, author, and abstract values.  Those are the field names that we will add to Blacklight's queries in [[Lesson: Make Blacklight Return Search Results]].
+Now when you call `.to_solr` on a Collection, BibliographicWork, and BibliographicFile it returns a solr document with fields named `title_tesim`, `author_tesim`, and `abstract_tesim` that contain your title, author, and abstract values.  Those are the field names that we will add to Blacklight's queries in [[Lesson: Make Blacklight Return Search Results]].
 
 
 ### Step 15: Re-index objects in Solr
@@ -682,7 +682,7 @@ If you refresh the document result from solr ([[http://localhost:8983/solr/selec
 
 ```xml
 <arr name="title_tesim">
-    <str>Books by Tolstoy</str>
+    <str>Publications by Edgar Allan Poe</str>
 </arr>
 ```
 
@@ -690,13 +690,13 @@ If you refresh the document result from solr ([[http://localhost:8983/solr/selec
 
 ```xml
 <arr name="title_tesim">
-    <str>Anna Karenina</str>
+    <str>The Raven</str>
 </arr>
 <arr name="author_tesim">
-    <str>Tolstoy, Leo</str>
+    <str>Poe, Edgar Allan</str>
 </arr>
 <arr name="abstract_tesim">
-    <str>Considered by some to be the greatest novel ever written, Anna Karenina is Tolstoy's classic tale of love and adultery set against the backdrop of high society in Moscol and Saint Petersburg.</str>
+    <str>A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of "forgotten lore.</str>
 </arr>
 ```
 
@@ -704,7 +704,7 @@ If you refresh the document result from solr ([[http://localhost:8983/solr/selec
 
 ```xml
 <arr name="title_tesim">
-    <str>Anna Karenina pdf</str>
+    <str>The Raven pdf</str>
 </arr>
 ```
 

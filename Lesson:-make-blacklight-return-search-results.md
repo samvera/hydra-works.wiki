@@ -35,11 +35,11 @@ Then, save the file.
 
 ### Step 2: Run a search in the CatalogController
 
-Visit or reload the page at [[http://localhost:3000/]].  You should see the Blacklight search interface with a search box.  If you just hit enter on the blank search box (effectively asking blacklight to return all objects) you should get a response with the objects you've created using the rails console.  If you search for parts of the title or author, you will find your book.  **HOWEVER** If you search for terms only appearing in your abstract, you don't see any results.  This happens even though you just saw results when you submitted for the unconstrained (blank) search, and the title and author searches. This is because we haven't told Blacklight which fields to search against *and* Blacklight does not know which Hydra fields to search against, except for a few defaults (e.g. title, author, subject) configured in catalog_controller.rb.
+Visit or reload the page at [[http://localhost:3000/]].  You should see the Blacklight search interface with a search box.  If you just hit enter on the blank search box (effectively asking blacklight to return all objects) you should get a response with the objects you've created using the rails console.  If you search for parts of the title or author, you will find your bibliographic resource.  **HOWEVER** If you search for terms only appearing in your abstract, you don't see any results.  This happens even though you just saw results when you submitted for the unconstrained (blank) search, and the title and author searches. This is because we haven't told Blacklight which fields to search against *and* Blacklight does not know which Hydra fields to search against, except for a few defaults (e.g. title, author, subject) configured in catalog_controller.rb.
 
 ### Step 3: Get rid of infrastructure objects
 
-When you left the search box empty and pressed return, you saw your book, your collection, and a few other results.  Fedora keeps in-between objects for containers like the Collection.  For each member in the collection, it also keeps a proxy.  We don't want to display these infrastructure objects to users in the search results.  We can use filters to prevent their return in the result set from solr.
+When you left the search box empty and pressed return, you saw your bibliographic resource, your collection, and a few other results.  Fedora keeps in-between objects for containers like the Collection.  For each member in the collection, it also keeps a proxy.  We don't want to display these infrastructure objects to users in the search results.  We can use filters to prevent their return in the result set from solr.
 
 If you open ```app/controllers/catalog_controller.rb``` and look at the code near lines 15 you should see this:
 
@@ -60,7 +60,7 @@ This code modifies the search parameters defined in solrconfig.xml, allowing you
     }
 ```
 
-Save catalog_controller.rb and verify that you no longer see the infrastructure objects.  Visit or reload the page at [[http://localhost:3000/]].  Delete all text in the search box and hit return.  You should see only the collection, book work and book file listed in the search results.
+Save catalog_controller.rb and verify that you no longer see the infrastructure objects.  Visit or reload the page at [[http://localhost:3000/]].  Delete all text in the search box and hit return.  You should see only the collection, bibliographic resource work and bibliographic resource file listed in the search results.
 
 ### Step 4: Tell Blacklight which fields to use in Queries
 
@@ -75,17 +75,17 @@ In general, we always need to tell Blacklight which fields to search in.  Let's 
     }
 ```
 
-Save catalog_controller.rb and verify that you can now search the abstract in addition to title and author.  Visit or reload the page at [[http://localhost:3000/]].  Type 'greatest novel' into the search box and hit return.  You should see the book listed in the search results.
+Save catalog_controller.rb and verify that you can now search the abstract in addition to title and author.  Visit or reload the page at [[http://localhost:3000/]].  Type 'greatest novel' into the search box and hit return.  You should see the bibliographic resource listed in the search results.
 
-### Step 5: View the book work & add abstract as a display field
+### Step 5: View the bibliographic resource work & add abstract as a display field
 
-If you click on the book title to view the details of the book ([[http://localhost:3000/catalog/work-1]]), you will see Title and Author displayed, but not Abstract.  To include Abstract in the set of displayed fields, open ```app/controllers/catalog_controller.rb``` and add the following line to the section controlling display fields (starting around line 76).  Look for lines beginning with ```config.add_show_field solr_name```.  Append the following line to the end of the set of show fields.   
+If you click on the bibliographic resource title to view the details of the bibliographic resource ([[http://localhost:3000/catalog/work-1]]), you will see Title and Author displayed, but not Abstract.  To include Abstract in the set of displayed fields, open ```app/controllers/catalog_controller.rb``` and add the following line to the section controlling display fields (starting around line 76).  Look for lines beginning with ```config.add_show_field solr_name```.  Append the following line to the end of the set of show fields.   
 
 ```
     config.add_show_field solr_name('abstract', :stored_searchable, type: :string), :label => 'Abstract:'
 ```
 
-Save catalog_controller.rb and verify that you can now see the abstract field in addition to title and author in the detail page for the book.  Visit or reload the page at [[http://localhost:3000/catalog/work-1]].  You should see the book with title, author, and abstract.
+Save catalog_controller.rb and verify that you can now see the abstract field in addition to title and author in the detail page for the bibliographic resource.  Visit or reload the page at [[http://localhost:3000/catalog/work-1]].  You should see the bibliographic resource with title, author, and abstract.
 
 ### Step 6: Commit your changes
 
@@ -97,4 +97,4 @@ git commit -m "Disabled access controls and set default search fields"
 ```
 
 # Next Step
-This completes the basic tutorial.  Go on to **BONUS** [[Lesson: Adding pages to a book work]] or explore other [Dive into Hydra-Works](Dive into Hydra-Works#Bonus) tutorial bonus lessons.
+This completes the basic tutorial.  Go on to **BONUS** [[Lesson: Adding pages to a bibliographic resource work]] or explore other [Dive into Hydra-Works](Dive into Hydra-Works#Bonus) tutorial bonus lessons.
