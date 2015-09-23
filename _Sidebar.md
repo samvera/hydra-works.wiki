@@ -9,4 +9,4 @@
  * [[Lesson: Add attached files]]
  * Lesson: Generate Rails Scaffolding for Creating and Editing Bibliographic Works   -- COMING SOON
 * [[Aggregations API Documentation]]
-* [Application Profile](https://docs.google.com/document/d/1o-Iq1oKN_W5NXXDQC81pxkhibOz_AhZlY7IShxPTR5M/edit#) (original design document)
+* [Application Profile](https://github.com/duraspace/pcdm/wiki)
