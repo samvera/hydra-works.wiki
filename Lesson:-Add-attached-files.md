@@ -19,13 +19,13 @@ By defining our PageFile model to include the behaviors of a generic file, it is
 ```ruby
 require 'open-uri'
 pf1 = PageFile.find('page-1')
-=> #<PageFile id: "page-1", page_number: 1, text: "It was a dark and stormy night...", head_id: nil, tail_id: nil>
+=> #<PageFile id: "page-1", page_number: 1, text: "Once upon a midnight dreary...", head_id: nil, tail_id: nil>
 
 file1 = open("https://github.com/projecthydra-labs/hydra-works/wiki/raven_files/TheRaven_page1.pdf","r")
 => #<Tempfile:/var/folders/cm/zq5vgsj946n5hws81m85h5fr0000gn/T/open-uri20150922-869-2uceq0>
 
 Hydra::Works::UploadFileToGenericFile.call(pf1, file1)
-=> #<PageFile id: "page-1", page_number: 1, text: "It was a dark and stormy night...", head_id: nil, tail_id: nil>
+=> #<PageFile id: "page-1", page_number: 1, text: "Once upon a midnight dreary...", head_id: nil, tail_id: nil>
 
 pf1.save
 => true
@@ -72,7 +72,7 @@ Once dependencies have been installed, type the following in the rails console t
 
 ```ruby
 Hydra::Works::GenerateThumbnail.call(pf1)
-=> #<PageFile id: "page-1", page_number: 1, text: "It was a dark and stormy night...", head_id: nil, tail_id: nil>
+=> #<PageFile id: "page-1", page_number: 1, text: "Once upon a midnight dreary...", head_id: nil, tail_id: nil>
 
 pf1.files
 => [#<Hydra::PCDM::File uri="http://127.0.0.1:8983/fedora/rest/dev/page-1/files/a64557f8-1c74-4cf0-9d55-3acaebf98bc7" >, #<Hydra::PCDM::File uri="http://127.0.0.1:8983/fedora/rest/dev/page-1/files/59c82c36-8c75-4c48-9af9-0d39835bc29f" >]

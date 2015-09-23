@@ -110,8 +110,8 @@ ActiveFedora: loading solr config from /Users/elr37/Documents/__DEVELOPMENT__/__
 Attempted to init base path `dev`, but it already exists
 => #<Collection id: "col-1", title: nil, head_id: nil, tail_id: nil>
 
-col.title = "Publications by Edgar Allan Poe"
-=> "Publications by Edgar Allan Poe"
+col.title = "Works by Edgar Allan Poe"
+=> "Works by Edgar Allan Poe"
 
 col.save
 => true
@@ -130,7 +130,7 @@ puts col.resource.dump(:ttl)
      <http://fedora.info/definitions/v4/repository#Resource>,
      <http://www.jcp.org/jcr/mix/1.0lastModified>,
      <http://www.jcp.org/jcr/mix/1.0referenceable>;
-   <http://purl.org/dc/terms/title> "Publications by Edgar Allan Poe";
+   <http://purl.org/dc/terms/title> "Works by Edgar Allan Poe";
    <http://fedora.info/definitions/v4/repository#created> "2015-09-18T21:21:39.477Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
    <http://fedora.info/definitions/v4/repository#createdBy> "bypassAdmin";
    <http://fedora.info/definitions/v4/repository#exportsAs> <http://127.0.0.1:8983/fedora/rest/dev/col-1/fcr:export?format=jcr/xml>;
@@ -153,7 +153,7 @@ We've created a new Collection object in the repository.  You can see that it ha
 
 ```text
 col.title
- => "Publications by Edgar Allan Poe"
+ => "Works by Edgar Allan Poe"
 ```
 
 Finally we'll get the Fedora URI and the abbreviated version (`id`) of the object:
@@ -393,7 +393,7 @@ col.generic_works
 => [#<BibliographicWork id: "work-1", title: "The Raven", author: "Poe, Edgar Allan", head_id: nil, tail_id: nil>]
 
 bw.in_collections
-=> [#<Collection id: "col-1", title: "Publications by Edgar Allan Poe", head_id: nil, tail_id: nil>]
+=> [#<Collection id: "col-1", title: "Works by Edgar Allan Poe", head_id: nil, tail_id: nil>]
 
 bw.generic_files
 => [#<BibliographicFile id: "gfile-1", title: "The Raven pdf", head_id: nil, tail_id: nil>]
@@ -441,7 +441,7 @@ Let's also see that this collection has been ingested into the Solr search index
       </arr>
       <str name="id">col-1</str>
       <arr name="object_profile_ssm">
-        <str>{"id":"col-1","title":"Publications by Edgar Allan Poe","head_id":null,"tail_id":null}</str>
+        <str>{"id":"col-1","title":"Works by Edgar Allan Poe","head_id":null,"tail_id":null}</str>
       </arr>
       <long name="_version_">1512687586453225472</long>
       <date name="timestamp">2015-09-18T21:21:39.905Z</date>
@@ -584,7 +584,7 @@ The to_solr method is what generates the solr document for your objects.  To see
 
 ```text
 col.to_solr
-=> {"system_create_dtsi"=>"2015-09-21T01:50:40Z", "system_modified_dtsi"=>"2015-09-21T01:54:28Z", "active_fedora_model_ssi"=>"Collection", "has_model_ssim"=>["Collection"], :id=>"col-1", "object_profile_ssm"=>"{\"id\":\"col-1\",\"title\":\"Publications by Edgar Allan Poe\",\"head_id\":\"col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0\",\"tail_id\":\"col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0\"}", "first_ssim"=>["col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0"], "last_ssim"=>["col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0"], "object_ids_ssim"=>["work-1"], "member_ids_ssim"=>["work-1"], "collection_ids_ssim"=>[]}
+=> {"system_create_dtsi"=>"2015-09-21T01:50:40Z", "system_modified_dtsi"=>"2015-09-21T01:54:28Z", "active_fedora_model_ssi"=>"Collection", "has_model_ssim"=>["Collection"], :id=>"col-1", "object_profile_ssm"=>"{\"id\":\"col-1\",\"title\":\"Works by Edgar Allan Poe\",\"head_id\":\"col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0\",\"tail_id\":\"col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0\"}", "first_ssim"=>["col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0"], "last_ssim"=>["col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0"], "object_ids_ssim"=>["work-1"], "member_ids_ssim"=>["work-1"], "collection_ids_ssim"=>[]}
 
 bw.to_solr
 => {"system_create_dtsi"=>"2015-09-21T01:51:55Z", "system_modified_dtsi"=>"2015-09-21T01:51:55Z", "active_fedora_model_ssi"=>"BibliographicWork", "has_model_ssim"=>["BibliographicWork"], :id=>"work-1", "object_profile_ssm"=>"{\"id\":\"work-1\",\"title\":\"The Raven\",\"author\":\"Poe, Edgar Allan\",\"abstract\":\"A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of "forgotten lore.\",\"head_id\":\"work-1/members/87a766a2-c7ba-4875-898d-fd51f78ea437\",\"tail_id\":\"work-1/members/87a766a2-c7ba-4875-898d-fd51f78ea437\"}", "first_ssim"=>["work-1/members/87a766a2-c7ba-4875-898d-fd51f78ea437"], "last_ssim"=>["work-1/members/87a766a2-c7ba-4875-898d-fd51f78ea437"], "object_ids_ssim"=>["gfile-1"]}
@@ -644,7 +644,7 @@ Now, **restart the rails console** and we can load the objects we previously cre
 
 ```text
 col = Collection.find("col-1")
-=> #<Collection id: "col-1", title: "Publications by Edgar Allan Poe", head_id: "col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0", tail_id: "col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0">
+=> #<Collection id: "col-1", title: "Works by Edgar Allan Poe", head_id: "col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0", tail_id: "col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0">
 bw = BibliographicWork.find("work-1")
 => #<BibliographicWork id: "work-1", title: "The Raven", author: "Poe, Edgar Allan", abstract: "A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'.", head_id: nil, tail_id: nil>
 bf = BibliographicFile.find("gfile-1")
@@ -655,7 +655,7 @@ Check and see that to_solr includes the title, author, and abstract fields.
 
 ```text
 col.to_solr
-=> {"system_create_dtsi"=>"2015-09-21T01:50:40Z", "system_modified_dtsi"=>"2015-09-21T01:54:28Z", "active_fedora_model_ssi"=>"Collection", "has_model_ssim"=>["Collection"], :id=>"col-1", "object_profile_ssm"=>"{\"id\":\"col-1\",\"title\":\"Publications by Edgar Allan Poe\",\"head_id\":\"col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0\",\"tail_id\":\"col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0\"}", "first_ssim"=>["col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0"], "last_ssim"=>["col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0"], "title_tesim"=>["Publications by Edgar Allan Poe"], "object_ids_ssim"=>["work-1"], "member_ids_ssim"=>["work-1"], "collection_ids_ssim"=>[]}
+=> {"system_create_dtsi"=>"2015-09-21T01:50:40Z", "system_modified_dtsi"=>"2015-09-21T01:54:28Z", "active_fedora_model_ssi"=>"Collection", "has_model_ssim"=>["Collection"], :id=>"col-1", "object_profile_ssm"=>"{\"id\":\"col-1\",\"title\":\"Works by Edgar Allan Poe\",\"head_id\":\"col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0\",\"tail_id\":\"col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0\"}", "first_ssim"=>["col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0"], "last_ssim"=>["col-1/members/40cee069-3ca6-4447-a531-a4f6555e8ca0"], "title_tesim"=>["Works by Edgar Allan Poe"], "object_ids_ssim"=>["work-1"], "member_ids_ssim"=>["work-1"], "collection_ids_ssim"=>[]}
 bw.to_solr
 => {"system_create_dtsi"=>"2015-09-21T01:51:55Z", "system_modified_dtsi"=>"2015-09-21T01:54:21Z", "active_fedora_model_ssi"=>"BibliographicWork", "has_model_ssim"=>["BibliographicWork"], :id=>"work-1", "object_profile_ssm"=>"{\"id\":\"work-1\",\"title\":\"The Raven\",\"author\":\"Poe, Edgar Allan\",\"abstract\":\"A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of "forgotten lore.\",\"head_id\":null,\"tail_id\":null}", "title_tesim"=>["The Raven"], "author_tesim"=>["Poe, Edgar Allan"], "abstract_tesim"=>["A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'."], "object_ids_ssim"=>["gfile-1"]}
 bf.to_solr
@@ -682,7 +682,7 @@ If you refresh the document result from solr ([[http://localhost:8983/solr/selec
 
 ```xml
 <arr name="title_tesim">
-    <str>Publications by Edgar Allan Poe</str>
+    <str>Works by Edgar Allan Poe</str>
 </arr>
 ```
 

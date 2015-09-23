@@ -97,4 +97,4 @@ git commit -m "Disabled access controls and set default search fields"
 ```
 
 # Next Step
-This completes the basic tutorial.  Go on to **BONUS** [[Lesson: Adding pages to a bibliographic resource work]] or explore other [Dive into Hydra-Works](Dive into Hydra-Works#Bonus) tutorial bonus lessons.
+This completes the basic tutorial.  Go on to **BONUS** [[Lesson: Add pages to a bibliographic resource work]] or explore other [Dive into Hydra-Works](Dive into Hydra-Works#Bonus) tutorial bonus lessons.

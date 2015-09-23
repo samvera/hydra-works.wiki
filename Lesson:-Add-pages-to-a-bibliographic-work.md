@@ -44,8 +44,8 @@ pf1 = PageFile.new("page-1")
 pf1.page_number = 1
 => 1
 
-pf1.text = "It was a dark and stormy night..."
-=> "It was a dark and stormy night..."
+pf1.text = "Once upon a midnight dreary..."
+=> "Once upon a midnight dreary..."
 
 pf1.save
 => true
@@ -58,7 +58,7 @@ bw = BibliographicWork.find("work-1")
 => #<BibliographicWork id: "work-1", title: "The Raven", author: "Poe, Edgar Allan", abstract: "A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'.">
 
 bw.generic_files << pf1
-=> [#<BibliographicFile id: "gfile-1", title: "The Raven pdf", head_id: nil, tail_id: nil>, #<PageFile id: "page-1", page_number: 1, text: "It was a dark and stormy night...", head_id: nil, tail_id: nil>]
+=> [#<BibliographicFile id: "gfile-1", title: "The Raven pdf", head_id: nil, tail_id: nil>, #<PageFile id: "page-1", page_number: 1, text: "Once upon a midnight dreary...", head_id: nil, tail_id: nil>]
 ```
 
 For fun, let's create another page so we can have more than one page to play around with.
@@ -77,7 +77,7 @@ pf2.save
 => true
 
 bw.generic_files << pf2
-=> [#<BibliographicFile id: "gfile-1", title: "The Raven pdf", head_id: nil, tail_id: nil>, #<PageFile id: "page-1", page_number: 1, text: "It was a dark and stormy night...", head_id: nil, tail_id: nil>, #<PageFile id: "page-2", page_number: 2, text: "The End", head_id: nil, tail_id: nil>]
+=> [#<BibliographicFile id: "gfile-1", title: "The Raven pdf", head_id: nil, tail_id: nil>, #<PageFile id: "page-1", page_number: 1, text: "Once upon a midnight dreary...", head_id: nil, tail_id: nil>, #<PageFile id: "page-2", page_number: 2, text: "The End", head_id: nil, tail_id: nil>]
 ```
 
 ### Step 3: In the Console, find all the pages
@@ -86,7 +86,7 @@ Now that we have pages, how can we get a list of all pages?
 
 ```ruby
 bw.generic_files
-=> [#<BibliographicFile id: "gfile-1", title: "The Raven pdf", head_id: nil, tail_id: nil>, #<PageFile id: "page-1", page_number: 1, text: "It was a dark and stormy night...", head_id: nil, tail_id: nil>, #<PageFile id: "page-2", page_number: 2, text: "The End", head_id: nil, tail_id: nil>]
+=> [#<BibliographicFile id: "gfile-1", title: "The Raven pdf", head_id: nil, tail_id: nil>, #<PageFile id: "page-1", page_number: 1, text: "Once upon a midnight dreary...", head_id: nil, tail_id: nil>, #<PageFile id: "page-2", page_number: 2, text: "The End", head_id: nil, tail_id: nil>]
 ```
 
 Hmmm, that returns the bibliographic resource file and all the page files.  Can I make it just return page files?
@@ -129,7 +129,7 @@ bw = BibliographicWork.find("work-1")
  
 
 bw.pages
-=> [#<PageFile id: "page-1", page_number: 1, text: "It was a dark and stormy night...", head_id: nil, tail_id: nil>, #<PageFile id: "page-2", page_number: 2, text: "The End", head_id: nil, tail_id: nil>]
+=> [#<PageFile id: "page-1", page_number: 1, text: "Once upon a midnight dreary...", head_id: nil, tail_id: nil>, #<PageFile id: "page-2", page_number: 2, text: "The End", head_id: nil, tail_id: nil>]
 ```
 
 ### Step 4: How does this look in Fedora?
@@ -155,4 +155,4 @@ git commit -m "Created a page file model with relationship to the bibliographic 
 ```
 
 # Next Step
-Go on to **BONUS** [[Lesson: Adding attached files]] or explore other [Dive into Hydra-Works](Dive into Hydra-Works#Bonus) tutorial bonus lessons.
+Go on to **BONUS** [[Lesson: Add attached files]] or explore other [Dive into Hydra-Works](Dive into Hydra-Works#Bonus) tutorial bonus lessons.
