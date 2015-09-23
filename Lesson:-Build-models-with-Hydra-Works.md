@@ -92,10 +92,10 @@ git commit -m "Create initial collection, work, and generic file models using Hy
 Let's take a look at how this class works.  We'll start the rails console by typing 
 
 ```bash
-$> rails console
+$ rails console
 ```
 
-(Or you can abbreviate this as ```rails c```.)
+(Or you can abbreviate this as `rails c`.)
 
 You should see something like `Loading development environment (Rails 4.2.0)`.  Now you're in a "[REPL](http://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop)", or *interactive ruby console* that has all of your Rails application's code and configuration loaded. 
 
@@ -468,7 +468,7 @@ Let's also see that this collection has been ingested into the Solr search index
 </response>
 ```
 
-### Step 11: See what your Book Work looks like in Fedora and Solr
+### Step 11: See what your bibliographic work looks like in Fedora and Solr
 
 If we go to the URI of your object in a browser; i.e. [http://127.0.0.1:8983/fedora/rest/dev/work-1](http://127.0.0.1:8983/fedora/rest/dev/work-1), we should see what it looks like in Fedora.  In the properties section you should see the attributes we set:
 
@@ -522,7 +522,7 @@ Let's also see that this bibliographic resource work has been ingested into the 
 </response>
 ```
 
-### Step 12: See what your Book File looks like in Fedora and Solr
+### Step 12: See what your bibliographic file looks like in Fedora and Solr
 
 If we go to the URI of your object in a browser; i.e. [http://127.0.0.1:8983/fedora/rest/dev/gfile-1](http://127.0.0.1:8983/fedora/rest/dev/gfile-1), we should see what it looks like in Fedora.  In the properties section you should see the attributes we set:
 
@@ -578,7 +578,7 @@ Let's also see that this bibliographic resource file has been ingested into the 
 </response>
 ```
 
-### Step 13: In the console, see how your Collection, Book Work, and Book File metadata are indexed into Solr
+### Step 13: In the console, see how your collection, bibliographic work, and bibliographic file metadata are indexed into Solr
 
 The to_solr method is what generates the solr document for your objects.  To see the full solr document for the collection, bibliographic resource work, and bibliographic resource file we created, call:
 
@@ -597,7 +597,7 @@ As you can see, the the author, title, and abstract values are not indexed (excl
 
 Once you're done, exit the console by typing ```exit```
 
-### Step 14: Change how your Collection, Book Work, and Book File metadata are indexed into Solr
+### Step 14: Change how your collection, bibliographic work, and bibliographic file metadata are indexed into Solr
 
 To make the Collection model index title, you need to reopen `app/models/collection.rb` and change the class to look like this:
 
@@ -710,7 +710,7 @@ If you refresh the document result from solr ([[http://localhost:8983/solr/selec
 
 **Aside:** The strange suffixes on the field names are provided by [solrizer](http://github.com/projecthydra/solrizer). You can read about them in the [solrizer documentaton](https://github.com/projecthydra/hydra-head/wiki/Solr-Schema). In short, the **_tesim** suffix tells Solr to treat the values as _**t**ext_ in the _**e**nglish_ language that should be _**s**tored_, _**i**ndexed_ and allowed to be _**m**ultivalued_. This _tesim suffix is a useful catch-all that gets your searches working predictably with minimal fuss. As you encounter cases where you need to index your content in more nuanced ways, there are ways to change these suffixes in order to achieve different results in Solr.
 
-#### Why don't the Collection and Book show up in Blacklight?
+#### Why don't the collection, bibliographic work, and bibliographic file show up in Blacklight?
 
 Now your object is indexed properly, but it **won't show up in Blacklight's search results** until you've turned off access controls and added the appropriate fields to Blacklight's queries.
 

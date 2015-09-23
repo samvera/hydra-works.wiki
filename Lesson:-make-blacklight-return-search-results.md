@@ -39,7 +39,11 @@ Visit or reload the page at [[http://localhost:3000/]].  You should see the Blac
 
 ### Step 3: Get rid of infrastructure objects
 
-When you left the search box empty and pressed return, you saw your bibliographic resource, your collection, and a few other results.  Fedora keeps in-between objects for containers like the Collection.  For each member in the collection, it also keeps a proxy.  We don't want to display these infrastructure objects to users in the search results.  We can use filters to prevent their return in the result set from solr.
+When you left the search box empty and pressed return, you see your collection, bibliographic work, and your bibliographic file, and a few other results.  
+
+![screen shot 2015-09-12](https://raw.githubusercontent.com/wiki/projecthydra-labs/hydra-works/images/with_inbetween_objects.png)
+
+Fedora keeps in-between objects for containers like the Collection.  For each member in the collection, it also keeps a proxy.  We don't want to display these infrastructure objects to users in the search results.  We can use filters to prevent their return in the result set from solr.
 
 If you open ```app/controllers/catalog_controller.rb``` and look at the code near lines 15 you should see this:
 
@@ -62,9 +66,15 @@ This code modifies the search parameters defined in solrconfig.xml, allowing you
 
 Save catalog_controller.rb and verify that you no longer see the infrastructure objects.  Visit or reload the page at [[http://localhost:3000/]].  Delete all text in the search box and hit return.  You should see only the collection, bibliographic resource work and bibliographic resource file listed in the search results.
 
+![screen shot 2015-09-12](https://raw.githubusercontent.com/wiki/projecthydra-labs/hydra-works/images/without_inbetween_objects.png)
+
 ### Step 4: Tell Blacklight which fields to use in Queries
 
-In general, we always need to tell Blacklight which fields to search in.  Let's do that by setting the default 'qf' solr parameter.  Open `app/controllers/catalog_controller.rb` and set the `default_solr_params` section (around line 15) to this:
+In general, we always need to tell Blacklight which fields to search in.  In the current default configuration of solr, title and author are searchable.  You can test this by searching for 'raven' and 'poe'.  
+
+Abstract is not searchable by default.  You can test this by searching for 'sorrow'.  You will see `No entries found` message.
+  
+Let's make abstract searchable by setting the default 'qf' solr parameter.  Open `app/controllers/catalog_controller.rb` and set the `default_solr_params` section (around line 15) to this:
 
 ```
     config.default_solr_params = {
@@ -97,4 +107,4 @@ git commit -m "Disabled access controls and set default search fields"
 ```
 
 # Next Step
-This completes the basic tutorial.  Go on to **BONUS** [[Lesson: Add pages to a bibliographic resource work]] or explore other [Dive into Hydra-Works](Dive into Hydra-Works#Bonus) tutorial bonus lessons.
+This completes the basic tutorial.  Go on to **BONUS** [[Lesson: Add pages to a bibliographic work]] or explore other [Dive into Hydra-Works](Dive into Hydra-Works#Bonus) tutorial bonus lessons.

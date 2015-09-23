@@ -97,9 +97,15 @@ Let's add a filter to the BibliographicWork that understands pages.  Add the fil
 class BibliographicWork < ActiveFedora::Base
   include Hydra::Works::GenericWorkBehavior
   filters_association :members, as: :pages, condition: :page?
-  property :title, predicate: ::RDF::DC.title, multiple: false
-  property :author, predicate: ::RDF::DC.creator, multiple: false
-  property :abstract, predicate: ::RDF::DC.abstract, multiple: false
+  property :title, predicate: ::RDF::DC.title, multiple: false do |index|
+    index.as :stored_searchable
+  end
+  property :author, predicate: ::RDF::DC.creator, multiple: false do |index|
+    index.as :stored_searchable
+  end
+  property :abstract, predicate: ::RDF::DC.abstract, multiple: false do |index|
+    index.as :stored_searchable
+  end
 end
 ```
 
@@ -121,26 +127,25 @@ def page?
 end
 ```
 
-Now, we can request just pages to be returned.
+Restart rails console.  Now, we can request just pages to be returned.
 
 ```ruby
 bw = BibliographicWork.find("work-1")
 => #<BibliographicWork id: "work-1", title: "The Raven", author: "Poe, Edgar Allan", abstract: "A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'.">
  
-
 bw.pages
 => [#<PageFile id: "page-1", page_number: 1, text: "Once upon a midnight dreary...", head_id: nil, tail_id: nil>, #<PageFile id: "page-2", page_number: 2, text: "The End", head_id: nil, tail_id: nil>]
 ```
 
 ### Step 4: How does this look in Fedora?
 
-Let's look at the RDF that active-fedora uses to represent these relationships. To see that content, either output it on the command line like this:
+Let's look at the RDF that active-fedora uses to represent these relationships. View the page file in Fedora at: [http://127.0.0.1:8983/fedora/rest/dev/page-1](http://127.0.0.1:8983/fedora/rest/dev/page-1)
 
 The page file has the following properties in Fedora...
 
 ![screen shot 2015-09-12](https://raw.githubusercontent.com/wiki/projecthydra-labs/hydra-works/images/fedora_page-1.png)
 
-The updated bibliographic resource work with two pages has the following properties in Fedora...
+View the update bibliographic work in Fedora at: [http://127.0.0.1:8983/fedora/rest/dev/work-1](http://127.0.0.1:8983/fedora/rest/dev/work-1) The updated bibliographic resource work with two pages has the following properties in Fedora...
 
 ![screen shot 2015-09-12](https://raw.githubusercontent.com/wiki/projecthydra-labs/hydra-works/images/fedora_work-1-ext.png)
 

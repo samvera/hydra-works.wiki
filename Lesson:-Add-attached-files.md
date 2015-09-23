@@ -1,5 +1,3 @@
-![Warning - under construction](https://raw.githubusercontent.com/wiki/projecthydra-labs/hydra-works/images/warning.jpg)__WARNING__ - This page is under construction and not fully tested for accuracy.
-
 # Goals
 * Attaching file sub-resources to models
 * See where files are stored in Fedora objects and how to retrieve them
@@ -87,21 +85,30 @@ Copy the URL from `pf1.thumbnail` and paste it into your browser.  You will need
 
 ### Step 6: Generate full text derivative
 
-NOTE: The process for generating derivatives is not fully defined at the writing of this tutorial.  The example below worked at the time of Hydra Connect 2015 in Sept 2015.
-
 To generate the full text derivative, type the following in the rails console.
 
 ```ruby
 extracted_text = Hydra::Works::FullTextExtractionService.run(pf1)
+=> # all the text for page 1
+
 pf1.build_extracted_text
+=> #<Hydra::PCDM::File uri="http://127.0.0.1:8983/fedora/rest/dev/page-1/files/7d761246-e65b-48d1-b6c3-0e9537cdf5f2" >
+
 pf1.extracted_text.content = extracted_text
+=> # all the text for page 1
+
+pf1.save
+=> true
+
+pf1.extracted_text
+=> #<Hydra::PCDM::File uri="http://127.0.0.1:8983/fedora/rest/dev/page-1/files/7d761246-e65b-48d1-b6c3-0e9537cdf5f2" >
 ```
 
-_NOTE: I get a NOT FOUND error when trying to run this code._
+_NOTE: The process for generating derivatives is under review and will likely change such that all derivatives are generated through the hydra-derivatives gem._
 
 ### Step 7: View the extracted text from Fedora
 
-Copy the URL from `pf1.extracted_text` and paste it into your browser.    You will need to enter your fedora user and password (default username/password  `fedoraAdmin/fedoraAdmin`).
+Copy the URL from `pf1.extracted_text` and paste it into your browser.  You will need to enter your fedora user and password (default username/password  `fedoraAdmin/fedoraAdmin`).
 
 # Next Step
 Proceed to **BONUS** [[Lesson: Generate Rails Scaffolding for Creating and Editing Bibliographic Resources]] or explore other [Dive into Hydra-Works](Dive into Hydra-Works#Bonus) tutorial bonus lessons.
