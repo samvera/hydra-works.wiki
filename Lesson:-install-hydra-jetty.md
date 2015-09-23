@@ -87,7 +87,7 @@ git commit -m "Adds /jetty to .gitignore"
 
 ### Step 3: Configure and Start Jetty
 
-To configure jetty for use with Hydra-Works, we need to modify the demo app's `Rakefile`.  Open `Rakefile` at the root directory of the `hydra-works-demo` rails app and add the import statement such that the file now looks like...
+To configure jetty for use with Hydra-Works, we need to modify the demo app's `Rakefile`.  Open `Rakefile` at the root directory of the `hydra-works-demo` rails app and add the import statement such that the file looks like...
 
 ```text
 require File.expand_path('../config/application', __FILE__)
@@ -98,7 +98,9 @@ import File.join(Gem::Specification.find_by_name('hydra-works').gem_dir,
 Rails.application.load_tasks
 ```
 
-Now run the configuration specific to Hydra-Works.  At the project root, type 
+_NOTE: Long term, the import statement above will likely be placed in the main hydra generation process and you will not need to add it to the demo app's `Rakefile`._
+
+Run the configuration specific to Hydra-Works.  At the project root, type...
 
 ```text
 rake jetty:clean
