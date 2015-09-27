@@ -1,3 +1,4 @@
+[[Home]]
 * [[Dive into Hydra-Works]]
  * [[Lesson: Generate a Rails Application]]
  * [[Lesson: Add the Hydra Dependencies]]
@@ -7,6 +8,6 @@
  * [[Lesson: Make Blacklight Return Search Results]]
  * [[Lesson: Add pages to a bibliographic work]]
  * [[Lesson: Add attached files]]
- * Lesson: Generate Rails Scaffolding for Creating and Editing Bibliographic Works   -- COMING SOON
+ * [[Lesson: Generate Rails Scaffolding for Creating and Editing]]
 * [[Aggregations API Documentation]]
 * [Application Profile](https://github.com/duraspace/pcdm/wiki)

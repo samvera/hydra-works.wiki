@@ -42,7 +42,7 @@ You've completed the main tutorial, the following lessons can be completed in an
 
 1. [[Lesson: Adding pages to a bibliographic work]]  
 1. [[Lesson: Adding attached files]]
-1. Lesson: Generate Rails Scaffolding for Creating and Editing Bibliographic Works   -- COMING SOON
+1. [[Lesson: Generate Rails Scaffolding for Creating and Editing]]
 
 # Next Steps
 You've finished the initial Hydra tutorial and learned about setting up the basic hydra framework and building basic data models with Hydra-Works provided in a default hydra install.  There is still lots more to learn.  At this point, you can explore the ideas in this tutorial further by spending some time building out your models to support more complex metadata, further customizing your application views, and/or adding tests to make your applications more robust and easy to maintain.

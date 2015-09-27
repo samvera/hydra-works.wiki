@@ -602,8 +602,8 @@ Once you're done, exit the console by typing ```exit```
 To make the Collection model index title, you need to reopen `app/models/collection.rb` and change the class to look like this:
 
 ```ruby
-class Collection < ActiveFedora::Base   
-  include Hydra::Works::CollectionBehavior 
+class Collection < ActiveFedora::Base
+  include Hydra::Works::CollectionBehavior
   property :title, predicate: ::RDF::DC.title, multiple: false do |index|
     index.as :stored_searchable
   end
@@ -614,7 +614,7 @@ To make the BibliographicWork model index the author, title, and abstract fields
 
 ```ruby
 class BibliographicWork < ActiveFedora::Base
-  include Hydra::Works::GenericWorkBehavior 
+  include Hydra::Works::GenericWorkBehavior
   property :title, predicate: ::RDF::DC.title, multiple: false do |index|
     index.as :stored_searchable
   end
@@ -631,7 +631,7 @@ To make the BibliographicFile model index title field, you need to reopen `app/m
 
 ```ruby
 class BibliographicFile < ActiveFedora::Base
-  include Hydra::Works::GenericFileBehavior 
+  include Hydra::Works::GenericFileBehavior
   property :title, predicate: ::RDF::DC.title, multiple: false do |index|
     index.as :stored_searchable
   end

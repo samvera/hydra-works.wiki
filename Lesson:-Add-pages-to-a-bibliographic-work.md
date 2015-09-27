@@ -18,9 +18,6 @@ class PageFile < ActiveFedora::Base
     index.as :stored_searchable
     index.type :integer
   end  
-  property :text, predicate: ::RDF::URI.new('http://opaquenamespace.org/hydra/pageText'), multiple: false do |index|
-    index.as :stored_searchable
-  end
 end
 
 ```
@@ -43,9 +40,6 @@ pf1 = PageFile.new("page-1")
 
 pf1.page_number = 1
 => 1
-
-pf1.text = "Once upon a midnight dreary..."
-=> "Once upon a midnight dreary..."
 
 pf1.save
 => true
@@ -70,15 +64,14 @@ pf2 = PageFile.new("page-2")
 pf2.page_number = 2
 => 2
 
-pf2.text = "The End"
-=> "The End"
-
 pf2.save
 => true
 
 bw.generic_files << pf2
 => [#<BibliographicFile id: "gfile-1", title: "The Raven pdf", head_id: nil, tail_id: nil>, #<PageFile id: "page-1", page_number: 1, text: "Once upon a midnight dreary...", head_id: nil, tail_id: nil>, #<PageFile id: "page-2", page_number: 2, text: "The End", head_id: nil, tail_id: nil>]
 ```
+
+There are two more pages for __The Raven__.  You can add those now if you want.
 
 ### Step 3: In the Console, find all the pages
 
@@ -91,7 +84,13 @@ bw.generic_files
 
 Hmmm, that returns the bibliographic resource file and all the page files.  Can I make it just return page files?
 
-Let's add a filter to the BibliographicWork that understands pages.  Add the filters_association line between the include of GenericWorkBehavior and the property statements such that BibliographicWork model at `app/models/bibliographic_work.rb` now looks like...
+Let's add a filter to the BibliographicWork that understands pages.  Add the filters_association line between the include of GenericWorkBehavior and the property statements. 
+
+```
+  filters_association :members, as: :pages, condition: :page?
+```
+
+such that BibliographicWork model at `app/models/bibliographic_work.rb` now looks like...
 
 ```ruby
 class BibliographicWork < ActiveFedora::Base
@@ -111,7 +110,7 @@ end
 
 For the filter to find pages, we need to define the condition method ```page?``` in each of the generic file classes.  
 
-Add the following method to the end of app/models/page_file.rb to identify this model as a page.
+Add the following method to the end of `app/models/page_file.rb` to identify this model as a page.
 
 ```ruby
 def page?
