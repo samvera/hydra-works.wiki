@@ -15,9 +15,9 @@ Once you've created an object and saved it in Fedora, you also want to be able t
 ## Terminology
 
 ### PCDM
-**pcdm-collection** can have collections and/or objects as members.  It is used to organization.
+**pcdm-collection** can have collections and/or objects as members.  It is used for organization.
 
-**pcdm-object** can have objects as members amd can hold binary files.
+**pcdm-object** can have objects as members and can hold binary files.
 
 ![pcdm model 2015-09-14](https://raw.githubusercontent.com/wiki/projecthydra-labs/hydra-works/images/pcdm_model2.png)
 
