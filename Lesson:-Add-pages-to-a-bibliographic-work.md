@@ -70,6 +70,9 @@ pf2 = PageFile.new("page-2")
 pf2.page_number = 2
 => 2
 
+pf2.text = "The End"
+=> "The End"
+
 pf2.save
 => true
 
