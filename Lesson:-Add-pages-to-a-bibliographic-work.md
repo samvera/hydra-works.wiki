@@ -44,6 +44,9 @@ pf1 = PageFile.new("page-1")
 pf1.page_number = 1
 => 1
 
+pf1.text = "Once upon a midnight dreary..."
+=> "Once upon a midnight dreary..."
+
 pf1.save
 => true
 ```
