@@ -27,6 +27,8 @@ end
 
 This is very similar to how our RDF-based BibliographicFile class looks, we're just adding different attributes defined by different predicates.  I.E. a bibliographic resource has an _author_ and a _title_, while a Page has a _page_number_ and _text_.
 
+_NOTE: We are adding the text property here to hold the text of the page.  In the next lesson, we will see how to attach a file that could be a pdf, jpg, or some other format to serve as the text for the page._
+
 > ASIDE #1: It's generally best practice to use well-known RDF predicates when defining metadata terms, e.g. using DC.title for your title term. In some cases, however, RDF ontologies don't exist to express the concepts we want to track.  Surprisingly, page numbers are in this group; therefore, we have used a predicate registry created by the community to define our page number predicate: <span>http:/</span>/opaquenamespace.org/hydra/pageNumber.  
 
 > ASIDE #2: We are explicitly assigning a type for the page number index.  This lets us control our indexing and searching to use integer sorting (e.g. 1,2,3,4,...9,10,11) instead of the default lexical sorting use for strings (e.g. '1','10','11','2','21','27','5','6','60').  By default, Hydra and Active Fedora assume all metadata are text values.  You can find additional information on the available indexing options in the [Solrizer ReadME](https://github.com/projecthydra/solrizer) and in the [solrizer code that defines the default indexing strategies](https://github.com/projecthydra/solrizer/blob/master/lib/solrizer/default_descriptors.rb)

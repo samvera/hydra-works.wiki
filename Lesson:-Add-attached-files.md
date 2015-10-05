@@ -12,6 +12,8 @@ In this case, we'll add a file where we can store a pdf of a page.
 
 ### Step 1: In the console, add a content file resource to the Page model
 
+When we originally built the PageFile model, we added a property named text to hold the text of the page.  But for those who have electronic versions of pages, you will want to upload a file instead.  The following shows how to attach a content file and later steps will show how to create derivatives of the content file.
+ 
 By defining our PageFile model to include the behaviors of a generic file, it is ready to have the page content uploaded.  Each file you want to upload will go into a separate generic file.  Generic files are defined to hold one uploaded content file and any number of derivatives of the uploaded content, for example a thumbnail image file and full text file.  The following shows an example of uploading a content file.
 
 ```ruby
