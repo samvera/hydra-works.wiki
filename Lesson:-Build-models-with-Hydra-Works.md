@@ -382,9 +382,13 @@ Add a work into a collection and add a generic file into a work (all created in 
 ```
 col.generic_works << bw
 => [#<BibliographicWork id: "work-1", title: "The Raven", author: "Poe, Edgar Allan", abstract: "A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'.", head_id: nil, tail_id: nil>]
+col.save
+=> true
 
 bw.generic_files << bf
 => [#<BibliographicFile id: "gfile-1", title: "The Raven pdf", head_id: nil, tail_id: nil>]
+bw.save
+=> true
 ```
 
 See a list of all works in a collection and all generic files in a work and their reverse relationships:
