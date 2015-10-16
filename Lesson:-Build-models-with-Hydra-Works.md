@@ -149,7 +149,7 @@ puts col.resource.dump(:ttl)
 => nil
 ```
 
-We've created a new Collection object in the repository.  You can see that it has a URI (Fedora Commons persistence identifier) of 'http://127.0.0.1:8983/fedora/rest/dev/work-1' (default username/password  `fedoraAdmin/fedoraAdmin`).  Because you set title, you can see it is also stored in the RDF graph.  We can use those values by calling their accessors.
+We've created a new Collection object in the repository.  You can see that it has a URI (Fedora Commons persistence identifier) of 'http://127.0.0.1:8983/fedora/rest/dev/col-1' (default username/password  `fedoraAdmin/fedoraAdmin`).  Because you set title, you can see it is also stored in the RDF graph.  We can use those values by calling their accessors.
 
 ```text
 col.title
