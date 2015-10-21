@@ -117,4 +117,4 @@ Copy the URL from `pf1.extracted_text` and paste it into your browser.  You will
 If you like, this is a good time to use this same process to add the other pages of __The Raven__ to the other page files.
 
 # Next Step
-Proceed to **BONUS** [[Lesson: Generate Rails Scaffolding for Creating and Editing Bibliographic Resources]] or explore other [Dive into Hydra-Works](Dive into Hydra-Works#Bonus) tutorial bonus lessons.
+Proceed to **BONUS** [[Lesson: Generate Rails Scaffolding for Creating and Editing]] or explore other [Dive into Hydra-Works](Dive into Hydra-Works#Bonus) tutorial bonus lessons.
