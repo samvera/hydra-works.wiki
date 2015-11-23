@@ -1,6 +1,6 @@
 ***
 
-![warning|width=60px,height=60px](https://raw.githubusercontent.com/wiki/projecthydra-labs/hydra-works/images/warning.jpg) **Warning:** The API has changed since it was originally documented.  This document is currently out of date.  Hopefully, it will be updated soon.  
+![warning](https://raw.githubusercontent.com/wiki/projecthydra-labs/hydra-works/images/warning.jpg) **Warning:** The API has changed since it was originally documented.  This document is currently out of date.  Hopefully, it will be updated soon.  
 
 In the mean time, there is one change to note for sure...
 
