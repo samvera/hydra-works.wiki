@@ -1,3 +1,12 @@
+***
+
+Warning: The API has changed since it was originally documented.  This document is currently out of date.  Hopefully, it will be updated soon.  
+
+In the mean time, there is one change to note for sure...
+
+**You can only add to members.  You cannot add to filters.  Filters have become readonly.**
+
+***
 
 ### Defining an aggregation with multiple filters...
 
