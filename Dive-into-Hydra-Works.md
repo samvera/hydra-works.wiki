@@ -1,3 +1,10 @@
+
+***
+
+WARNING: This tutorial was known to work with the code base of hydra:works and hydra:pcdm at the time of Hydra Connect 2015.  There has been changes to the code base since that time that has broken parts of the tutorial.  Hopefully, the tutorial will be updated soon to get it back functional.  But as hydra:works and lower components of the stack evolve, the tutorial may break again.  Send a note to hydra-tech when you find it broken.  I watch hydra-tech and update the tutorial as time allows.
+
+***
+
 This tutorial is tested to work with [projecthydra/hydra](https://github.com/projecthydra/hydra/tree/pcdm) branch pcdm
 _Please update this wiki to reflect any other versions that have been tested._
 
