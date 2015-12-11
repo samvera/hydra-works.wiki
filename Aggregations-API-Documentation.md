@@ -1,224 +1,213 @@
 ***
 
-![warning](https://raw.githubusercontent.com/wiki/projecthydra-labs/hydra-works/images/warning.jpg) **Warning:** The API has changed since it was originally documented.  This document is out of date.  Hopefully, it will be updated soon.  
+![warning](https://raw.githubusercontent.com/wiki/projecthydra-labs/hydra-works/images/warning.jpg) **Warning:** The API is under active development.  It may have changed since the last update to the document.
 
-In the mean time, there is one change to note for sure...
+Last Update: 2015-12-09
 
-**You can only add to members.  You cannot add to filters.  Filters have become readonly.**
+***
+**Table of Contents**
+
+* [Introduction](#introduction)
+  * [Terminology](#terminology)
+  * [General expectations](#general-expectations)
+  * [Interaction behaviors for members and ordered members when using add and delete methods](#interaction-behaviors-for-members-and-ordered-members-when-using-add-and-delete-methods)
+* [Defining an aggregation](#defining-an-aggregation)
+* [Methods for members](#methods-for-members)
+  * [Add methods](#add-methods)
+  * [Delete methods](#delete-methods)
+  * [Get methods](#get-methods)
+* [Methods for ordered_members](#methods-for-ordered_members)
+  * [Add methods](#add-methods-1)
+  * [Delete methods](#delete-methods-1)
+  * [Get methods](#get-methods-1)
+  * [Move methods](#move-methods)
+* [Defining an aggregation with multiple filters](#defining-an-aggregation-with-multiple-filters)
+  
+***
+## Introduction
+
+#### Terminology
+
+* **members** - A set with each member in the set existing only once.  Order is unimportant and not guaranteed to be the same for each retrieval.
+* **ordered_members** - An ordered list where the same member may exist in the list multiple times.  The order is precise and will be returned in the same order for every retrieval.
+
+NOTE: There could be other terms for the roles that members and ordered_members plays depending on the name given the aggregation when it is defined.  Since PCDM and Works defines aggregations with name :members, the examples in this document use the accessor methods associated with that name.  See [Defining an aggregation](#defining-an-aggregation) for more information.
+
+#### General expectations
+
+* **members** should always be the set view of **ordered_members** and may have additional members not in **ordered_members**
+* the set of unique **ordered_members** will be a subset of **members**
+
+Example:
+* **ordered_members** => A, C, D, C, D --> unique set = A, C, D
+* **members** => A, B, C, D --> has unique set from order_members + B which is only in members
+
+*NOTE: You will not see a member in* ***ordered_members*** *that is not in* ***members***.
+
+#### Interaction behaviors for members and ordered members when using add and delete methods
+
+##### Add to members:
+* add to **members** one object with << will **NOT** append the object to **ordered_members**
+* add to **members** array of objects with += will **NOT** append any objects of the array to **ordered_members**
+* set **members** with = will remove from **ordered_members** any object that is no longer in **members**
+
+##### Add to ordered_members:
+* append one object to **ordered_members** with << will add it to **members** set iff the object is not already a part of the **members** set
+* append array of objects in order to **ordered_members** with += will add each object to **members** set iff the object is not already a part of the **members** set
+* set array of objects in order to **ordered_members** with = will add each object to **members** set iff the object was not already added to the **members** set 
+
+##### Delete from members:
+* delete one object from **members** with delete(obj) also deletes all instances of object from the **ordered_members** list
+
+##### Delete from ordered_members:
+* delete one object from **ordered_members** with delete(obj) will **NOT** delete anything from **members** 
+* delete one object from **ordered_members** with delete_at(obj,idx) will **NOT** delete anything from **members**
+
+***
+## Defining an aggregation
+
+```
+ordered_aggregation :members,
+                    has_member_relation: Vocab::PCDMTerms.hasMember,
+                    class_name: 'ActiveFedora::Base',
+                    type_validator: type_validator,
+                    through: :list_source
+```
+
+where:
+* **name** - (e.g. :members) - name of the list and determines the names of the accessor methods for the list.  All the examples in this doc assume the aggregation was defined with `:members` which generates accessor methods `members` and `ordered_members`
+* **has_member_relation** - predicate to use in the triple for `<aggregation_uri> __has_member_relation__ <resource_uri>`, (e.g. Vocab::PCDMTerms.hasMember, RDF::Vocab::ORE.aggregates)
+* **class_name** - instances of this class can be added as a member (using 'ActiveFedora::Base' covers all PCDM and Hydra:Works classes)
+* **type_validator** - (optional) name of method that validates members before adding
+* **through** - contained RDF source in which proxies are stored in Fedora
+
+***
+## Methods for members
+
+*NOTE: Examples assume that there is an instance of Hydra::Works::Collection col1 and instances of Hydra::Works::Work work1 - work5.*
+
+##### Add methods
+
+```
+col1.members = []                           # => []
+col1.members = [work1,work2]                # => [work1,work2] 
+col1.members << work3                       # => [work1,work3,work2]
+col1.members += [work4,work5]               # => [work1,work4,work5,work2,work3]
+```
+
+*NOTE: members is a set.  Adding a member that is already in the set leaves members unchanged.
+
+```
+col1.members = [work1,work2]                # => [work1,work2]
+col1.members << work1                       # => [work1,work2]
+```
+
+##### Delete methods
+
+*NOTE: Because deleting from members can also impact ordered_members, examples show effects on both.*
+
+```
+# setup
+col1.members = []                           # members => []                    ordered_members => []
+col1.ordered_members = [work1,work2,work3]  # members => [work1,work2,work3]   ordered_members => [work1,work2,work3]
+ 
+# delete 
+col1.members.delete(work2)                  # members => [work1,work3]         ordered_members = [work1,work3]
+```
+
+##### Get methods
+
+*NOTE: members is an unordered set.  Retrieving members multiple times could result in a different order.*
+
+```
+col1.members = [work1,work2,work3,work4]    # => [work1,work2,work3,work4]
+col1.members                                # => [work1,work3,work4,work5]
+col1.members                                # => [work3,work4,work1,work5]
+col1.members                                # => [work4,work1,work3,work5]
+```
+
+*NOTE: Although members is not an Array, it supports many of the same methods as Array.  The following methods will retrieve individual items from members.  Since members may not return the same ordering with each call.  If you are going to access individual members in this way, it is recommended that you store the results of col1.members in a variable first.*
+ 
+```
+members = col1.members                      # -> [work4,work1,work3,work5]
+members.first                               # => work4
+members.last                                # => work5
+members[2]                                  # => work3
+```
+
+You can try other Array methods too.  For example, `col1.members.each` is valid.
+
+***
+## Methods for ordered_members
+
+##### Add methods
+
+*NOTE: Results show changes in values for both members and ordered_members.*
+
+```
+col1.members = []                       # ordered_members => []                                      members => []
+col1.ordered_members = [work1,work2]    # ordered_members => [work1,work2]                           members => [work1,work2] 
+col1.ordered_members << work3           # ordered_members => [work1,work2,work3]                     members => [work1,work3,work2]
+col1.ordered_members += [work4,work5]   # ordered_members => [work1,work2,work3,work4,work5]         members => [work1,work4,work5,work2,work3]
+col1.ordered_members.insert_at(0,work2) # ordered_members => [work2,work1,work2,work3,work4,work5]   members => [work1,work4,work5,work2,work3]
+```
+
+*NOTE: ordered_members is an ordered list of some or all members in the members set.  Adding a member that is already in the ordered list leaves members unchanged, but adds the member to ordered_members.*
+
+```
+col1.members = []                       # ordered_members => []                     members => []
+col1.ordered_members = [work1,work2]    # ordered_members => [work1,work2]          members => [work1,work2]
+col1.ordered_members << work1           # ordered_members => [work1,work2,work1]    members => [work1,work2]
+```
+
+
+##### Delete methods
+
+*NOTE: Deleting from an ordered list removes the member from the ordered list effectively deleting the ordering, but leaves it as a member in the members set.*
+
+```
+# setup
+col1.members = []                                # ordered_members => []                          members => []
+col1.ordered_members = [work1,work2,work3,work2] # ordered_members => [work1,work2,work3,work2]   members => [work1,work2,work3]
+ 
+# delete 
+col1.ordered_members.delete(work2)               # ordered_members => [work1,work3]               members = [work1,work2,work3]
+col1.ordered_members.delete_at(1)                # ordered_members => [work1]                     members = [work1,work2,work3]
+```
+
+##### Get methods
+
+*NOTE: ordered_members is an ordered list.  Retrieving ordered_members multiple times will always result in the same order.*
+
+```
+col1.ordered_members = [work1,work2,work3,work2]    # => [work1,work2,work3,work2]
+col1.ordered_members                                # => [work1,work2,work3,work2]
+col1.ordered_members                                # => [work1,work2,work3,work2]
+col1.ordered_members                                # => [work1,work2,work3,work2]
+```
+
+*NOTE: Although ordered_members is not an Array, it supports many of the same methods as Array.  The following methods will retrieve individual items from ordered_members.*
+ 
+```
+col1.ordered_members.first                          # => work1
+col1.ordered_members.last                           # => work2
+col1.ordered_members[2]                             # => work3
+```
+
+You can try other Array methods too.  For example, `col1.ordered_members.each` is valid.
+
+
+##### Move methods
+
+*NOTE: To move, use delete and insert methods.*
+
+```
+col1.ordered_members = [work1,work2,work3,work2]    # => [work1,work2,work3,work2]
+obj = col1.delete_at[3]                             # => [work1,work2,work3]
+col1.insert_at[obj,0]                               # => [work2,work1,work2,work3]
+```
 
 ***
 
-### Defining an aggregation with multiple filters...
-
-```ruby
-aggregates :members, predicate: Vocab::PCDMTerms.hasMember,
-                     class_name: 'ActiveFedora::Base',
-                     type_validator: type_validator
-
-filters_association :members, as: :collections, condition: :works_collection?
-filters_association :members, as: :generic_works, condition: :works_generic_works?
-```
-
-This example shows the aggregation defined in hydra-pcdm gem and filter associations defined for Hydra::Works::Collection.  Similar filters are defined in Hdyra::Works::GenericWorks.
 
 
-### Using an aggregation with multiple filters...
-
-##### create an instance of the object holding the aggregation (e.g. Hydra::Works::Collection, Hydra::Works::GenericWork)
-```ruby
-col1 = Hydra::Works::Collection.new
-gw2 = Hydra::Works::GenericWork.new
-```
-
-##### validation of types
-```ruby
-col1.works_collection?            # => true
-col1.works_generic_work?          # => false
-
-gw1.works_collection?             # => false
-gw1.works_generic_work?           # => true
-```
-
-##### update the aggregation without filtering
-
-```ruby
-parent_col.members = [gw1,col1]   # => [gw1,col1]
-parent_col.members << gw2         # => [gw1,col1,gw2]
-parent_col.members << col2        # => [gw1,col1,gw2,col2]
-parent_col.members += [col3,gw3]  # => [gw1,col1,gw2,col2,col3,gw3]
-
-parent_work.members = [gw1,gw2]   # => [gw1,gw2]
-parent_work.members << gw3        # => [gw1,gw2,gw3]
-parent_work.members += [gw4,gw5]  # => [gw1,gw2,gw3,gw4,gw5]
-```
-
-##### retrieve from the aggregation without filtering
-```ruby
-parent_col.members                # => [gw1,col1,gw2,col2,col3,gw3]
-parent_col.member_ids             # => [gw1.id,col1.id,gw2.id,col2.id,col3.id,gw3.id]
-parent_col.collection_ids         # => [col1.id,col2.id,col3.id]
-parent_col.generic_work_ids       # => [gw1.id,gw2.id,gw3.id]
-
-parent_work.members               # => [gw1,gw2,gw3,gw4,gw5]
-parent_work.member_ids            # => [gw1.id,gw2.id,gw3.id,gw4.id,gw5.id]
-```
-
-##### update the aggregation with filtering
-
-###### Examples that PASS filter validation
-```ruby
-parent_work.collections = [col1,col2,col3]    # => [col1,col2,col3]
-parent_col.collections << col4                # => [col1,col2,col3,col4]
-parent_col.collections += [col5,col6]         # => [col1,col2,col3,col4,col5,col6]
-
-parent_col.generic_works = [col1,col2,col3]   # => [col1,col2,col3]
-parent_col.generic_works << col4              # => [col1,col2,col3,col4]
-parent_col.generic_works += [col5,col6]       # => [col1,col2,col3,col4,col5,col6]
-
-parent_work.generic_works = [gw1,gw2,gw3]     # => [gw1,gw2,gw3]
-parent_work.generic_works << gw4              # => [gw1,gw2,gw3,gw4]
-parent_work.generic_works += [gw5,gw6]        # => [gw1,gw2,gw3,gw4,gw5,gw6]
-```
-
-###### Examples that FAIL filter validation
-```ruby
-parent_col.members = [gfile1]       # => SHOULD raise error, but doesn't -- raise ArgumentError - "Hydra::Works::GenericFile::Base with ID: gfile-1 was expected to works_collection?, but it was false"
-parent_col.members << gfile2        # => SHOULD raise error, but doesn't -- raise ArgumentError - "Hydra::Works::GenericFile::Base with ID: gfile-2 was expected to works_collection?, but it was false"
-parent_col.members += [gfile3]      # => SHOULD raise error, but doesn't -- raise ArgumentError - "Hydra::Works::GenericFile::Base with ID: gfile-3 was expected to works_collection?, but it was false"
-
-_NOTE: Setting through #members methods only validates that the object being set is_a ActiveFedora::Base.  It should validate that only Hydra::Works::Collections and Hydra::Works::GenericWorks can be added as members.  Use methods #collections and #generic_works to insure proper validation._
-
-parent_col.collections = [gw1]      # => raise ArgumentError - "Hydra::Works::GenericWork::Base with ID: gw-1 was expected to works_collection?, but it was false"
-parent_col.collections << gw2       # => raise ArgumentError - "Hydra::Works::GenericWork::Base with ID: gw-2 was expected to works_collection?, but it was false"
-parent_col.collections += [gw3]     # => raise ArgumentError - "Hydra::Works::GenericWork::Base with ID: gw-3 was expected to works_collection?, but it was false"
-
-parent_col.generic_work = [col1]    # => raise ArgumentError - "Hydra::Works::Collection with ID: col-1 was expected to works_generic_work?, but it was false"
-parent_col.generic_work << col2     # => raise ArgumentError - "Hydra::Works::Collection with ID: col-2 was expected to works_generic_work?, but it was false"
-parent_col.generic_work += [col3]   # => raise ArgumentError - "Hydra::Works::Collection with ID: col-3 was expected to works_generic_work?, but it was false"
-
-parent_work.members = [col1]       # => SHOULD raise error, but doesn't -- raise ArgumentError - "Hydra::Works::Collection with ID: col-1 was expected to works_generic_work?, but it was false"
-parent_work.members << col2        # => SHOULD raise error, but doesn't -- raise ArgumentError - "Hydra::Works::Collection with ID: col-2 was expected to works_generic_work?, but it was false"
-parent_work.members += [col3]      # => SHOULD raise error, but doesn't -- raise ArgumentError - "Hydra::Works::Collection with ID: col-3 was expected to works_generic_work?, but it was false"
-
-_NOTE: Setting through #members methods only validates that the object being set is_a ActiveFedora::Base.  It should validate that only Hydra::Works::GenericWorks and Hydra::Works::GenericFiles can be added as members.  Use methods #generic_works and #generic_files to insure proper validation._
-
-parent_work.generic_work = [col1]   # => raise ArgumentError - "Hydra::Works::Collection with ID: col-1 was expected to works_generic_work?, but it was false"
-parent_work.generic_work << col2    # => raise ArgumentError - "Hydra::Works::Collection with ID: col-2 was expected to works_generic_work?, but it was false"
-parent_work.generic_work += [col3]  # => raise ArgumentError - "Hydra::Works::Collection with ID: col-3 was expected to works_generic_work?, but it was false"
-```
-
-###### Examples that FAIL ancestor validation
-```ruby
-parent_col.collections = [parent_col]         # => raise ArgumentError: Hydra::Works::Collection with ID: parent-col failed to pass AncestorChecker validation
-
-parent_col.collections = [col1]
-col1.collections = [parent_col]               # => raise ArgumentError: Hydra::Works::Collection with ID: parent-col failed to pass AncestorChecker validation
-
-parent_work.generic_work = [parent_work]      # => raise ArgumentError: Hydra::Works::GenericWork with ID: parent-work failed to pass AncestorChecker validation
-
-parent_work.generic_work = [gw1]
-gw1.generic_work = [parent_work]              # => raise ArgumentError: Hydra::Works::GenericWork with ID: parent-work failed to pass AncestorChecker validation
-```
-
-##### retrieve from the aggregation with filtering
-```ruby
-# setup
-parent_col.members = [col1,col2,col3,gw1,gw2,gw3]
-
-# retrieve
-parent_col.collections                        # => [col1,col2,col3]
-parent_col.collections_ids                    # => [col1.id,col2.id,col3.id]
-
-parent_col.generic_work                       # => [gw1,gw2,gw3]
-parent_col.generic_work_ids                   # => [gw1.id,gw2.id,gw3.id]
-
-# setup
-parent_work.members = [gw1,gw2,gw3]
-
-parent_work.generic_work                      # => [gw1,gw2,gw3]
-parent_work.generic_work_ids                  # => [gw1.id,gw2.id,gw3.id]
-```
-
-
-##### Remove item from aggregation without filtering
-```ruby
-# setup
-parent_col.members = [col1,col2,col3,gw1,gw2,gw3]  # => [col1,col2,col3,gw1,gw2,gw3]
-
-# remove
-parent_col.members.delete(col2)               # => col2
-parent_col.members                            # => [col1,col3,gw1,gw2,gw3]
-parent_col.members.delete(gw1)                # => gw1
-parent_col.members                            # => [col1,col3,gw2,gw3]
-
-parent_col.members = []
-parent_col.collections                        # => []
-parent_col.generic_work                       # => []
-parent_col.members                            # => []
-
-# setup
-parent_work.members = [gw1,gw2,gw3]  # => [gw1,gw2,gw3]
-
-# remove
-parent_work.members.delete(gw1)               # => gw1
-parent_work.members                           # => [gw2,gw3]
-
-parent_work.members = []
-parent_work.generic_work                      # => []
-parent_work.members                           # => []
-```
-
-##### Remove item from aggregation with filtering
-```ruby
-# setup
-parent_col.members = [col1,col2,col3,gw1,gw2,gw3]  # => [col1,col2,col3,gw1,gw2,gw3]
-
-# remove
-parent_col.collections.delete(col2)           # => col2
-parent_col.collections                        # => [col1,col3]
-parent_col.generic_work                       # => [gw1,gw2,gw3]
-parent_col.members                            # => [col1,col3,gw1,gw2,gw3]
-
-# setup
-parent_col.members = [col1,col2,col3,gw1,gw2,gw3]  # => [col1,col2,col3,gw1,gw2,gw3]
-
-# remove
-parent_col.collections = []
-parent_col.collections                        # => []
-parent_col.generic_work                       # => [gw1,gw2,gw3]
-parent_col.members                            # => [gw1,gw2,gw3]
-
-# setup
-parent_col.members = [col1,col2,col3,gw1,gw2,gw3]  # => [col1,col2,col3,gw1,gw2,gw3]
-
-# remove
-parent_col.generic_work.delete(gw1)           # => gw1
-parent_col.collections                        # => [col1,col2,col3]
-parent_col.generic_work                       # => [gw2,gw3]
-parent_col.members                            # => [col1,col2,col3,gw2,gw3]
-
-# setup
-parent_col.members = [col1,col2,col3,gw1,gw2,gw3]  # => [col1,col2,col3,gw1,gw2,gw3]
-
-# remove
-parent_col.generic_work = []
-parent_col.collections                        # => [col1,col2,col3]
-parent_col.generic_work                       # => []
-parent_col.members                            # => [col1,col2,col3]
-
-# setup
-parent_work.members = [gw1,gw2,gw3]           # => [gw1,gw2,gw3]
-
-# remove
-parent_work.generic_work.delete(gw1)          # => gw1
-parent_work.generic_work                      # => [gw2,gw3]
-parent_work.members                           # => [gw2,gw3]
-
-# setup
-parent_work.members = [gw1,gw2,gw3]           # => [gw1,gw2,gw3]
-
-# remove
-parent_work.generic_work = []
-parent_work.generic_work                      # => []
-parent_work.members                           # => []
-```
