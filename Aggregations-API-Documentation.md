@@ -2,7 +2,7 @@
 
 ![warning](https://raw.githubusercontent.com/wiki/projecthydra-labs/hydra-works/images/warning.jpg) **Warning:** The API is under active development.  It may have changed since the last update to the document.
 
-Last Update: 2015-12-09
+Last Update: 2015-12-18
 
 ***
 **Table of Contents**
@@ -21,7 +21,12 @@ Last Update: 2015-12-09
   * [Delete methods](#delete-methods-1)
   * [Get methods](#get-methods-1)
   * [Move methods](#move-methods)
-* [Defining an aggregation with multiple filters](#defining-an-aggregation-with-multiple-filters)
+* [Enforcing the Hydra-Works models](#enforcing-the-hydra-works-models)
+  * [Terminology](#terminology-1)
+  * [Attempting to add members that are inconsistent with the model](#attempting-to-add-members-that-are-inconsistent-with-the-model)
+* [Traversing the model](#traversing-the-model)
+  * [Get specific types of members](#get-specific-types-of-members)
+  * [Get membership information](#get-membership-information)
   
 ***
 ## Introduction
@@ -209,5 +214,93 @@ col1.insert_at[obj,0]                               # => [work2,work1,work2,work
 
 ***
 
+## Enforcing the Hydra-Works models
+
+#### Terminology
+
+**works-collection** is a pcdm-collection that can have collections and/or works as members.  It is used to organization.
+
+**work** is a pcdm-object that can have works and/or filesets as members.  A work does not have files representing the work.  Each file of the work is added as a separate fileset.
+
+**fileset** is a pcdm-object that can hold binary files.  Each fileset has one content file that is the uploaded (or primary) document.  Each fileset can also hold binary files representing alternate forms of the original content (i.e. derivatives).
+
+![hydra-works model 2015-12-18](https://raw.githubusercontent.com/wiki/projecthydra-labs/hydra-works/images/works_model.png)
+
+#### Attempting to add members that are inconsistent with the model
+
+```
+# Try to add a file set to a collection
+col1.members << fset1   #  ### TODO This should produce an error message, but doesn't.  See Note below.    
+```
+*NOTE: The above should produce an error message and NOT add the file set to the collection.  See issue [hw-257](https://github.com/projecthydra-labs/hydra-works/issues/257).*
+
+```
+# Try to add a collection to itself
+col1.members << col1    # ArgumentError: Collection with ID: col-1 failed to pass AncestorChecker validation
+
+# Try to add a collection to its ancestor
+col1.members << col2
+col2.members << col3
+col3.members << col1    # ArgumentError: Collection with ID: col-1 failed to pass AncestorChecker validation
 
 
+# Try to add a collection to a work    ### TODO This message isn't quite right.  Not clear.  See Note below.
+work1.members << col1   # ActiveFedora::AssociationTypeMismatch: #<Collection:0x007fc234ef9950> is not a PCDM object.
+```
+*NOTE: The above message would be more precise using 'is not a Hydra::Works work or file set'.  See issue [hw-259](https://github.com/projecthydra-labs/hydra-works/issues/259).*
+
+```
+# Try to add a work to itself
+work1.members << work1  # ArgumentError: BibliographicWork with ID: work-1 failed to pass AncestorChecker validation
+
+# Try to add a work to its ancestor
+work1.members << work2
+work2.members << work3
+work3.members << work1  # ArgumentError: BibliographicWork with ID: work-1 failed to pass AncestorChecker validation
+```
+
+***
+
+## Traversing the model
+
+#### Get specific types of members
+
+```
+# setup
+col1.members  = [col2,col3,work1,work2]
+work1.members = [work2,work3,fset1,fset2]
+
+# get members by type
+col1.members          # => [work1,work2,col2,col3]
+col1.collections      # => [col2,col3]
+col1.works            # => [work1,work2]
+
+work1.members         # => [work2,work3,fset1,fset2]
+work1.works           # => [work2,work3]
+work1.file_sets       # => [fset1,fset2]
+```
+
+#### Get membership information
+
+```
+# setup
+col1.members  = [col5,work4]
+col2.members  = [col5]
+col3.members  = [col4,col5,work4]
+
+work1.members = [work4,fset1]
+work2.members = [work4,work3,work6,fset2,fset3]
+
+# get membership
+col4.in_collections   # => [col3]
+col5.in_collections   # => [col1,col2,col3]
+
+work4.in_collections  # => [col1,col3]
+work4.in_works        # => [work1,work2]
+
+# get the work a file_set is in  
+fset1.in_work         # => work1  ### TODO This doesn't work.  Neither does in_works which always returns [].  See Note below.
+```
+*NOTE: The above method or a similar method should return the work in which the file set is a member.  See issue [h2-258](https://github.com/projecthydra-labs/hydra-works/issues/258).*
+
+***
