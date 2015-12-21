@@ -16,7 +16,7 @@ We will use the Rails scaffold generator to set up the routes, Controller and Vi
 
 **Note:** If you are not familiar with the ideas of Controllers, Views and routes, or aren't familiar with the Rails scaffold generator, go through the [Railsbridge Curriculum](http://curriculum.railsbridge.org/curriculum/curriculum) and then come back to this lesson.  You might also want to read the [Getting Started with Rails](http://guides.rubyonrails.org/getting_started.html) guide.
 
-Tell the generator to build scaffolding for the each of the models we created in [[Lesson: Build Models with Hyrda-Works]] and make them have attributes for each property we defined in the models.  Execute the following commands in the terminal window.
+Tell the generator to build scaffolding for the each of the models we created in [[Lesson: Define models with Hydra-Works]] and make them have attributes for each property we defined in the models.  Execute the following commands in the terminal window.
 ```text
 rails generate scaffold Collection title:string
 rails generate scaffold BibliographicWork title:string author:string abstract
@@ -24,7 +24,7 @@ rails generate scaffold BibliographicFile title:string
 rails generate scaffold PageFile page_number:integer
 ```
 
-__!!! WARNING !!!__ Type `n` when asked whether you want to overwrite `app/models/collection.rb`, `app/models/bibliographic_work.rb`, `app/models/bibliographic_file.rb`, and `app/models/page_file.rb`.  If you simply hit return, the default is `Y`.  If you accidentally hit return, you can copy the model code back from the final version of it in [[Lesson: Build models with Hydra-Works]] or [[Lesson: Adding pages to a bibliographic work]].
+__!!! WARNING !!!__ Type `n` when asked whether you want to overwrite `app/models/collection.rb`, `app/models/bibliographic_work.rb`, `app/models/bibliographic_file.rb`, and `app/models/page_file.rb`.  If you simply hit return, the default is `Y`.  If you accidentally hit return, you can copy the model code back from the final version of it in [[Lesson: Explore Objects in Fedora and Solr]] (Step 6) or [[Lesson: Add pages to a bibliographic work]].
  
 Rails assumes that you're using an ActiveRecord based model stored in a SQL databases and creates the necessary database migrations to setup a table to store bibliographic_works.  We're using Fedora, not SQL, to persist our bibliographic_work objects, so you don't need this database migration.  You can delete it with the `git clean` command.
 

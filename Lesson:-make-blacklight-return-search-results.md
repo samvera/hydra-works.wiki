@@ -5,7 +5,7 @@
 
 # Explanation
 
-In [[Lesson: Build models with Hydra-Works]] you defined an object model and stored a new digital object in your repository. We saved the objects and saw that their metadata was indexed in Solr.  Now we will make your repository objects appear in your Blacklight searches.
+In [[Lesson: Define models with Hydra-Works]] you defined object models and in [[Lesson: Create instances of Hydra-Works models]] stored a new digital object in your repository. In [[Lesson: Create instances of Hydra-Works models]], you extended the set of fields being indexed and saw that their metadata was indexed in Solr.  Now we will make your repository objects appear in your Blacklight searches.
 
 One of the main features that Hydra adds to Blacklight is the ability to control who has access to which information in search results.  That topic gets a little bit complicated.  For the purpose of this Tutorial we want to stay focused on showing you how to set up an app, define models and create objects based on those models, so in order to keep things simple we will make this Hydra Head behave like an open access repository where everyone can see everything.  Once you've completed this tutorial, you can check out [Access Controls with Hydra](https://github.com/projecthydra/hydra-head/wiki/Access-Controls-with-Hydra) to learn how to assert access controls on objects and enforce those access controls in a Hydra Head.
 
