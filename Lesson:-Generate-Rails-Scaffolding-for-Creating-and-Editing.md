@@ -179,7 +179,7 @@ Edit `app/controllers/bibliographic_works_controller.rb` and modify the `#update
   end
 ```
 
-_NOTE: This still doesn't cover the case where you want to _add_ more than one additional Author to a Bibliographic Work.  That goes beyond the scope of this tutorial because it requires javascript (or a multi-page workflow)._
+_NOTE: This still doesn't cover the case where you want to **add** more than one additional Author to a Bibliographic Work.  That goes beyond the scope of this tutorial because it requires javascript (or a multi-page workflow)._
 
 
 ### Step 6: Try out multiple authors
