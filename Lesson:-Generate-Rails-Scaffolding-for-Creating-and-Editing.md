@@ -14,7 +14,7 @@ This lesson walks you through modifying setting up scaffolding for the models.  
 
 We will use the Rails scaffold generator to set up the routes, Controller and Views we need in order to CRUD for the models we created.  
 
-**Note:** If you are not familiar with the ideas of Controllers, Views and routes, or aren't familiar with the Rails scaffold generator, go through the [Railsbridge Curriculum](http://curriculum.railsbridge.org/curriculum/curriculum) and then come back to this lesson.  You might also want to read the [Getting Started with Rails](http://guides.rubyonrails.org/getting_started.html) guide.
+_NOTE: If you are not familiar with the ideas of Controllers, Views and routes, or aren't familiar with the Rails scaffold generator, go through the [Railsbridge Curriculum](http://curriculum.railsbridge.org/curriculum/curriculum) and then come back to this lesson.  You might also want to read the [Getting Started with Rails](http://guides.rubyonrails.org/getting_started.html) guide._
 
 Tell the generator to build scaffolding for the each of the models we created in [[Lesson: Define models with Hydra-Works]] and make them have attributes for each property we defined in the models.  Execute the following commands in the terminal window.
 ```text
@@ -103,7 +103,9 @@ Change these lines to match below.  This will iterate over the values returned b
 </p>
 ```
 
-Save the file and refresh the Show view for a bibliographic_work.  Now authors show up as a list of values.  Note that the display of results of a search is **not** affected, only the view which you can reach from [http://localhost:3000/bibliographic_works](http://localhost:3000/bibliographic_works).
+Save the file and refresh the Show view for a bibliographic_work.  Now authors show up as a list of values.  
+
+_NOTE: The display of results of a search is **not** affected, only the view which you can reach from [http://localhost:3000/bibliographic_works](http://localhost:3000/bibliographic_works)._
 
 ### Step 5: Allow Create and Update views to display Authors as a multi-valued field
 
@@ -118,7 +120,10 @@ In `app/views/bibliographic_works/_form.html.erb` find the lines that display th
 </div>
 ```
 
-Replace those lines with something that iterates over the values from `@bibliographic_work.author` and displays a text_field tag for each of them.  Note that the @name attribute will be set to "bibliographic_work[author][]".  The trailing `[]` in the name tells Rails that this is a multivalued field that should be parsed as an Array.
+Replace those lines with something that iterates over the values from `@bibliographic_work.author` and displays a text_field tag for each of them.  
+
+_NOTE: The @name attribute will be set to "bibliographic_work[author][]".  The trailing `[]` in the name tells Rails that this is a multivalued field that should be parsed as an Array._
+
 ```erb
   <%= f.label :author, "Authors" %>
   <% @bibliographic_work.author.each do |author| %>
@@ -174,7 +179,7 @@ Edit `app/controllers/bibliographic_works_controller.rb` and modify the `#update
   end
 ```
 
-*Note:* This still doesn't cover the case where you want to _add_ more than one additional Author to a Bibliographic Work.  That goes beyond the scope of this tutorial because it requires javascript (or a multi-page workflow).
+_NOTE: This still doesn't cover the case where you want to _add_ more than one additional Author to a Bibliographic Work.  That goes beyond the scope of this tutorial because it requires javascript (or a multi-page workflow)._
 
 
 ### Step 6: Try out multiple authors
@@ -268,7 +273,7 @@ Add the following to the end to get the listing of works in the collection.
 </table>
 ```
 
-_NOTE: The code listed here is the same code in `app/views/bibliographic_works/index.html.erb` with some slight wording and style changes.  There are only two changes, 1) change the 'Listing' heading to a smaller heading tag and add that the works are 'in this Collection', 2) get the list of bibliographic_works from `@collection.generic_works`.
+_NOTE: The code listed here is the same code in `app/views/bibliographic_works/index.html.erb` with some slight wording and style changes.  There are only two changes, 1) change the 'Listing' heading to a smaller heading tag and add that the works are 'in this Collection', 2) get the list of bibliographic_works from `@collection.generic_works`._
 
 Try it out...
 * Start `rails server`
@@ -321,7 +326,7 @@ Add the following to the end to get the listing of files in the work.
 </table>
 ```
 
-_NOTE: The code listed here is the basically the same code in `app/views/bibliographic_file_sets/index.html.erb` merged with `app/views/page_file_sets/index.html.erb` and including some slight wording and style changes.  There are only two changes, 1) change the 'Listing' heading to a smaller heading tag and add that the files are 'in this Bibliographic Work', 2) get the list of bibliographic_file_sets and page_file_sets from `@collection.generic_files`.
+_NOTE: The code listed here is the basically the same code in `app/views/bibliographic_file_sets/index.html.erb` merged with `app/views/page_file_sets/index.html.erb` and including some slight wording and style changes.  There are only two changes, 1) change the 'Listing' heading to a smaller heading tag and add that the files are 'in this Bibliographic Work', 2) get the list of bibliographic_file_sets and page_file_sets from `@collection.generic_files`._
 
 You may also want to add headers to the top of the show pages for the file models.  Edit `app/views/bibliographic_file_sets/show.html.erb` and add `<h1>Bibliographic File</h1>` just under the notice.  Edit `app/views/page_file_sets/show.html.erb` and add `<h1>Page File</h1>` just under the notice.
 
@@ -332,7 +337,7 @@ Try it out...
 * Click the `show` link next to __The Raven__ to see the list of files in that work.  You should see the PDF file for the entire book and several page files.  
 * Click the `show` link next to any of the files to see the show page for that file.
 
-_NOTE: We didn't make the `Back` buttons smarter, so using the back button (on the page, not the browser's back button) from a work will show all works instead of returning to the collection's show page.  Fixing this is beyond the scope of this tutorial.
+_NOTE: We didn't make the `Back` buttons smarter, so using the back button (on the page, not the browser's back button) from a work will show all works instead of returning to the collection's show page.  Fixing this is beyond the scope of this tutorial._
 
 Commit your work...
 
