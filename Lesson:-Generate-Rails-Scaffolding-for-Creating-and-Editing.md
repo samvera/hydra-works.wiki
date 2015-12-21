@@ -12,7 +12,7 @@ This lesson walks you through modifying setting up scaffolding for the models.  
 
 ### Step 1: Set up Rails Scaffolding for creating and editing for our models
 
-We will use the Rails scaffold generator to set up the routes, Controller and Views we need in order to CRUD bibliographic_works.  
+We will use the Rails scaffold generator to set up the routes, Controller and Views we need in order to CRUD for the models we created.  
 
 **Note:** If you are not familiar with the ideas of Controllers, Views and routes, or aren't familiar with the Rails scaffold generator, go through the [Railsbridge Curriculum](http://curriculum.railsbridge.org/curriculum/curriculum) and then come back to this lesson.  You might also want to read the [Getting Started with Rails](http://guides.rubyonrails.org/getting_started.html) guide.
 
@@ -20,11 +20,11 @@ Tell the generator to build scaffolding for the each of the models we created in
 ```text
 rails generate scaffold Collection title:string
 rails generate scaffold BibliographicWork title:string author:string abstract
-rails generate scaffold BibliographicFile title:string
-rails generate scaffold PageFile page_number:integer
+rails generate scaffold BibliographicFileSet title:string
+rails generate scaffold PageFileSet page_number:integer
 ```
 
-__!!! WARNING !!!__ Type `n` when asked whether you want to overwrite `app/models/collection.rb`, `app/models/bibliographic_work.rb`, `app/models/bibliographic_file.rb`, and `app/models/page_file.rb`.  If you simply hit return, the default is `Y`.  If you accidentally hit return, you can copy the model code back from the final version of it in [[Lesson: Explore Objects in Fedora and Solr]] (Step 6) or [[Lesson: Add pages to a bibliographic work]].
+![warning](https://raw.githubusercontent.com/wiki/projecthydra-labs/hydra-works/images/warning.jpg) **Warning:**  Type `n` when asked whether you want to overwrite `app/models/collection.rb`, `app/models/bibliographic_work.rb`, `app/models/bibliographic_file_set.rb`, and `app/models/page_file_set.rb`.  If you simply hit return, the default is `Y`.  If you accidentally hit return, you can copy the model code back from the final version of it in [[Lesson: Explore Objects in Fedora and Solr]] (Step 6) or [[Lesson: Add pages to a bibliographic work]].
  
 Rails assumes that you're using an ActiveRecord based model stored in a SQL databases and creates the necessary database migrations to setup a table to store bibliographic_works.  We're using Fedora, not SQL, to persist our bibliographic_work objects, so you don't need this database migration.  You can delete it with the `git clean` command.
 
@@ -35,8 +35,8 @@ You'll see output something like this:
 ```text
 Removing db/migrate/20150925124032_create_collections.rb
 Removing db/migrate/20150925124045_create_bibliographic_works.rb
-Removing db/migrate/20150925124124_create_bibliographic_files.rb
-Removing db/migrate/20150925124153_create_page_files.rb
+Removing db/migrate/20150925124124_create_bibliographic_file_sets.rb
+Removing db/migrate/20150925124153_create_page_file_sets.rb
 ```
 
 ### Step 2: Run the server & Explore
@@ -44,10 +44,12 @@ Removing db/migrate/20150925124153_create_page_files.rb
 Run the `rails server` and visit pages...
 * [[http://localhost:3000/collections]]
 * [[http://localhost:3000/bibliographic_works]]
-* [[http://localhost:3000/bibliographic_files]]
-* [[http://localhost:3000/page_files]]
+* [[http://localhost:3000/bibliographic_file_sets]]
+* [[http://localhost:3000/page_file_sets]]
 
-Explore the pages for creating, editing and showing for each model.
+Explore the pages for creating, editing and showing for each model.  You may want to do the next step before doing a lot of exploring.
+
+### Step 3: Make lists easier to read
 
 The default stylesheet has all the fields and the action buttons at the end of the set of fields run together.  Not very pretty.  Let's make a quick, albeit inelegant, css update just to make things readable.
   
@@ -62,14 +64,14 @@ td {
   
 _NOTE:  Blacklight uses Bootstrap for controlling its styles.  If you want to learn how to customize styles and code for Blacklight, see the [Customizing Blacklight Tutorial](http://jkeck.github.io/customizing-blacklight/) presented at Hydra Connect 2015._
 
-### Step 3: Commit your work
+Start the `rails server` up and take another peak at one of the index views listed at the start of this previous step.  At least things are readable now if not pretty.
+
+Commit your work...
 
 ```text
 git add .
 git commit -m "Ran model scaffold generators"
 ```
-
-Start the `rails server` up and take another peak at one of index views listed at the start of this step.  At least things are readable now if not pretty.
 
 ### Step 4: Make the Display view show Authors as a multi-valued field
 
@@ -80,15 +82,16 @@ Open `app/models/bibliographic_work.rb` and edit the multiple setting to be 'tru
 ```
 
 Now you need to tell your hydra application how to display multivalued fields in the 'show' (Display) view for this model. 
+
 In `app/views/bibliographic_works/show.html.erb` find the lines that display the author field.
 ```erb
-  <p>
-    <strong>Author:</strong>
-    <%= @bibliographic_work.author %>
-  </p>
+<p>
+  <strong>Author:</strong>
+  <%= @bibliographic_work.author %>
+</p>
 ```
 
-We want to make these lines iterate over the values returned by `@bibliographic_work.author` and put them in a list
+Change these lines to match below.  This will iterate over the values returned by `@bibliographic_work.author` and put them in a list
 ```erb
 <p>
   <strong>Author(s):</strong>
@@ -186,22 +189,24 @@ bw.save
 
 Start up the `rails server` and visit [[http://localhost:3000/bibliographic_works]] again and see that multiple authors show up and that you can edit them.
 
-### Step 7: Commit your Work
+Commit your work...
 
 ```text
 git add .
 git commit -m "Handling multivalued author fields"
 ```
 
-### Step 8: [Optional] Enhance the display of Title fields
+### Step 7: [Optional] Enhance the display of Title fields
 
 Based on the concepts in steps 1-7, determine whether you want 'Title' to display as a single or multi-valued field and make appropriate edits to the 'show' view and '_form' partial on your own.
 
 In general, you might not want to build all the views to edit your metadata by hand.  The [hydra-editor](https://github.com/projecthydra/hydra-editor) gem is used by many hydra adopters as a way to handle providing metadata editing forms without having to hand-code for each field.  It also provides javascript support for repeating fields like our author field above so you can add multiple values to a single term without having to save each time.
 
-### Step 9: Update the home page for Blacklight to give access to our show pages
+### Step 8: Update the home page for Blacklight to give access to our show pages
 
 Edit (or create) `app/views/catalog/_home_text.html.erb` and set it to...
+
+NOTE: If creating, you may need to create the catalog directory if it doesn't exist.
 
 ```
 <h4>Browse...</h4>
@@ -215,7 +220,16 @@ _NOTE: I'm choosing to only allow browsing at the collection and work level.  Th
 
 _NOTE: You might be interested in checking out the [hydra-collections](https://github.com/projecthydra/hydra-collections) gem which provides utilities and controllers for working with collections._
 
-### Step 10: Make a simple drill down navigation scheme from Collections to their Works
+Start up the `rails server` and visit [[http://localhost:3000/]] and see that you now have choices for browsing from the home page.
+
+Commit your work...
+
+```text
+git add .
+git commit -m "Browsing from home page"
+```
+
+### Step 9: Make a simple drill down navigation scheme from Collections to their Works
 
 Let's update the show page for collections to list works in the displayed collection.   Edit `app/views/collections/show.html.erb`.
 
@@ -240,7 +254,7 @@ Add the following to the end to get the listing of works in the collection.
   </thead>
 
   <tbody>
-  <% @collection.generic_works.each do |bibliographic_work| %>
+  <% @collection.works.each do |bibliographic_work| %>
       <tr>
         <td><%= bibliographic_work.title %></td>
         <td><%= bibliographic_work.author %></td>
@@ -286,20 +300,20 @@ Add the following to the end to get the listing of files in the work.
   </thead>
 
   <tbody>
-  <% @bibliographic_work.generic_files.each do |gfile| %>
-      <% if gfile.is_a? PageFile %>
+  <% @bibliographic_work.file_sets.each do |fs| %>
+      <% if fs.is_a? PageFileSet %>
       <tr>
-        <td>page <%= gfile.page_number %></td>
-        <td><%= link_to 'Show', gfile %></td>
-        <td><%= link_to 'Edit', edit_page_file_path(gfile) %></td>
-        <td><%= link_to 'Destroy', gfile, method: :delete, data: { confirm: 'Are you sure?' } %></td>
+        <td>page <%= fs.page_number %></td>
+        <td><%= link_to 'Show', fs %></td>
+        <td><%= link_to 'Edit', edit_page_file_set_path(fs) %></td>
+        <td><%= link_to 'Destroy', fs, method: :delete, data: { confirm: 'Are you sure?' } %></td>
       </tr>
       <% else %>
       <tr>
-        <td><%= gfile.title %></td>
-        <td><%= link_to 'Show', gfile %></td>
-        <td><%= link_to 'Edit', edit_bibliographic_file_path(gfile) %></td>
-        <td><%= link_to 'Destroy', gfile, method: :delete, data: { confirm: 'Are you sure?' } %></td>
+        <td><%= fs.title %></td>
+        <td><%= link_to 'Show', fs %></td>
+        <td><%= link_to 'Edit', edit_bibliographic_file_set_path(fs) %></td>
+        <td><%= link_to 'Destroy', fs, method: :delete, data: { confirm: 'Are you sure?' } %></td>
       </tr>
       <% end %>
   <% end %>
@@ -307,9 +321,9 @@ Add the following to the end to get the listing of files in the work.
 </table>
 ```
 
-_NOTE: The code listed here is the basically the same code in `app/views/bibliographic_files/index.html.erb` merged with `app/views/page_files/index.html.erb` and including some slight wording and style changes.  There are only two changes, 1) change the 'Listing' heading to a smaller heading tag and add that the files are 'in this Bibliographic Work', 2) get the list of bibliographic_files and page_files from `@collection.generic_files`.
+_NOTE: The code listed here is the basically the same code in `app/views/bibliographic_file_sets/index.html.erb` merged with `app/views/page_file_sets/index.html.erb` and including some slight wording and style changes.  There are only two changes, 1) change the 'Listing' heading to a smaller heading tag and add that the files are 'in this Bibliographic Work', 2) get the list of bibliographic_file_sets and page_file_sets from `@collection.generic_files`.
 
-You may also want to add headers to the top of the show pages for the file models.  Edit `app/views/bibliographic_files/show.html.erb` and add `<h1>Bibliographic File</h1>` just under the notice.  Edit `app/views/page_files/show.html.erb` and add `<h1>Page File</h1>` just under the notice.
+You may also want to add headers to the top of the show pages for the file models.  Edit `app/views/bibliographic_file_sets/show.html.erb` and add `<h1>Bibliographic File</h1>` just under the notice.  Edit `app/views/page_file_sets/show.html.erb` and add `<h1>Page File</h1>` just under the notice.
 
 Try it out...
 * Goto `http://localhost:3000/`. You should see __Browse...__ followed by Collections and Works.  
@@ -319,6 +333,13 @@ Try it out...
 * Click the `show` link next to any of the files to see the show page for that file.
 
 _NOTE: We didn't make the `Back` buttons smarter, so using the back button (on the page, not the browser's back button) from a work will show all works instead of returning to the collection's show page.  Fixing this is beyond the scope of this tutorial.
+
+Commit your work...
+
+```text
+git add .
+git commit -m "Drilling down from Collection to Work to File"
+```
 
 # Next Step
 This completes the basic and bonus lessons for Dive into Hydra-Works.  Great job!  Go back to [Dive into Hydra-Works](Dive into Hydra#Next Steps) tutorial to learn about more steps you can take to expand your knowledge of Hydra-Works.
