@@ -13,7 +13,7 @@ Next we're going to add a model for our pages.  Open `app/models/page_file.rb` a
 
 ```
 class PageFile < ActiveFedora::Base
-  include Hydra::Works::GenericFileBehavior    
+  include Hydra::Works::FileSetBehavior    
   property :page_number, predicate: ::RDF::URI.new('http://opaquenamespace.org/hydra/pageNumber'), multiple: false do |index|
     index.as :stored_searchable
     index.type :integer
@@ -35,7 +35,7 @@ _NOTE: We are adding the text property here to hold the text of the page.  In th
 
 ### Step 2: In the Console, add a page to a bibliographic resource
 
-Pre-PCDM and Hydra-Works, you had to explicitly define a relationship between the bibliographic resource and it's page.  In Hydra-Works, any generic file can be a member of any generic work.  To add a page to a work, you simply create an instance of the PageFile generic file and add it as a member of the BibliographicWork instance.
+Pre-PCDM and Hydra-Works, you had to explicitly define a relationship between the bibliographic resource and it's page.  In Hydra-Works, any file set can be a member of any generic work.  To add a page to a work, you simply create an instance of the PageFile file set and add it as a member of the BibliographicWork instance.
 
 Start the `rails console` and let's create a page.
 
@@ -60,7 +60,7 @@ bw = BibliographicWork.find("work-1")
 => #<BibliographicWork id: "work-1", title: "The Raven", author: "Poe, Edgar Allan", abstract: "A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'.">
 
 bw.generic_files << pf1
-=> [#<BibliographicFile id: "gfile-1", title: "The Raven pdf", head_id: nil, tail_id: nil>, #<PageFile id: "page-1", page_number: 1, text: "Once upon a midnight dreary...", head_id: nil, tail_id: nil>]
+=> [#<BibliographicFile id: "fileset-1", title: "The Raven pdf", head_id: nil, tail_id: nil>, #<PageFile id: "page-1", page_number: 1, text: "Once upon a midnight dreary...", head_id: nil, tail_id: nil>]
 ```
 
 For fun, let's create another page so we can have more than one page to play around with.
@@ -79,7 +79,7 @@ pf2.save
 => true
 
 bw.generic_files << pf2
-=> [#<BibliographicFile id: "gfile-1", title: "The Raven pdf", head_id: nil, tail_id: nil>, #<PageFile id: "page-1", page_number: 1, text: "Once upon a midnight dreary...", head_id: nil, tail_id: nil>, #<PageFile id: "page-2", page_number: 2, text: "The End", head_id: nil, tail_id: nil>]
+=> [#<BibliographicFile id: "fileset-1", title: "The Raven pdf", head_id: nil, tail_id: nil>, #<PageFile id: "page-1", page_number: 1, text: "Once upon a midnight dreary...", head_id: nil, tail_id: nil>, #<PageFile id: "page-2", page_number: 2, text: "The End", head_id: nil, tail_id: nil>]
 ```
 
 There are two more pages for __The Raven__.  You can add those now if you want.
@@ -90,12 +90,12 @@ Now that we have pages, how can we get a list of all pages?
 
 ```ruby
 bw.generic_files
-=> [#<BibliographicFile id: "gfile-1", title: "The Raven pdf", head_id: nil, tail_id: nil>, #<PageFile id: "page-1", page_number: 1, text: "Once upon a midnight dreary...", head_id: nil, tail_id: nil>, #<PageFile id: "page-2", page_number: 2, text: "The End", head_id: nil, tail_id: nil>]
+=> [#<BibliographicFile id: "fileset-1", title: "The Raven pdf", head_id: nil, tail_id: nil>, #<PageFile id: "page-1", page_number: 1, text: "Once upon a midnight dreary...", head_id: nil, tail_id: nil>, #<PageFile id: "page-2", page_number: 2, text: "The End", head_id: nil, tail_id: nil>]
 ```
 
 Hmmm, that returns the bibliographic resource file and all the page files.  Can I make it just return page files?
 
-Let's add a filter to the BibliographicWork that understands pages.  Add the filters_association line between the include of GenericWorkBehavior and the property statements. 
+Let's add a filter to the BibliographicWork that understands pages.  Add the filters_association line between the include of WorkBehavior and the property statements. 
 
 ```
   filters_association :members, as: :pages, condition: :page?
@@ -105,7 +105,7 @@ such that BibliographicWork model at `app/models/bibliographic_work.rb` now look
 
 ```ruby
 class BibliographicWork < ActiveFedora::Base
-  include Hydra::Works::GenericWorkBehavior
+  include Hydra::Works::WorkBehavior
   filters_association :members, as: :pages, condition: :page?
   property :title, predicate: ::RDF::DC.title, multiple: false do |index|
     index.as :stored_searchable
@@ -119,7 +119,7 @@ class BibliographicWork < ActiveFedora::Base
 end
 ```
 
-For the filter to find pages, we need to define the condition method ```page?``` in each of the generic file classes.  
+For the filter to find pages, we need to define the condition method ```page?``` in each of the file set classes.  
 
 Add the following method to the end of `app/models/page_file.rb` to identify this model as a page.
 
@@ -129,7 +129,7 @@ def page?
 end
 ```
 
-At this time, it is also necessary to add the same method to all generic files that can be members of BibliographicWork.  So also add this method to `app/models/bibliographic_file.rb`.  NOTE: In `bibliographic_file.rb`, the method returns false to identify that this class is NOT a page.
+At this time, it is also necessary to add the same method to all file sets that can be members of BibliographicWork.  So also add this method to `app/models/bibliographic_file.rb`.  NOTE: In `bibliographic_file_set.rb`, the method returns false to identify that this class is NOT a page.
 
 ```ruby
 def page?

@@ -28,4 +28,4 @@ If you enter a search query you don't see any results because we haven't created
 In the next lessons we will create a objects in your Fedora repository, then we will show you how to make them appear in your search results.
 
 # Next Step
-Go on to [[Lesson: Build models with Hydra-Works]] to build RDF object models based on Hydra-Works, or return to the [[Dive into Hydra-Works]] page.
+Go on to [[Lesson: Define models with Hydra-Works]] to build RDF object models based on Hydra-Works, or return to the [[Dive into Hydra-Works]] page.

@@ -35,13 +35,13 @@ Then, save the file.
 
 ### Step 2: Run a search in the CatalogController
 
-Visit or reload the page at [[http://localhost:3000/]].  You should see the Blacklight search interface with a search box.  If you just hit enter on the blank search box (effectively asking blacklight to return all objects) you should get a response with the objects you've created using the rails console.  If you search for parts of the title or author, you will find your bibliographic resource.  **HOWEVER** If you search for terms only appearing in your abstract, you don't see any results.  This happens even though you just saw results when you submitted for the unconstrained (blank) search, and the title and author searches. This is because we haven't told Blacklight which fields to search against *and* Blacklight does not know which Hydra fields to search against, except for a few defaults (e.g. title, author, subject) configured in catalog_controller.rb.
+Start the server with `rails s` and visit or reload the page at [[http://localhost:3000/]].  You should see the Blacklight search interface with a search box.  If you just hit enter on the blank search box (effectively asking blacklight to return all objects) you should get a response with the objects you've created using the rails console.  If you search for parts of the title or author, you will find your bibliographic resource.  **HOWEVER** If you search for terms only appearing in your abstract, you don't see any results.  This happens even though you just saw results when you submitted the unconstrained (blank) search, and the title and author searches. This is because we haven't told Blacklight which fields to search against *and* Blacklight does not know which Hydra fields to search against, except for a few defaults (e.g. title, author, subject) configured in catalog_controller.rb.
 
 ### Step 3: Get rid of infrastructure objects
 
-When you left the search box empty and pressed return, you see your collection, bibliographic work, and your bibliographic file, and a few other results.  
+When you left the search box empty and pressed return, you see your collection, bibliographic work, and your bibliographic file set, and a few other results.  
 
-![screen shot 2015-09-12](https://raw.githubusercontent.com/wiki/projecthydra-labs/hydra-works/images/with_inbetween_objects.png)
+![screen shot 2015-12-20](https://raw.githubusercontent.com/wiki/projecthydra-labs/hydra-works/images/with_inbetween_objects.png)
 
 Fedora keeps in-between objects for containers like the Collection.  For each member in the collection, it also keeps a proxy.  We don't want to display these infrastructure objects to users in the search results.  We can use filters to prevent their return in the result set from solr.
 
@@ -64,9 +64,11 @@ This code modifies the search parameters defined in solrconfig.xml, allowing you
     }
 ```
 
-Save catalog_controller.rb and verify that you no longer see the infrastructure objects.  Visit or reload the page at [[http://localhost:3000/]].  Delete all text in the search box and hit return.  You should see only the collection, bibliographic resource work and bibliographic resource file listed in the search results.
+Save catalog_controller.rb and verify that you no longer see the infrastructure objects.  Restart the server (`<CTRL><C>` to stop and `rails s` to start).  Visit or reload the page at [[http://localhost:3000/]].  Delete all text in the search box and hit return.  You should see only the collections, works, and file sets listed in the search results.
 
-![screen shot 2015-09-12](https://raw.githubusercontent.com/wiki/projecthydra-labs/hydra-works/images/without_inbetween_objects.png)
+![screen shot 2015-12-20](https://raw.githubusercontent.com/wiki/projecthydra-labs/hydra-works/images/without_inbetween_objects.png)
+
+NOTE: You will also see col-2, work-2, and fileset-2 if you created those objects.
 
 ### Step 4: Tell Blacklight which fields to use in Queries
 
@@ -85,7 +87,7 @@ Let's make abstract searchable by setting the default 'qf' solr parameter.  Open
     }
 ```
 
-Save catalog_controller.rb and verify that you can now search the abstract in addition to title and author.  Visit or reload the page at [[http://localhost:3000/]].  Type 'sorrow' into the search box and hit return.  You should see __The Raven__ listed in the search results.
+Save catalog_controller.rb and verify that you can now search the abstract in addition to title and author.  Restart the server and visit or reload the page at [[http://localhost:3000/]].  Type 'sorrow' into the search box and hit return.  You should see __The Raven__ listed in the search results.
 
 ### Step 5: View the bibliographic resource work & add abstract as a display field
 
@@ -95,7 +97,7 @@ If you click on the bibliographic work's title to view the details of the work (
     config.add_show_field solr_name('abstract', :stored_searchable, type: :string), :label => 'Abstract:'
 ```
 
-Save catalog_controller.rb and verify that you can now see the abstract field in addition to title and author in the detail page for the bibliographic resource.  Visit or reload the page at [[http://localhost:3000/catalog/work-1]].  You should see the bibliographic resource with title, author, and abstract.
+Save catalog_controller.rb and verify that you can now see the abstract field in addition to title and author in the detail page for the bibliographic resource.  Restart the server and visit or reload the page at [[http://localhost:3000/catalog/work-1]].  You should see the bibliographic resource with title, author, and abstract.
 
 ### Step 6: Commit your changes
 

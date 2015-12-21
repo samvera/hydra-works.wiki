@@ -14,7 +14,7 @@ In this case, we'll add a file where we can store a pdf of a page.
 
 When we originally built the PageFile model, we added a property named text to hold the text of the page.  But for those who have electronic versions of pages, you will want to upload a file instead.  The following shows how to attach a content file and later steps will show how to create derivatives of the content file.
  
-By defining our PageFile model to include the behaviors of a generic file, it is ready to have the page content uploaded.  Each file you want to upload will go into a separate generic file.  Generic files are defined to hold one uploaded content file and any number of derivatives of the uploaded content, for example a thumbnail image file and full text file.  The following shows an example of uploading a content file.
+By defining our PageFile model to include the behaviors of a file set, it is ready to have the page content uploaded.  Each file you want to upload will go into a separate file set.  Generic files are defined to hold one uploaded content file and any number of derivatives of the uploaded content, for example a thumbnail image file and full text file.  The following shows an example of uploading a content file.
 
 ```ruby
 require 'open-uri'
@@ -24,7 +24,7 @@ pf1 = PageFile.find('page-1')
 file1 = open("https://github.com/projecthydra-labs/hydra-works/wiki/raven_files/TheRaven_page1.pdf","r")
 => #<Tempfile:/var/folders/cm/zq5vgsj946n5hws81m85h5fr0000gn/T/open-uri20150922-869-2uceq0>
 
-Hydra::Works::UploadFileToGenericFile.call(pf1, file1)
+Hydra::Works::UploadFileToFileSet.call(pf1, file1)
 => #<PageFile id: "page-1", page_number: 1, text: "Once upon a midnight dreary...", head_id: nil, tail_id: nil>
 
 pf1.save
@@ -34,7 +34,7 @@ pf1.files
 => [#<Hydra::PCDM::File uri="http://127.0.0.1:8983/fedora/rest/dev/page-1/files/a64557f8-1c74-4cf0-9d55-3acaebf98bc7" >]
 ```
 
-NOTE: There are several ways to create a file that is acceptable to the UploadFileToGenericFile service.  See the documentation in the header of the [service definition file](https://github.com/projecthydra-labs/hydra-works/blob/master/lib/hydra/works/services/generic_file/upload_file_to_generic_file.rb) for an exhaustive list.  At the writing of this tutorial, the list of accepted content files is...
+NOTE: There are several ways to create a file that is acceptable to the UploadFileToFileSet service.  See the documentation in the header of the [service definition file](https://github.com/projecthydra-labs/hydra-works/blob/master/lib/hydra/works/services/generic_file/upload_file_to_generic_file.rb) for an exhaustive list.  At the writing of this tutorial, the list of accepted content files is...
 
 ```ruby
     # @param [IO,File,Rack::Multipart::UploadedFile, #read] object that will be the contents. If file responds to :mime_type or :original_name, those will be called to provide technical metadata.

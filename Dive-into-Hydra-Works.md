@@ -1,7 +1,9 @@
 
 ***
 
-![warning](https://raw.githubusercontent.com/wiki/projecthydra-labs/hydra-works/images/warning.jpg) **WARNING:** This tutorial was known to work with the code base of hydra:works and hydra:pcdm at the time of Hydra Connect 2015.  There have been changes to the code base since that time that broke parts of the tutorial.  Hopefully, the tutorial will be updated soon to get it back functional.  But as hydra:works and lower components of the stack evolve, the tutorial may break again.  Send a note to hydra-tech when you find it broken.  I watch hydra-tech and update the tutorial as time allows.
+![warning](https://raw.githubusercontent.com/wiki/projecthydra-labs/hydra-works/images/warning.jpg) **Warning:** The Hydra:Works API is under active development.  It may have changed since the last update to this tutorial.
+
+Last Update: 2015-12-20
 
 ***
 
@@ -41,14 +43,16 @@ Your system should have the following installed to successfully complete this tu
 1. [[Lesson: Add the Hydra Dependencies]]
 1. [[Lesson: Install hydra-jetty]]
 1. [[Lesson: Start the Application & Search for Results]]
-1. [[Lesson: Build models with Hydra-Works]]
+1. [[Lesson: Define models with Hydra-Works]]
+1. [[Lesson: Create instances of Hydra-Works models]]
+1. [[Lesson: Explore Objects in Fedora and Solr]]
 1. [[Lesson: Make Blacklight Return Search Results]]
 
 ## Bonus
 You've completed the main tutorial, the following lessons can be completed in any order based on your interests:  
 
-1. [[Lesson: Adding pages to a bibliographic work]]  
-1. [[Lesson: Adding attached files]]
+1. [[Lesson: Add pages to a bibliographic work]]  
+1. [[Lesson: Add attached files]]
 1. [[Lesson: Generate Rails Scaffolding for Creating and Editing]]
 
 # Next Steps
