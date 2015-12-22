@@ -40,6 +40,17 @@ NOTE: There are several ways to create a file that is acceptable to the UploadFi
     # @param [IO,File,Rack::Multipart::UploadedFile, #read] object that will be the contents. If file responds to :mime_type or :original_name, those will be called to provide technical metadata.
 ```
 
+If you want to upload a local file rather than one from a URL, you can issue the following commands:
+
+```ruby
+pf1 = PageFileSet.find('page-1')
+file1 = open("/path/to/a/local/file.pdf")
+Hydra::Works::UploadFileToFileSet.call(pf1, file1)
+pf1.save
+pf1.files
+```
+
+
 ### Step 2: View the contents from Fedora
 
 Copy the URL you get when you run `pf1.files` and paste it into your browser.  You may need to enter your fedora user and password (default username/password  `fedoraAdmin/fedoraAdmin`).
