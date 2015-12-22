@@ -162,6 +162,19 @@ bw.pages
 
 NOTE: At the 12-20-2015 update, `bw.pages` threw an error "(Object doesn't support #inspect)".  `### TODO Look into this error to determine if filters are still supported.`
 
+You can side-step the "Object doesn't support #inspect" error by issuing `bw.pages.to_s` in the console. This shows that `pages` is in fact an `ActiveFedora::Associations::CollectionProxy` object:
+
+```ruby
+bw.pages.to_s
+=> "#<ActiveFedora::Associations::CollectionProxy:0x007f7ff22557c8>" 
+```
+
+However, at this moment, you must also declare a `page?` method in the `BibliographicWork` class and have it return `false` in order to be able to access `bw.pages` correctly. After you add the method to `BibliographicWork` you can access the pages collection:
+
+```ruby
+bw.pages[0]
+=> #<PageFileSet id: "page-1", head: [], tail: [], page_number: 1, text: "the first page">
+```
 
 ### Step 4: How does this look in Fedora?
 
