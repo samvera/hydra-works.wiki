@@ -34,7 +34,7 @@ pf1.files
 => [#<Hydra::PCDM::File uri="http://127.0.0.1:8983/fedora/rest/dev/page-1/files/a64557f8-1c74-4cf0-9d55-3acaebf98bc7" >]
 ```
 
-NOTE: There are several ways to create a file that is acceptable to the UploadFileToFileSet service.  See the documentation in the header of the [service definition file](https://github.com/projecthydra-labs/hydra-works/blob/master/lib/hydra/works/services/generic_file/upload_file_to_generic_file.rb) for an exhaustive list.  At the writing of this tutorial, the list of accepted content files is...
+NOTE: There are several ways to create a file that is acceptable to the UploadFileToFileSet service.  See the documentation in the header of the [service definition file](https://github.com/projecthydra-labs/hydra-works/blob/master/lib/hydra/works/services/upload_file_to_file_set.rb) for an exhaustive list.  At the writing of this tutorial, the list of accepted content files is...
 
 ```ruby
     # @param [IO,File,Rack::Multipart::UploadedFile, #read] object that will be the contents. If file responds to :mime_type or :original_name, those will be called to provide technical metadata.
