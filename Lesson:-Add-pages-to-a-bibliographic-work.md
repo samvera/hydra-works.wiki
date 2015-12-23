@@ -169,7 +169,7 @@ bw.pages.to_s
 => "#<ActiveFedora::Associations::CollectionProxy:0x007f7ff22557c8>" 
 ```
 
-However, at this moment, you must also declare a `page?` method in the `BibliographicWork` class and have it return `false` in order to be able to access `bw.pages` correctly. After you add the method to `BibliographicWork` you can access the pages collection:
+Declare a `page?` method in the `BibliographicWork` class and have it return `false`. After this you can access the `pages` collection as you would expect:
 
 ```ruby
 bw.pages[0]
