@@ -299,12 +299,12 @@ NOTE: This is useful if you have to take a break from the tutorial and want to g
 Add a work into a collection and add a file set into a work (all created in previous steps):
 
 ```ruby
-col.members << bw
+col.ordered_members << bw
 => [#<BibliographicWork id: "work-1", title: "The Raven", author: "Poe, Edgar Allan", abstract: "A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'.", head_id: nil, tail_id: nil>]
 col.save
 => true
 
-bw.members << bf
+bw.ordered_members << bf
 => [#<BibliographicFileSet id: "fileset-1", title: "The Raven pdf", head_id: nil, tail_id: nil>]
 bw.save
 => true
