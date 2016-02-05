@@ -299,12 +299,12 @@ NOTE: This is useful if you have to take a break from the tutorial and want to g
 Add a work into a collection and add a file set into a work (all created in previous steps):
 
 ```ruby
-col.ordered_members << bw
+col.members << bw
 => [#<BibliographicWork id: "work-1", title: "The Raven", author: "Poe, Edgar Allan", abstract: "A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'.", head_id: nil, tail_id: nil>]
 col.save
 => true
 
-bw.ordered_members << bf
+bw.members << bf
 => [#<BibliographicFileSet id: "fileset-1", title: "The Raven pdf", head_id: nil, tail_id: nil>]
 bw.save
 => true
@@ -353,12 +353,12 @@ Add these as members of the Collection.
 
 ```ruby
 # add a collection as a member of the collection
-col.ordered_members << col2
+col.members << col2
 => [#<BibliographicWork id: "work-1", head: [], tail: [], title: "The Raven", author: "Poe, Edgar Allan", abstract: "A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'.">, 
     #<Collection id: "col-2", head: [], tail: [], title: "Collection 2"]
     
 # add a second work as a member of the collection    
-col.ordered_members << bw2
+col.members << bw2
 => [#<BibliographicWork id: "work-1", head: [], tail: [], title: "The Raven", author: "Poe, Edgar Allan", abstract: "A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'.">, 
     #<Collection id: "col-2", head: [], tail: [], title: "Collection 2">, 
     #<BibliographicWork id: "work-2", head: [], tail: [], title: "Work 2", author: nil, abstract: nil>]
@@ -404,12 +404,12 @@ Using the instances created in the previous step and the new file set, add more 
 
 ```ruby
 # add a work as a member of the work    
-bw.ordered_members << bw2
+bw.members << bw2
 => [#<BibliographicFileSet id: "fileset-1", title: "The Raven pdf", head_id: nil, tail_id: nil>,
     #<BibliographicWork id: "work-2", head: [], tail: [], title: "Work 2", author: nil, abstract: nil>]
 
 # add a second file set as a member of the work    
-bw.ordered_members << bf2
+bw.members << bf2
 => [#<BibliographicFileSet id: "fileset-1", title: "The Raven pdf", head_id: nil, tail_id: nil>,
     #<BibliographicWork id: "work-2", head: [], tail: [], title: "Work 2", author: nil, abstract: nil>,
     #<BibliographicFileSet id: "fileset-2", title: "File Set 2", head_id: nil, tail_id: nil>,]
