@@ -66,7 +66,7 @@ git add .gitignore
 git commit -m "Adds /fcrepo4-data to .gitignore"
 ```
 
-### Step 4: Stop FCRepo and Solr
+#### FYI: Stopping FCRepo and Solr
 In order to stop either service, open the window they are running in and type `<Control>-C`. Wait a few moments for the process to terminate.
 
 
