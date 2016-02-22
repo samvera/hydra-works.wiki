@@ -3,11 +3,18 @@
 
 ![warning](https://raw.githubusercontent.com/wiki/projecthydra-labs/hydra-works/images/warning.jpg) **Warning:** The Hydra:Works API is under active development.  It may have changed since the last update to this tutorial.
 
-Last Update: 2015-12-20
+Last Update: 2016-02-21
 
 ***
 
-This tutorial is tested to work with [projecthydra/hydra](https://github.com/projecthydra/hydra/tree/pcdm) branch pcdm
+This tutorial is tested to work with the following versions of [hydra](https://github.com/projecthydra/hydra/) and [hydra works](https://github.com/projecthydra-labs/hydra-works)
+
+```
+gem 'hydra', '9.1.0'
+gem 'hydra-works', '0.7.0'
+```
+
+
 _Please update this wiki to reflect any other versions that have been tested._
 
 # Prerequisites
