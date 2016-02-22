@@ -14,7 +14,7 @@ If we go to the URI of your collection in a browser; i.e. [http://127.0.0.1:8984
 
 ![screen shot 2015-09-12](https://raw.githubusercontent.com/wiki/projecthydra-labs/hydra-works/images/fedora_col-1.png)
 
-Let's also see that this collection has been ingested into the Solr search index. If you followed the example and used col-1 for your collection's ID, the solr page will be [[http://localhost:8983/solr/hydra-development/select?q=col-1]] - the generic pattern looks like this: [[http://localhost:8983/solr/select?q=XXX]] and replace the `XXX` with the `id` from your console session. The page should look like the sample below.  Note that, at this point, the title has not been indexed in solr.  You only get fields like `system_create_dtsi`, `system_modified_dtsi`, `id`, `object_profile_ssm`, and `has_model_ssim`.  In the next step we will modify our Collection model to add the collection metadata to the solr document.
+Let's also see that this collection has been ingested into the Solr search index. If you followed the example and used col-1 for your collection's ID, the solr page will be [[http://localhost:8983/solr/hydra-development/select?q=col-1]] - the generic pattern looks like this: [[http://localhost:8983/solr/hydra-development/select?q=XXX]] and replace the `XXX` with the `id` from your console session. The page should look like the sample below.  Note that, at this point, the title has not been indexed in solr.  You only get fields like `system_create_dtsi`, `system_modified_dtsi`, `id`, `object_profile_ssm`, and `has_model_ssim`.  In the next step we will modify our Collection model to add the collection metadata to the solr document.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
