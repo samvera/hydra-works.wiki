@@ -2,7 +2,7 @@
 * [[Dive into Hydra-Works]]
  * [[Lesson: Generate a Rails Application]]
  * [[Lesson: Add the Hydra Dependencies]]
- * [[Lesson: Install hydra-jetty]]
+ * [[Lesson: Start FCRepo and Solr]]
  * [[Lesson: Start the Application & Search for Results]]
  * [[Lesson: Define models with Hydra-Works]]
  * [[Lesson: Create instances of Hydra-Works models]]
