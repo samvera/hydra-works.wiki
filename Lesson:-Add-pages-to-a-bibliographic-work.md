@@ -106,7 +106,7 @@ Hmmm, that returns the bibliographic resource file and all the page files.  Can 
 
 ### Step 4: Use filters to return only pages
 
-![warning](https://raw.githubusercontent.com/wiki/projecthydra-labs/hydra-works/images/warning.jpg) **Warning:**  At the last update (12-20-2015), this section on filtering does not seem to be working.
+![warning](https://raw.githubusercontent.com/wiki/projecthydra-labs/hydra-works/images/warning.jpg) **Warning:**  At the last update (02-21-2016), this section on filtering does not seem to be working.
 
 Let's add a filter to the BibliographicWork that understands pages.  Add the filters_association line between the include of WorkBehavior and the property statements. 
 
