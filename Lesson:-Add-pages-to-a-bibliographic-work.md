@@ -178,13 +178,13 @@ bw.pages[0]
 
 ### Step 4: How does this look in Fedora?
 
-Let's look at the RDF that active-fedora uses to represent these relationships. View the page file in Fedora at: [http://127.0.0.1:8983/fedora/rest/dev/page-1](http://127.0.0.1:8983/fedora/rest/dev/page-1)
+Let's look at the RDF that active-fedora uses to represent these relationships. View the page file in Fedora at: [http://127.0.0.1:8984/rest/dev/page-1](http://127.0.0.1:8984/rest/dev/page-1)
 
 The page file has the following properties in Fedora...
 
 ![screen shot 2015-09-12](https://raw.githubusercontent.com/wiki/projecthydra-labs/hydra-works/images/fedora_page-1.png)
 
-View the update bibliographic work in Fedora at: [http://127.0.0.1:8983/fedora/rest/dev/work-1](http://127.0.0.1:8983/fedora/rest/dev/work-1) The updated bibliographic resource work with two pages has the following properties in Fedora...
+View the update bibliographic work in Fedora at: [http://127.0.0.1:8984/rest/dev/work-1](http://127.0.0.1:8984/rest/dev/work-1) The updated bibliographic resource work with two pages has the following properties in Fedora...
 
 ![screen shot 2015-09-12](https://raw.githubusercontent.com/wiki/projecthydra-labs/hydra-works/images/fedora_work-1-ext.png)
 
