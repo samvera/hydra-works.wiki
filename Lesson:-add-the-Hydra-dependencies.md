@@ -68,4 +68,4 @@ git commit -m "Ran hydra generator"
 ```
 
 # Next Step
-Go on to [[Lesson - Start FCRepo and Solr]] or return to the [[Dive into Hydra-Works]] page.
+Go on to [[Lesson: Start FCRepo and Solr]] or return to the [[Dive into Hydra-Works]] page.
