@@ -10,7 +10,7 @@ Hydra builds on and extends the features provided by Blacklight, the hydra gener
 
 # Steps
 
-### Step 1: Add the *hydra* gem to your Gemfile
+### Step 1: Add *hydra* and *hydra works* gems to your Gemfile
 
 Open up `Gemfile` in your editor.   We're going to add the following lines after the `source` line:
 
