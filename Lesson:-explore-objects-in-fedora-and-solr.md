@@ -10,11 +10,11 @@ Now that you've created objects and saved them in Fedora, you also want to be ab
 
 ### Step 1: See what your collection looks like in Fedora and Solr
 
-If we go to the URI of your collection in a browser; i.e. [http://127.0.0.1:8983/fedora/rest/dev/col-1](http://127.0.0.1:8983/fedora/rest/dev/col-1), we should see what it looks like in Fedora.  In the properties section you should see the attributes we set:
+If we go to the URI of your collection in a browser; i.e. [http://127.0.0.1:8984/rest/dev/col-1](http://127.0.0.1:8984/rest/dev/col-1), we should see what it looks like in Fedora.  In the properties section you should see the attributes we set:
 
 ![screen shot 2015-09-12](https://raw.githubusercontent.com/wiki/projecthydra-labs/hydra-works/images/fedora_col-1.png)
 
-Let's also see that this collection has been ingested into the Solr search index. If you followed the example and used col-1 for your collection's ID, the solr page will be [[http://localhost:8983/solr/select?q=col-1]] - the generic pattern looks like this: [[http://localhost:8983/solr/select?q=XXX]] and replace the `XXX` with the `id` from your console session. The page should look like the sample below.  Note that, at this point, the title has not been indexed in solr.  You only get fields like `system_create_dtsi`, `system_modified_dtsi`, `id`, `object_profile_ssm`, and `has_model_ssim`.  In the next step we will modify our Collection model to add the collection metadata to the solr document.
+Let's also see that this collection has been ingested into the Solr search index. If you followed the example and used col-1 for your collection's ID, the solr page will be [[http://localhost:8983/solr/hydra-development/select?q=col-1]] - the generic pattern looks like this: [[http://localhost:8983/solr/select?q=XXX]] and replace the `XXX` with the `id` from your console session. The page should look like the sample below.  Note that, at this point, the title has not been indexed in solr.  You only get fields like `system_create_dtsi`, `system_modified_dtsi`, `id`, `object_profile_ssm`, and `has_model_ssim`.  In the next step we will modify our Collection model to add the collection metadata to the solr document.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -65,11 +65,11 @@ Let's also see that this collection has been ingested into the Solr search index
 
 ### Step 2: See what your bibliographic work looks like in Fedora and Solr
 
-If we go to the URI of your object in a browser; i.e. [http://127.0.0.1:8983/fedora/rest/dev/work-1](http://127.0.0.1:8983/fedora/rest/dev/work-1), we should see what it looks like in Fedora.  In the properties section you should see the attributes we set:
+If we go to the URI of your object in a browser; i.e. [http://127.0.0.1:8984/rest/dev/work-1](http://127.0.0.1:8984/rest/dev/work-1), we should see what it looks like in Fedora.  In the properties section you should see the attributes we set:
 
 ![screen shot 2015-09-12](https://raw.githubusercontent.com/wiki/projecthydra-labs/hydra-works/images/fedora_work-1.png)
 
-Let's also see that this bibliographic resource work has been ingested into the Solr search index. If you followed the example and used work-1 for your bibliographic resource work's ID, the solr page will be [[http://localhost:8983/solr/select?q=work-1]] - the generic pattern looks like this: [[http://localhost:8983/solr/select?q=XXX]] and replace the `XXX` with the `id` from your console session. The page should look like the sample below.  Note that, at this point, the title, author, and abstract have not been indexed in solr.  You only get fields like `system_create_dtsi`, `system_modified_dtsi`, `id`, `object_profile_ssm`, and `has_model_ssim`.  In the next step we will modify our BibliographicWork model to add the bibliographic resource work metadata to the solr document.
+Let's also see that this bibliographic resource work has been ingested into the Solr search index. If you followed the example and used work-1 for your bibliographic resource work's ID, the solr page will be [[http://localhost:8983/solr/hydra-development/select?q=work-1]] - the generic pattern looks like this: [[http://localhost:8983/solr/hydra-development/select?q=XXX]] and replace the `XXX` with the `id` from your console session. The page should look like the sample below.  Note that, at this point, the title, author, and abstract have not been indexed in solr.  You only get fields like `system_create_dtsi`, `system_modified_dtsi`, `id`, `object_profile_ssm`, and `has_model_ssim`.  In the next step we will modify our BibliographicWork model to add the bibliographic resource work metadata to the solr document.
 
 ```xml
 <response>
@@ -119,11 +119,11 @@ Let's also see that this bibliographic resource work has been ingested into the 
 
 ### Step 3: See what your bibliographic file set looks like in Fedora and Solr
 
-If we go to the URI of your object in a browser; i.e. [http://127.0.0.1:8983/fedora/rest/dev/fileset-1](http://127.0.0.1:8983/fedora/rest/dev/fileset-1), we should see what it looks like in Fedora.  In the properties section you should see the attributes we set:
+If we go to the URI of your object in a browser; i.e. [http://127.0.0.1:8984/rest/dev/fileset-1](http://127.0.0.1:8984/rest/dev/fileset-1), we should see what it looks like in Fedora.  In the properties section you should see the attributes we set:
 
 ![screen shot 2015-09-12](https://raw.githubusercontent.com/wiki/projecthydra-labs/hydra-works/images/fedora_fileset-1.png)
 
-Let's also see that this bibliographic resource file has been ingested into the Solr search index. If you followed the example and used fileset-1 for your bibliographic resource file's ID, the solr page will be [[http://localhost:8983/solr/select?q=fileset-1]] - the generic pattern looks like this: [[http://localhost:8983/solr/select?q=XXX]] and replace the `XXX` with the `id` from your console session. The page should look like the sample below.  Note that, at this point, the title has not been indexed in solr.  You only get fields like `system_create_dtsi`, `system_modified_dtsi`, `id`, `object_profile_ssm`, and `has_model_ssim`.  In the next step we will modify our BibliographicFileSet model to add the bibliographic resource file metadata to the solr document.
+Let's also see that this bibliographic resource file has been ingested into the Solr search index. If you followed the example and used fileset-1 for your bibliographic resource file's ID, the solr page will be [[http://localhost:8983/solr/hydra-development/select?q=fileset-1]] - the generic pattern looks like this: [[http://localhost:8983/solr/hydra-development/select?q=XXX]] and replace the `XXX` with the `id` from your console session. The page should look like the sample below.  Note that, at this point, the title has not been indexed in solr.  You only get fields like `system_create_dtsi`, `system_modified_dtsi`, `id`, `object_profile_ssm`, and `has_model_ssim`.  In the next step we will modify our BibliographicFileSet model to add the bibliographic resource file metadata to the solr document.
 
 ```xml
 <response>
@@ -325,7 +325,7 @@ bf.update_index
 => {"responseHeader"=>{"status"=>0, "QTime"=>10}} 
 ```
 
-If you refresh the document result from solr ([[http://localhost:8983/solr/select?q=col-1]]) you should see that the title field has been added to the solr_document in the index:
+If you refresh the document result from solr ([[http://localhost:8983/solr/hydra-development/select?q=col-1]]) you should see that the title field has been added to the solr_document in the index:
 
 ```xml
 <arr name="title_tesim">
@@ -333,7 +333,7 @@ If you refresh the document result from solr ([[http://localhost:8983/solr/selec
 </arr>
 ```
 
-If you refresh the document result from solr ([[http://localhost:8983/solr/select?q=work-1]]) you should see that the index.as fields have been added to the solr_document:
+If you refresh the document result from solr ([[http://localhost:8983/solr/hydra-development/select?q=work-1]]) you should see that the index.as fields have been added to the solr_document:
 
 ```xml
 <arr name="title_tesim">
@@ -347,7 +347,7 @@ If you refresh the document result from solr ([[http://localhost:8983/solr/selec
 </arr>
 ```
 
-If you refresh the document result from solr ([[http://localhost:8983/solr/select?q=fileset-1]]) you should see that the title field has been added to the solr_document:
+If you refresh the document result from solr ([[http://localhost:8983/solr/hydra-development/select?q=fileset-1]]) you should see that the title field has been added to the solr_document:
 
 ```xml
 <arr name="title_tesim">
