@@ -37,7 +37,7 @@ col.save
 
 puts col.resource.dump(:ttl)
 
-<http://127.0.0.1:8984/fedora/rest/dev/col-1> a <http://www.w3.org/ns/ldp#RDFSource>,
+<http://127.0.0.1:8984/rest/dev/col-1> a <http://www.w3.org/ns/ldp#RDFSource>,
      <http://www.w3.org/ns/ldp#Container>,
      <http://www.jcp.org/jcr/nt/1.0folder>,
      <http://www.jcp.org/jcr/nt/1.0hierarchyNode>,
@@ -52,7 +52,7 @@ puts col.resource.dump(:ttl)
    <http://purl.org/dc/terms/title> "Works by Edgar Allan Poe";
    <http://fedora.info/definitions/v4/repository#created> "2015-12-21T01:24:55.597Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
    <http://fedora.info/definitions/v4/repository#createdBy> "bypassAdmin";
-   <http://fedora.info/definitions/v4/repository#exportsAs> <http://127.0.0.1:8984/fedora/rest/dev/col-1/fcr:export?format=jcr/xml>;
+   <http://fedora.info/definitions/v4/repository#exportsAs> <http://127.0.0.1:8984/rest/dev/col-1/fcr:export?format=jcr/xml>;
    <http://fedora.info/definitions/v4/repository#hasParent> <http://127.0.0.1:8984/fedora/rest/dev>;
    <http://fedora.info/definitions/v4/repository#lastModified> "2015-12-21T01:24:55.597Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
    <http://fedora.info/definitions/v4/repository#lastModifiedBy> "bypassAdmin";
@@ -64,11 +64,11 @@ puts col.resource.dump(:ttl)
    <http://fedora.info/definitions/v4/repository#writable> true;
    <info:fedora/fedora-system:def/model#hasModel> "Collection" .
 
-<http://127.0.0.1:8984/fedora/rest/dev/col-1/fcr:export?format=jcr/xml> <http://purl.org/dc/elements/1.1/format> <http://fedora.info/definitions/v4/repository#jcr/xml> .
+<http://127.0.0.1:8984/rest/dev/col-1/fcr:export?format=jcr/xml> <http://purl.org/dc/elements/1.1/format> <http://fedora.info/definitions/v4/repository#jcr/xml> .
 => nil
 ```
 
-We've created a new Collection object in the repository.  You can see that it has a URI (Fedora Commons persistence identifier) of 'http://127.0.0.1:8984/fedora/rest/dev/col-1' (default username/password  `fedoraAdmin/fedoraAdmin`).  Because you set title, you can see it is also stored in the RDF graph.  We can use those values by calling their accessors.
+We've created a new Collection object in the repository.  You can see that it has a URI (Fedora Commons persistence identifier) of 'http://127.0.0.1:8984/rest/dev/col-1' (default username/password  `fedoraAdmin/fedoraAdmin`).  Because you set title, you can see it is also stored in the RDF graph.  We can use those values by calling their accessors.
 
 ```ruby
 col.title
@@ -79,7 +79,7 @@ Finally we'll get the Fedora URI and the abbreviated version (`id`) of the objec
 
 ```ruby
 col.uri
-=> #<RDF::URI:0x3fc6d63f0854 URI:http://127.0.0.1:8984/fedora/rest/dev/col-1>
+=> #<RDF::URI:0x3fc6d63f0854 URI:http://127.0.0.1:8984/rest/dev/col-1>
 col.id
 => "col-1"
 ```
@@ -130,7 +130,7 @@ bw.save
 
 puts bw.resource.dump(:ttl)
 
-<http://127.0.0.1:8984/fedora/rest/dev/work-1> a <http://www.w3.org/ns/ldp#RDFSource>,
+<http://127.0.0.1:8984/rest/dev/work-1> a <http://www.w3.org/ns/ldp#RDFSource>,
      <http://www.w3.org/ns/ldp#Container>,
      <http://www.jcp.org/jcr/nt/1.0folder>,
      <http://www.jcp.org/jcr/nt/1.0hierarchyNode>,
@@ -145,7 +145,7 @@ puts bw.resource.dump(:ttl)
    <http://purl.org/dc/terms/title> "The Raven";
    <http://fedora.info/definitions/v4/repository#created> "2015-12-21T01:28:00.769Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
    <http://fedora.info/definitions/v4/repository#createdBy> "bypassAdmin";
-   <http://fedora.info/definitions/v4/repository#exportsAs> <http://127.0.0.1:8984/fedora/rest/dev/work-1/fcr:export?format=jcr/xml>;
+   <http://fedora.info/definitions/v4/repository#exportsAs> <http://127.0.0.1:8984/rest/dev/work-1/fcr:export?format=jcr/xml>;
    <http://fedora.info/definitions/v4/repository#hasParent> <http://127.0.0.1:8984/fedora/rest/dev>;
    <http://fedora.info/definitions/v4/repository#lastModified> "2015-12-21T01:28:00.769Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
    <http://fedora.info/definitions/v4/repository#lastModifiedBy> "bypassAdmin";
@@ -159,11 +159,11 @@ puts bw.resource.dump(:ttl)
    <http://purl.org/dc/terms/creator> "Poe, Edgar Allan";
    <info:fedora/fedora-system:def/model#hasModel> "BibliographicWork" .
 
-<http://127.0.0.1:8984/fedora/rest/dev/work-1/fcr:export?format=jcr/xml> <http://purl.org/dc/elements/1.1/format> <http://fedora.info/definitions/v4/repository#jcr/xml> .
+<http://127.0.0.1:8984/rest/dev/work-1/fcr:export?format=jcr/xml> <http://purl.org/dc/elements/1.1/format> <http://fedora.info/definitions/v4/repository#jcr/xml> .
 => nil
 ```
 
-We've created a new bibliographic resource work in the repository.  You can see that it has a URI (Fedora Commons persistence identifier) of 'http://127.0.0.1:8984/fedora/rest/dev/work-1' (default username/password  `fedoraAdmin/fedoraAdmin`).  Because you set title, author, and abstract, you can see they are also stored in the RDF graph.  We can use those values by calling their accessors.
+We've created a new bibliographic resource work in the repository.  You can see that it has a URI (Fedora Commons persistence identifier) of 'http://127.0.0.1:8984/rest/dev/work-1' (default username/password  `fedoraAdmin/fedoraAdmin`).  Because you set title, author, and abstract, you can see they are also stored in the RDF graph.  We can use those values by calling their accessors.
 
 ```ruby
 bw.title
@@ -178,7 +178,7 @@ Finally we'll get the Fedora URI and the abbreviated version (`id`) of the objec
 
 ```ruby
 bw.uri
-=> #<RDF::URI:0x3ffe7839ab64 URI:http://127.0.0.1:8984/fedora/rest/dev/work-1>
+=> #<RDF::URI:0x3ffe7839ab64 URI:http://127.0.0.1:8984/rest/dev/work-1>
 bw.id
 => "work-1"
 ```
@@ -223,7 +223,7 @@ bf.save
 
 puts bf.resource.dump(:ttl)
 
-<http://127.0.0.1:8984/fedora/rest/dev/fileset-1> a <http://www.w3.org/ns/ldp#RDFSource>,
+<http://127.0.0.1:8984/rest/dev/fileset-1> a <http://www.w3.org/ns/ldp#RDFSource>,
      <http://www.w3.org/ns/ldp#Container>,
      <http://www.jcp.org/jcr/nt/1.0folder>,
      <http://www.jcp.org/jcr/nt/1.0hierarchyNode>,
@@ -238,7 +238,7 @@ puts bf.resource.dump(:ttl)
    <http://purl.org/dc/terms/title> "The Raven pdf";
    <http://fedora.info/definitions/v4/repository#created> "2015-12-21T01:30:35.223Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
    <http://fedora.info/definitions/v4/repository#createdBy> "bypassAdmin";
-   <http://fedora.info/definitions/v4/repository#exportsAs> <http://127.0.0.1:8984/fedora/rest/dev/fileset-1/fcr:export?format=jcr/xml>;
+   <http://fedora.info/definitions/v4/repository#exportsAs> <http://127.0.0.1:8984/rest/dev/fileset-1/fcr:export?format=jcr/xml>;
    <http://fedora.info/definitions/v4/repository#hasParent> <http://127.0.0.1:8984/fedora/rest/dev>;
    <http://fedora.info/definitions/v4/repository#lastModified> "2015-12-21T01:30:35.223Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
    <http://fedora.info/definitions/v4/repository#lastModifiedBy> "bypassAdmin";
@@ -250,11 +250,11 @@ puts bf.resource.dump(:ttl)
    <http://fedora.info/definitions/v4/repository#writable> true;
    <info:fedora/fedora-system:def/model#hasModel> "BibliographicFileSet" .
 
-<http://127.0.0.1:8984/fedora/rest/dev/fileset-1/fcr:export?format=jcr/xml> <http://purl.org/dc/elements/1.1/format> <http://fedora.info/definitions/v4/repository#jcr/xml> .
+<http://127.0.0.1:8984/rest/dev/fileset-1/fcr:export?format=jcr/xml> <http://purl.org/dc/elements/1.1/format> <http://fedora.info/definitions/v4/repository#jcr/xml> .
 => nil
 ```
 
-We've created a new bibliographic resource file in the repository.  You can see that it has a URI (Fedora Commons persistence identifier) of 'http://127.0.0.1:8984/fedora/rest/dev/fileset-1' (default username/password  `fedoraAdmin/fedoraAdmin`).  Because you set title you can see that it is also stored in the RDF graph.  We can retrieve those values by calling their accessors.
+We've created a new bibliographic resource file in the repository.  You can see that it has a URI (Fedora Commons persistence identifier) of 'http://127.0.0.1:8984/rest/dev/fileset-1' (default username/password  `fedoraAdmin/fedoraAdmin`).  Because you set title you can see that it is also stored in the RDF graph.  We can retrieve those values by calling their accessors.
 
 ```ruby
 bf.title
@@ -265,7 +265,7 @@ Finally we'll get the Fedora URI and the abbreviated version (`id`) of the objec
 
 ```ruby
 bf.uri
-=> #<RDF::URI:0x3ffe777dc4d0 URI:http://127.0.0.1:8984/fedora/rest/dev/fileset-1>
+=> #<RDF::URI:0x3ffe777dc4d0 URI:http://127.0.0.1:8984/rest/dev/fileset-1>
 bf.id
 => "fileset-1"
 ```
