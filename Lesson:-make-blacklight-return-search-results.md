@@ -94,7 +94,7 @@ Save catalog_controller.rb and verify that you can now search the abstract in ad
 If you click on the bibliographic work's title to view the details of the work ([[http://localhost:3000/catalog/work-1]]), you will see Title and Author displayed, but not Abstract.  To include Abstract in the set of displayed fields, open `app/controllers/catalog_controller.rb` and add the following line to the section controlling display fields (starting around line 76).  Look for lines beginning with `config.add_show_field solr_name`.  Append the following line to the end of the set of show fields.   
 
 ```
-    config.add_show_field solr_name('abstract', :stored_searchable, type: :string), :label => 'Abstract:'
+    config.add_show_field solr_name('abstract', :stored_searchable, type: :string), :label => 'Abstract'
 ```
 
 Save catalog_controller.rb and verify that you can now see the abstract field in addition to title and author in the detail page for the bibliographic resource.  Restart the server and visit or reload the page at [[http://localhost:3000/catalog/work-1]].  You should see the bibliographic resource with title, author, and abstract.
