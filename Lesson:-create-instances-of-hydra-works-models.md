@@ -258,7 +258,7 @@ We've created a new bibliographic resource file in the repository.  You can see 
 
 ```ruby
 bf.title
-=> "The Raven"
+=> "The Raven pdf"
 ```
 
 Finally we'll get the Fedora URI and the abbreviated version (`id`) of the object:
