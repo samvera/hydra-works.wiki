@@ -5,15 +5,23 @@
 
 Last Update: 2016-02-21
 
+Being Tested now with latest gems.  The Last Update date will change when testing is complete.
+
 ***
 
 This tutorial is tested to work with the following versions of [hydra](https://github.com/projecthydra/hydra/) and [hydra works](https://github.com/projecthydra-labs/hydra-works)
 
 ```
+gem 'hydra', '10.0.0'
+gem 'hydra-works', '0.12.0'
+```
+
+At 2016-02-21, the gems tested were...
+
+```
 gem 'hydra', '9.1.0'
 gem 'hydra-works', '0.7.0'
 ```
-
 
 _Please update this wiki to reflect any other versions that have been tested._
 
