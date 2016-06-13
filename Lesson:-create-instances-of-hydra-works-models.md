@@ -106,7 +106,7 @@ Let's create a new BibliographicWork instance. I've shown the expected output af
 *NOTE: You can pass in attribute values to the new method and it will assign them to the new work in one step.  You can still set or change attribute values with the dot attribute methods (e.g. abstract). 
 
 ```ruby
-bw = BibliographicWork.new(id: 'work-1', title: 'The Raven', author: 'Poe, Edgar Allan' )
+bw = BibliographicWork.new(id: 'work-1', title: 'The Raven', author: 'Poe, Edgar Allan')
 => #<BibliographicWork id: "work-1", head: [], tail: [], title: "The Raven", author: "Poe, Edgar Allan", abstract: nil>
 
 bw.abstract = "A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'."
@@ -295,6 +295,8 @@ bw.file_sets
 bf.in_works       ### TODO in_works returns []
 => [#<BibliographicWork id: "work-1", title: "The Raven", author: "Poe, Edgar Allan", abstract: "A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'.", head_id: nil, tail_id: nil>]
 ```
+
+NOTE: FileSet's in_works method fails to return the work.  See issue [#301](https://github.com/projecthydra/hydra-works/issues/301)
 
 ### Step 6: Adding more members to a Collection and getting specific type members.
 

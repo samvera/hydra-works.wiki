@@ -30,13 +30,17 @@ Let's also see that this collection has been ingested into the Solr search index
     <doc>
       <date name="system_create_dtsi">2015-12-21T01:24:55Z</date>
       <date name="system_modified_dtsi">2015-12-21T01:32:22Z</date>
-      <str name="active_fedora_model_ssi">Collection</str>
       <arr name="has_model_ssim">
         <str>Collection</str>
       </arr>
       <str name="id">col-1</str>
       <arr name="object_profile_ssm">
-        <str>{"id":"col-1","title":"Works by Edgar Allan Poe","head_id":null,"tail_id":null}</str>
+        <str>{"id":"col-1","title":"Works by Edgar Allan Poe","head_id":[],"tail_id":[]}</str>
+      </arr>
+      <arr name="member_ids_ssim">
+        <str>work-1</str>
+        <str>col-2</str>
+        <str>work-2</str>
       </arr>
       <long name="_version_">1512687586453225472</long>
       <date name="timestamp">2015-12-21T01:35:20.483Z</date>
@@ -45,15 +49,10 @@ Let's also see that this collection has been ingested into the Solr search index
   </result>
   <lst name="facet_counts">
     <lst name="facet_queries"/>
-    <lst name="facet_fields">
-      <lst name="active_fedora_model_ssi">
-        <int name="Collection">1</int>
-      </lst>
-      <lst name="subject_sim"/>
-    </lst>
-    <lst name="facet_dates"/>
+    <lst name="facet_fields"/>
     <lst name="facet_ranges"/>
     <lst name="facet_intervals"/>
+    <lst name="facet_heatmaps"/>
   </lst>
   <lst name="spellcheck">
     <lst name="suggestions">
@@ -75,7 +74,7 @@ Let's also see that this bibliographic resource work has been ingested into the 
 <response>
   <lst name="responseHeader">
     <int name="status">0</int>
-    <int name="QTime">2</int>
+    <int name="QTime">3</int>
     <lst name="params">
       <str name="q">work-1</str>
     </lst>
@@ -84,13 +83,17 @@ Let's also see that this bibliographic resource work has been ingested into the 
     <doc>
       <date name="system_create_dtsi">2015-12-21T01:28:00Z</date>
       <date name="system_modified_dtsi">2015-12-21T01:32:29Z</date>
-      <str name="active_fedora_model_ssi">BibliographicWork</str>
       <arr name="has_model_ssim">
         <str>BibliographicWork</str>
       </arr>
       <str name="id">work-1</str>
       <arr name="object_profile_ssm">
-        <str>{"id":"work-1","title":"The Raven","author":"Poe, Edgar Allan","abstract":"A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'.","head_id":null,"tail_id":null}</str>
+        <str>{"id":"work-1","head":[],"tail":[],"title":"The Raven","author":"Poe, Edgar Allan","abstract":"A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'."}</str>
+      </arr>
+      <arr name="member_ids_ssim">
+        <str>fileset-1</str>
+        <str>work-2</str>
+        <str>fileset-2</str>
       </arr>
       <long name="_version_">1512687848300478464</long>
       <date name="timestamp">2015-12-21T01:36:17.797Z</date>
@@ -99,15 +102,10 @@ Let's also see that this bibliographic resource work has been ingested into the 
   </result>
   <lst name="facet_counts">
     <lst name="facet_queries"/>
-    <lst name="facet_fields">
-      <lst name="active_fedora_model_ssi">
-        <int name="BibliographicWork">1</int>
-      </lst>
-      <lst name="subject_sim"/>
-    </lst>
-    <lst name="facet_dates"/>
+    <lst name="facet_fields"/>
     <lst name="facet_ranges"/>
     <lst name="facet_intervals"/>
+    <lst name="facet_heatmaps"/>
   </lst>
   <lst name="spellcheck">
     <lst name="suggestions">
@@ -138,15 +136,12 @@ Let's also see that this bibliographic resource file has been ingested into the 
     <doc>
       <date name="system_create_dtsi">2015-12-21T01:30:35Z</date>
       <date name="system_modified_dtsi">2015-12-21T01:30:35Z</date>
-      <str name="active_fedora_model_ssi">BibliographicFileSet</str>
       <arr name="has_model_ssim">
         <str>BibliographicFileSet</str>
       </arr>
       <str name="id">fileset-1</str>
       <arr name="object_profile_ssm">
-        <str>
-          {"id":"fileset-1","title":"The Raven pdf","head_id":null,"tail_id":null}
-        </str>
+        <str>{"id":"fileset-1","head":[],"tail":[],"title":"The Raven pdf"}</str>
       </arr>
       <long name="_version_">1512687863018291200</long>
       <date name="timestamp">2015-12-21T01:32:29.725Z</date>
@@ -155,15 +150,10 @@ Let's also see that this bibliographic resource file has been ingested into the 
   </result>
   <lst name="facet_counts">
     <lst name="facet_queries"/>
-    <lst name="facet_fields">
-      <lst name="active_fedora_model_ssi">
-        <int name="BibliographicFileSet">1</int>
-      </lst>
-      <lst name="subject_sim"/>
-    </lst>
-    <lst name="facet_dates"/>
+    <lst name="facet_fields"/>
     <lst name="facet_ranges"/>
     <lst name="facet_intervals"/>
+    <lst name="facet_heatmaps"/>
   </lst>
   <lst name="spellcheck">
     <lst name="suggestions">
@@ -204,13 +194,13 @@ The to_solr method is what generates the solr document for your objects.  To see
 
 ```text
 col.to_solr
-=> {"system_create_dtsi"=>"2015-12-21T01:24:55Z", "system_modified_dtsi"=>"2015-12-21T01:32:22Z", "active_fedora_model_ssi"=>"Collection", "has_model_ssim"=>["Collection"], :id=>"col-1", "object_profile_ssm"=>"{\"id\":\"col-1\",\"head\":[],\"tail\":[],\"title\":\"Works by Edgar Allan Poe\"}", "member_ids_ssim"=>["work-1", "col-2", "work-2"], "object_ids_ssim"=>[], "collection_ids_ssim"=>[]}
+=> {"system_create_dtsi"=>"2016-06-13T13:53:45Z", "system_modified_dtsi"=>"2016-06-13T14:18:45Z", "has_model_ssim"=>["Collection"], :id=>"col-1", "object_profile_ssm"=>"{\"id\":\"col-1\",\"head\":[],\"tail\":[],\"title\":\"Works by Edgar Allan Poe\"}", "member_ids_ssim"=>["work-1", "col-2", "work-2"], "object_ids_ssim"=>[], "collection_ids_ssim"=>[]}
 
 bw.to_solr
-=> {"system_create_dtsi"=>"2015-12-21T01:28:00Z", "system_modified_dtsi"=>"2015-12-21T01:32:29Z", "active_fedora_model_ssi"=>"BibliographicWork", "has_model_ssim"=>["BibliographicWork"], :id=>"work-1", "object_profile_ssm"=>"{\"id\":\"work-1\",\"head\":[],\"tail\":[],\"title\":\"The Raven\",\"author\":\"Poe, Edgar Allan\",\"abstract\":\"A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'.\"}", "member_ids_ssim"=>["fileset-1", "work-2", "fileset-2"], "object_ids_ssim"=>[]}
+=> {"system_create_dtsi"=>"2016-06-13T14:11:50Z", "system_modified_dtsi"=>"2016-06-13T14:19:15Z", "has_model_ssim"=>["BibliographicWork"], :id=>"work-1", "object_profile_ssm"=>"{\"id\":\"work-1\",\"head\":[],\"tail\":[],\"title\":\"The Raven\",\"author\":\"Poe, Edgar Allan\",\"abstract\":\"A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'.\"}", "member_ids_ssim"=>["fileset-1", "work-2", "fileset-2"], "object_ids_ssim"=>[]}
 
 bf.to_solr
-=> {"system_create_dtsi"=>"2015-12-21T01:30:35Z", "system_modified_dtsi"=>"2015-12-21T01:32:29Z", "active_fedora_model_ssi"=>"BibliographicFileSet", "has_model_ssim"=>["BibliographicFileSet"], :id=>"fileset-1", "object_profile_ssm"=>"{\"id\":\"fileset-1\",\"head\":[],\"tail\":[],\"title\":\"The Raven pdf\"}", "member_ids_ssim"=>[], "object_ids_ssim"=>[]}
+=> {"system_create_dtsi"=>"2016-06-13T14:16:40Z", "system_modified_dtsi"=>"2016-06-13T14:19:16Z", "has_model_ssim"=>["BibliographicFileSet"], :id=>"fileset-1", "object_profile_ssm"=>"{\"id\":\"fileset-1\",\"head\":[],\"tail\":[],\"title\":\"The Raven pdf\"}", "member_ids_ssim"=>[], "object_ids_ssim"=>[]}
 ```
 
 As you can see, the author, title, and abstract values are not in the solr document except in the object_profile_ssm which is a serialization of the entire object.  This serialization can be used to re-populate the object from solr instead of Fedora.
@@ -258,7 +248,7 @@ class BibliographicFileSet < ActiveFedora::Base
 end
 ```
 
-**Note:** Because we have made changes to our Ruby code that we want to use, we need to restart the Rails console so that it will reload all of the code, including our latest changes.
+*Note: Because we have made changes to our Ruby code that we want to use, we need to restart the Rails console so that it will reload all of the code, including our latest changes.*
 
 Now, **restart the rails console** and we can load the objects we previously created:
 
@@ -277,9 +267,9 @@ Check that the collection has title in the solr doc as title_tesim.
 
 ```text
 col.to_solr
-=> {"system_create_dtsi"=>"2015-12-21T01:24:55Z", "system_modified_dtsi"=>"2015-12-21T01:32:22Z",
-    "active_fedora_model_ssi"=>"Collection", "has_model_ssim"=>["Collection"], :id=>"col-1",
-    "object_profile_ssm"=>"{\"id\":\"col-1\",\"head\":[],\"tail\":[],\"title\":\"Works by Edgar Allan Poe\"}",
+=> {"system_create_dtsi"=>"2016-06-13T13:53:45Z", "system_modified_dtsi"=>"2016-06-13T14:18:45Z", 
+    "has_model_ssim"=>["Collection"], :id=>"col-1", 
+    "object_profile_ssm"=>"{\"id\":\"col-1\",\"head\":[],\"tail\":[],\"title\":\"Works by Edgar Allan Poe\"}", 
     "title_tesim"=>["Works by Edgar Allan Poe"], "member_ids_ssim"=>["work-1", "col-2", "work-2"], 
     "object_ids_ssim"=>[], "collection_ids_ssim"=>[]}
 ```
@@ -288,10 +278,9 @@ Check that the work has title, author, and abstract in the solr doc as title_tes
 
 ```
 bw.to_solr
-=> {"system_create_dtsi"=>"2015-12-21T01:28:00Z", "system_modified_dtsi"=>"2015-12-21T01:32:29Z",
-    "active_fedora_model_ssi"=>"BibliographicWork", "has_model_ssim"=>["BibliographicWork"], :id=>"work-1",
-    "object_profile_ssm"=>"{\"id\":\"work-1\",\"head\":[],\"tail\":[],\"title\":\"The Raven\",\"author\":\"Poe, Edgar Allan\",
-      \"abstract\":\"A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'.\"}", 
+=> {"system_create_dtsi"=>"2016-06-13T14:11:50Z", "system_modified_dtsi"=>"2016-06-13T14:19:15Z", 
+    "has_model_ssim"=>["BibliographicWork"], :id=>"work-1", 
+    "object_profile_ssm"=>"{\"id\":\"work-1\",\"head\":[],\"tail\":[],\"title\":\"The Raven\",\"author\":\"Poe, Edgar Allan\",\"abstract\":\"A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'.\"}", 
     "title_tesim"=>["The Raven"], "author_tesim"=>["Poe, Edgar Allan"], 
     "abstract_tesim"=>["A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'."], 
     "member_ids_ssim"=>["fileset-1", "work-2", "fileset-2"], "object_ids_ssim"=>[]}
@@ -301,14 +290,13 @@ Check that the file set has title in the solr doc as title_tesim.
 
 ```
 bf.to_solr
-=> {"system_create_dtsi"=>"2015-12-21T01:30:35Z", "system_modified_dtsi"=>"2015-12-21T01:32:29Z", 
-    "active_fedora_model_ssi"=>"BibliographicFileSet", "has_model_ssim"=>["BibliographicFileSet"], :id=>"fileset-1",
+=> {"system_create_dtsi"=>"2016-06-13T14:16:40Z", "system_modified_dtsi"=>"2016-06-13T14:19:16Z", 
+    "has_model_ssim"=>["BibliographicFileSet"], :id=>"fileset-1", 
     "object_profile_ssm"=>"{\"id\":\"fileset-1\",\"head\":[],\"tail\":[],\"title\":\"The Raven pdf\"}", 
     "title_tesim"=>["The Raven pdf"], "member_ids_ssim"=>[], "object_ids_ssim"=>[]}
 ```
 
 Now when you call `.to_solr` on a Collection, BibliographicWork, and BibliographicFileSet it returns a solr document with fields named `title_tesim`, `author_tesim`, and `abstract_tesim` that contain your title, author, and abstract values.  Those are the field names that we will add to Blacklight's queries in [[Lesson: Make Blacklight Return Search Results]].
-
 
 ### Step 7: Re-index objects in Solr
 
@@ -355,7 +343,7 @@ If you refresh the document result from solr ([[http://localhost:8983/solr/hydra
 </arr>
 ```
 
-**Aside:** The strange suffixes on the field names are provided by [solrizer](http://github.com/projecthydra/solrizer). You can read about them in the [solrizer documentation](https://github.com/projecthydra/hydra-head/wiki/Solr-Schema). In short, the **_tesim** suffix tells Solr to treat the values as _**t**ext_ in the _**e**nglish_ language that should be _**s**tored_, _**i**ndexed_ and allowed to be _**m**ultivalued_. This _tesim suffix is a useful catch-all that gets your searches working predictably with minimal fuss. As you encounter cases where you need to index your content in more nuanced ways, there are ways to change these suffixes in order to achieve different results in Solr.
+**Aside:** The strange suffixes on the field names are provided by [solrizer](http://github.com/projecthydra/solrizer). You can read about them in the [solrizer documentation](https://github.com/projecthydra/hydra-head/wiki/Solr-Schema) and [Hydra-Head documentation on the Solr Schema](https://github.com/projecthydra/hydra-head/wiki/Solr-Schema). In short, the **_tesim** suffix tells Solr to treat the values as _**t**ext_ in the _**e**nglish_ language that should be _**s**tored_, _**i**ndexed_ and allowed to be _**m**ultivalued_. This _tesim suffix is a useful catch-all that gets your searches working predictably with minimal fuss. As you encounter cases where you need to index your content in more nuanced ways, there are ways to change these suffixes in order to achieve different results in Solr.
 
 #### Why don't the collection, bibliographic work, and bibliographic file set show up in Blacklight?
 
