@@ -30,6 +30,7 @@ solr_wrapper -d solr/config/ --collection_name hydra-development
 
 You can check to see if Solr is started by going to [[http://localhost:8983/]]
 
+*NOTE: There are additional parameters that control how solr_wrapper is started, including specifying where to start solr and store the index.*  See [solr_wrapper](https://github.com/cbeer/solr_wrapper#solrwrapper) documentation for more details.*
 
 ### Step 2: Start FCRepo
 Open a new terminal window and type:
@@ -39,6 +40,8 @@ fcrepo_wrapper -p 8984
 ```
 
 You can check to see if FCRepo is started by going to [[http://localhost:8984/]]
+
+*NOTE: There are additional parameters that control how fcrepo_wrapper is started, including specifying where to start fedora and store the data.*  See [fcrepo_wrapper](https://github.com/cbeer/fcrepo_wrapper#fcrepowrapper) documentation for more details.*
 
 ### Step 3: Make git ignore the `fcrepo4-data` directory
 

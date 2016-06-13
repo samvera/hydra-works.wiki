@@ -27,7 +27,7 @@ col = Collection.new(id: 'col-1')
 ActiveFedora: loading fedora config from /Users/elr37/Documents/__DEVELOPMENT__/__SUFIA_SPRINT/2015-09-04/hydra-hydra-works-demo/config/fedora.yml
 ActiveFedora: loading solr config from /Users/elr37/Documents/__DEVELOPMENT__/__SUFIA_SPRINT/2015-09-04/hydra-hydra-works-demo/config/solr.yml
 Attempted to init base path `dev`, but it already exists
-=> #<Collection id: "col-1", title: nil, head_id: nil, tail_id: nil>
+=> #<Collection id: "col-1", title: nil, head_id: [], tail_id: []>
 
 col.title = "Works by Edgar Allan Poe"
 => "Works by Edgar Allan Poe"
@@ -37,35 +37,26 @@ col.save
 
 puts col.resource.dump(:ttl)
 
-<http://127.0.0.1:8984/rest/dev/col-1> a <http://www.w3.org/ns/ldp#RDFSource>,
-     <http://www.w3.org/ns/ldp#Container>,
-     <http://www.jcp.org/jcr/nt/1.0folder>,
-     <http://www.jcp.org/jcr/nt/1.0hierarchyNode>,
-     <http://www.jcp.org/jcr/nt/1.0base>,
-     <http://www.jcp.org/jcr/mix/1.0created>,
-     <http://pcdm.org/models#Collection>,
+<http://127.0.0.1:8984/rest/dev/col-1> a <http://pcdm.org/models#Collection>,
      <http://fedora.info/definitions/v4/repository#Container>,
      <http://projecthydra.org/works/models#Collection>,
      <http://fedora.info/definitions/v4/repository#Resource>,
-     <http://www.jcp.org/jcr/mix/1.0lastModified>,
-     <http://www.jcp.org/jcr/mix/1.0referenceable>;
+     <http://www.w3.org/ns/ldp#RDFSource>,
+     <http://www.w3.org/ns/ldp#Container>;
    <http://purl.org/dc/terms/title> "Works by Edgar Allan Poe";
-   <http://fedora.info/definitions/v4/repository#created> "2015-12-21T01:24:55.597Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+   <http://fedora.info/definitions/v4/repository#created> "2016-06-13T13:53:45.008Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
    <http://fedora.info/definitions/v4/repository#createdBy> "bypassAdmin";
    <http://fedora.info/definitions/v4/repository#exportsAs> <http://127.0.0.1:8984/rest/dev/col-1/fcr:export?format=jcr/xml>;
-   <http://fedora.info/definitions/v4/repository#hasParent> <http://127.0.0.1:8984/fedora/rest/dev>;
-   <http://fedora.info/definitions/v4/repository#lastModified> "2015-12-21T01:24:55.597Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+   <http://fedora.info/definitions/v4/repository#hasParent> <http://127.0.0.1:8984/rest/dev>;
+   <http://fedora.info/definitions/v4/repository#lastModified> "2016-06-13T13:53:45.008Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
    <http://fedora.info/definitions/v4/repository#lastModifiedBy> "bypassAdmin";
-   <http://fedora.info/definitions/v4/repository#mixinTypes> "ns002:Collection",
-     "fedora:Container",
-     "ns006:Collection",
-     "fedora:Resource";
-   <http://fedora.info/definitions/v4/repository#primaryType> "nt:folder";
+   <http://fedora.info/definitions/v4/repository#numberOfChildren> "0"^^<http://www.w3.org/2001/XMLSchema#long>;
    <http://fedora.info/definitions/v4/repository#writable> true;
    <info:fedora/fedora-system:def/model#hasModel> "Collection" .
 
 <http://127.0.0.1:8984/rest/dev/col-1/fcr:export?format=jcr/xml> <http://purl.org/dc/elements/1.1/format> <http://fedora.info/definitions/v4/repository#jcr/xml> .
 => nil
+
 ```
 
 We've created a new Collection object in the repository.  You can see that it has a URI (Fedora Commons persistence identifier) of 'http://127.0.0.1:8984/rest/dev/col-1' (default username/password  `fedoraAdmin/fedoraAdmin`).  Because you set title, you can see it is also stored in the RDF graph.  We can use those values by calling their accessors.
@@ -106,21 +97,17 @@ Reference: How to retrieve a saved collection?
 col = Collection.find("col-1")
 ```
 
-NOTE: This is useful if you have to take a break from the tutorial and want to get the objects back.  You can't use new twice with the same id.
+*NOTE: This is useful if you have to take a break from the tutorial and want to get the objects back.  You can't use new twice with the same id.*
 
 ### Step 3: In the console, create a bibliographic resource work
 
 Let's create a new BibliographicWork instance. I've shown the expected output after each command:
 
+*NOTE: You can pass in attribute values to the new method and it will assign them to the new work in one step.  You can still set or change attribute values with the dot attribute methods (e.g. abstract). 
+
 ```ruby
-bw = BibliographicWork.new(id: 'work-1')
-=> #<BibliographicWork id: "work-1", title: nil, author: nil, abstract: nil, head_id: nil, tail_id: nil>
-
-bw.title = "The Raven"
-=> "The Raven"
-
-bw.author = "Poe, Edgar Allan"
-=> "Poe, Edgar Allan"
+bw = BibliographicWork.new(id: 'work-1', title: 'The Raven', author: 'Poe, Edgar Allan' )
+=> #<BibliographicWork id: "work-1", head: [], tail: [], title: "The Raven", author: "Poe, Edgar Allan", abstract: nil>
 
 bw.abstract = "A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'."
 => "A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'."
@@ -130,30 +117,20 @@ bw.save
 
 puts bw.resource.dump(:ttl)
 
-<http://127.0.0.1:8984/rest/dev/work-1> a <http://www.w3.org/ns/ldp#RDFSource>,
-     <http://www.w3.org/ns/ldp#Container>,
-     <http://www.jcp.org/jcr/nt/1.0folder>,
-     <http://www.jcp.org/jcr/nt/1.0hierarchyNode>,
-     <http://www.jcp.org/jcr/nt/1.0base>,
-     <http://www.jcp.org/jcr/mix/1.0created>,
-     <http://fedora.info/definitions/v4/repository#Container>,
-     <http://fedora.info/definitions/v4/repository#Resource>,
+<http://127.0.0.1:8984/rest/dev/work-1> a <http://fedora.info/definitions/v4/repository#Container>,
      <http://projecthydra.org/works/models#Work>,
+     <http://fedora.info/definitions/v4/repository#Resource>,
      <http://pcdm.org/models#Object>,
-     <http://www.jcp.org/jcr/mix/1.0lastModified>,
-     <http://www.jcp.org/jcr/mix/1.0referenceable>;
+     <http://www.w3.org/ns/ldp#RDFSource>,
+     <http://www.w3.org/ns/ldp#Container>;
    <http://purl.org/dc/terms/title> "The Raven";
-   <http://fedora.info/definitions/v4/repository#created> "2015-12-21T01:28:00.769Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+   <http://fedora.info/definitions/v4/repository#created> "2016-06-13T14:11:50.749Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
    <http://fedora.info/definitions/v4/repository#createdBy> "bypassAdmin";
    <http://fedora.info/definitions/v4/repository#exportsAs> <http://127.0.0.1:8984/rest/dev/work-1/fcr:export?format=jcr/xml>;
-   <http://fedora.info/definitions/v4/repository#hasParent> <http://127.0.0.1:8984/fedora/rest/dev>;
-   <http://fedora.info/definitions/v4/repository#lastModified> "2015-12-21T01:28:00.769Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+   <http://fedora.info/definitions/v4/repository#hasParent> <http://127.0.0.1:8984/rest/dev>;
+   <http://fedora.info/definitions/v4/repository#lastModified> "2016-06-13T14:11:50.749Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
    <http://fedora.info/definitions/v4/repository#lastModifiedBy> "bypassAdmin";
-   <http://fedora.info/definitions/v4/repository#mixinTypes> "fedora:Container",
-     "fedora:Resource",
-     "ns006:Work",
-     "ns002:Object";
-   <http://fedora.info/definitions/v4/repository#primaryType> "nt:folder";
+   <http://fedora.info/definitions/v4/repository#numberOfChildren> "0"^^<http://www.w3.org/2001/XMLSchema#long>;
    <http://fedora.info/definitions/v4/repository#writable> true;
    <http://purl.org/dc/terms/abstract> "A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'.";
    <http://purl.org/dc/terms/creator> "Poe, Edgar Allan";
@@ -172,6 +149,13 @@ bw.author
 => "Poe, Edgar Allan"
 bw.abstract
 => "A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'."
+```
+
+You can also see the values for all attributes with a single command.
+
+```ruby
+bw.attributes
+=> {"id"=>"work-1", "head"=>[], "tail"=>[], "title"=>"The Raven", "author"=>"Poe, Edgar Allan", "abstract"=>"A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'."}
 ```
 
 Finally we'll get the Fedora URI and the abbreviated version (`id`) of the object:
@@ -205,48 +189,35 @@ Reference: How to retrieve a saved bibliographic resource work?
 bw = BibliographicWork.find("work-1")
 ```
 
-NOTE: This is useful if you have to take a break from the tutorial and want to get the objects back.  You can't use new twice with the same id.
+*NOTE: This is useful if you have to take a break from the tutorial and want to get the objects back.  You can't use new twice with the same id.*
 
 ### Step 4: In the console, create a bibliographic resource file
 
 Let's create a new BibliographicFileSet instance. I've shown the expected output after each command:
 
 ```ruby
-bf = BibliographicFileSet.new(id: 'fileset-1')
-=> #<BibliographicFileSet id: "fileset-1", title: nil, head_id: nil, tail_id: nil>
-
-bf.title = "The Raven pdf"
-=> "The Raven pdf"
+bf = BibliographicFileSet.new(id: 'fileset-1', title: 'The Raven pdf')
+=> #<BibliographicFileSet id: "fileset-1", head: [], tail: [], title: "The Raven pdf">
 
 bf.save
 => true
 
 puts bf.resource.dump(:ttl)
 
-<http://127.0.0.1:8984/rest/dev/fileset-1> a <http://www.w3.org/ns/ldp#RDFSource>,
-     <http://www.w3.org/ns/ldp#Container>,
-     <http://www.jcp.org/jcr/nt/1.0folder>,
-     <http://www.jcp.org/jcr/nt/1.0hierarchyNode>,
-     <http://www.jcp.org/jcr/nt/1.0base>,
-     <http://www.jcp.org/jcr/mix/1.0created>,
-     <http://fedora.info/definitions/v4/repository#Container>,
-     <http://fedora.info/definitions/v4/repository#Resource>,
+<http://127.0.0.1:8984/rest/dev/fileset-1> a <http://fedora.info/definitions/v4/repository#Container>,
      <http://projecthydra.org/works/models#FileSet>,
+     <http://fedora.info/definitions/v4/repository#Resource>,
      <http://pcdm.org/models#Object>,
-     <http://www.jcp.org/jcr/mix/1.0lastModified>,
-     <http://www.jcp.org/jcr/mix/1.0referenceable>;
+     <http://www.w3.org/ns/ldp#RDFSource>,
+     <http://www.w3.org/ns/ldp#Container>;
    <http://purl.org/dc/terms/title> "The Raven pdf";
-   <http://fedora.info/definitions/v4/repository#created> "2015-12-21T01:30:35.223Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+   <http://fedora.info/definitions/v4/repository#created> "2016-06-13T14:16:40.138Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
    <http://fedora.info/definitions/v4/repository#createdBy> "bypassAdmin";
    <http://fedora.info/definitions/v4/repository#exportsAs> <http://127.0.0.1:8984/rest/dev/fileset-1/fcr:export?format=jcr/xml>;
-   <http://fedora.info/definitions/v4/repository#hasParent> <http://127.0.0.1:8984/fedora/rest/dev>;
-   <http://fedora.info/definitions/v4/repository#lastModified> "2015-12-21T01:30:35.223Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+   <http://fedora.info/definitions/v4/repository#hasParent> <http://127.0.0.1:8984/rest/dev>;
+   <http://fedora.info/definitions/v4/repository#lastModified> "2016-06-13T14:16:40.138Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
    <http://fedora.info/definitions/v4/repository#lastModifiedBy> "bypassAdmin";
-   <http://fedora.info/definitions/v4/repository#mixinTypes> "fedora:Container",
-     "fedora:Resource",
-     "ns006:FileSet",
-     "ns002:Object";
-   <http://fedora.info/definitions/v4/repository#primaryType> "nt:folder";
+   <http://fedora.info/definitions/v4/repository#numberOfChildren> "0"^^<http://www.w3.org/2001/XMLSchema#long>;
    <http://fedora.info/definitions/v4/repository#writable> true;
    <info:fedora/fedora-system:def/model#hasModel> "BibliographicFileSet" .
 
@@ -300,12 +271,12 @@ Add a work into a collection and add a file set into a work (all created in prev
 
 ```ruby
 col.members << bw
-=> [#<BibliographicWork id: "work-1", title: "The Raven", author: "Poe, Edgar Allan", abstract: "A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'.", head_id: nil, tail_id: nil>]
+=> [#<BibliographicWork id: "work-1", head: [], tail: [], title: "The Raven", author: "Poe, Edgar Allan", abstract: "A lonely man tries to ease his 'sorrow for the los...">]
 col.save
 => true
 
 bw.members << bf
-=> [#<BibliographicFileSet id: "fileset-1", title: "The Raven pdf", head_id: nil, tail_id: nil>]
+=> [#<BibliographicFileSet id: "fileset-1", head: [], tail: [], title: "The Raven pdf">]
 bw.save
 => true
 ```
@@ -330,20 +301,14 @@ bf.in_works       ### TODO in_works returns []
 Let's build a few additional objects to play around with.
 
 ```ruby
-col2 = Collection.new(id: 'col-2')
-=> #<Collection id: "col-2", title: nil, head_id: nil, tail_id: nil>
-
-col2.title = "Collection 2"
-=> "Collection 2"
+col2 = Collection.new(id: 'col-2', title: 'Collection 2')
+=> #<Collection id: "col-2", head: [], tail: [], title: "Collection 2">
 
 col2.save
 => true
 
-bw2 = BibliographicWork.new(id: 'work-2')
-=> #<BibliographicWork id: "work-2", title: nil, author: nil, abstract: nil, head_id: nil, tail_id: nil>
-
-bw2.title = "Work 2"
-=> "Work 2"
+bw2 = BibliographicWork.new(id: 'work-2', title: 'Work 2')
+=> #<BibliographicWork id: "work-2", head: [], tail: [], title: "Work 2", author: nil, abstract: nil>
 
 bw2.save
 => true
@@ -354,14 +319,16 @@ Add these as members of the Collection.
 ```ruby
 # add a collection as a member of the collection
 col.members << col2
-=> [#<BibliographicWork id: "work-1", head: [], tail: [], title: "The Raven", author: "Poe, Edgar Allan", abstract: "A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'.">, 
-    #<Collection id: "col-2", head: [], tail: [], title: "Collection 2"]
+=> [#<BibliographicWork id: "work-1", head: [], tail: [], title: "The Raven", author: "Poe, Edgar Allan", abstract: "A lonely man tries to ease his 'sorrow for the los...">, 
+    #<Collection id: "col-2", head: [], tail: [], title: "Collection 2">]
+
     
 # add a second work as a member of the collection    
 col.members << bw2
-=> [#<BibliographicWork id: "work-1", head: [], tail: [], title: "The Raven", author: "Poe, Edgar Allan", abstract: "A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'.">, 
+=> [#<BibliographicWork id: "work-1", head: [], tail: [], title: "The Raven", author: "Poe, Edgar Allan", abstract: "A lonely man tries to ease his 'sorrow for the los...">, 
     #<Collection id: "col-2", head: [], tail: [], title: "Collection 2">, 
     #<BibliographicWork id: "work-2", head: [], tail: [], title: "Work 2", author: nil, abstract: nil>]
+
 col.save
 => true
 ```
@@ -371,9 +338,10 @@ You can get just collections or just works from the collection.
 ```ruby
 # get all members
 col.members
-=> [#<BibliographicWork id: "work-1", head: [], tail: [], title: "The Raven", author: "Poe, Edgar Allan", abstract: "A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'.">, 
+=> [#<BibliographicWork id: "work-1", head: [], tail: [], title: "The Raven", author: "Poe, Edgar Allan", abstract: "A lonely man tries to ease his 'sorrow for the los...">, 
     #<Collection id: "col-2", head: [], tail: [], title: "Collection 2">, 
     #<BibliographicWork id: "work-2", head: [], tail: [], title: "Work 2", author: nil, abstract: nil>]
+
 
 # get just collections
 col.collections
@@ -383,6 +351,14 @@ col.collections
 col.works
 => [#<BibliographicWork id: "work-1", head: [], tail: [], title: "The Raven", author: "Poe, Edgar Allan", abstract: "A lonely man tries to ease his 'sorrow for the lost Lenore', by distracting his mind with old books of 'forgotten lore'.">, 
     #<BibliographicWork id: "work-2", head: [], tail: [], title: "Work 2", author: nil, abstract: nil>]
+
+# get which collections a collection is in
+col2.in_collections
+=> [#<Collection id: "col-1", head: [], tail: [], title: "Works by Edgar Allan Poe">]
+
+# what you get if the collection isn't in any other collections
+col.in_collections
+=> []
 ```
 
 ### Step 7: Adding more members to a BibliographWork and getting specific type members.
@@ -390,11 +366,8 @@ col.works
 Let's build another file set to play around with.
 
 ```ruby
-bf2 = BibliographicFileSet.new(id: 'fileset-2')
-=> #<BibliographicFileSet id: "fileset-2", title: nil, head_id: nil, tail_id: nil>
-
-bf2.title = "File Set 2"
-=> "File Set 2"
+bf2 = BibliographicFileSet.new(id: 'fileset-2', title: 'File Set 2')
+=> #<BibliographicFileSet id: "fileset-2", head: [], tail: [], title: "File Set 2">
 
 bf2.save
 => true
@@ -405,14 +378,15 @@ Using the instances created in the previous step and the new file set, add more 
 ```ruby
 # add a work as a member of the work    
 bw.members << bw2
-=> [#<BibliographicFileSet id: "fileset-1", title: "The Raven pdf", head_id: nil, tail_id: nil>,
+=> [#<BibliographicFileSet id: "fileset-1", head: [], tail: [], title: "The Raven pdf">, 
     #<BibliographicWork id: "work-2", head: [], tail: [], title: "Work 2", author: nil, abstract: nil>]
 
 # add a second file set as a member of the work    
 bw.members << bf2
-=> [#<BibliographicFileSet id: "fileset-1", title: "The Raven pdf", head_id: nil, tail_id: nil>,
-    #<BibliographicWork id: "work-2", head: [], tail: [], title: "Work 2", author: nil, abstract: nil>,
-    #<BibliographicFileSet id: "fileset-2", title: "File Set 2", head_id: nil, tail_id: nil>,]
+=> [#<BibliographicFileSet id: "fileset-1", head: [], tail: [], title: "The Raven pdf">, 
+    #<BibliographicWork id: "work-2", head: [], tail: [], title: "Work 2", author: nil, abstract: nil>, 
+    #<BibliographicFileSet id: "fileset-2", head: [], tail: [], title: "File Set 2">]
+
 bw.save
 => true
 ```
@@ -422,9 +396,9 @@ You can get just works or just file sets that are members of a work.
 ```ruby
 # get all members
 bw.members
-=> [#<BibliographicFileSet id: "fileset-1", title: "The Raven pdf", head_id: nil, tail_id: nil>,
-    #<BibliographicWork id: "work-2", head: [], tail: [], title: "Work 2", author: nil, abstract: nil>,
-    #<BibliographicFileSet id: "fileset-2", title: "File Set 2", head_id: nil, tail_id: nil>,]
+=> [#<BibliographicFileSet id: "fileset-1", head: [], tail: [], title: "The Raven pdf">, 
+    #<BibliographicWork id: "work-2", head: [], tail: [], title: "Work 2", author: nil, abstract: nil>, 
+    #<BibliographicFileSet id: "fileset-2", head: [], tail: [], title: "File Set 2">]
 
 # get just works
 bw.works
@@ -432,8 +406,8 @@ bw.works
 
 # get just file sets
 bw.file_sets
-=> [#<BibliographicFileSet id: "fileset-1", title: "The Raven pdf", head_id: nil, tail_id: nil>,
-    #<BibliographicFileSet id: "fileset-2", title: "File Set 2", head_id: nil, tail_id: nil>,]
+=> [#<BibliographicFileSet id: "fileset-1", head: [], tail: [], title: "The Raven pdf">, 
+    #<BibliographicFileSet id: "fileset-2", head: [], tail: [], title: "File Set 2">]
 ```
 
 There are other methods that can be used to manipulate and retrieve members.  See [[Aggregations API Documentation]] for more information.
