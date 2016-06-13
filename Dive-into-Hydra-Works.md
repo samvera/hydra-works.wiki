@@ -3,9 +3,9 @@
 
 ![warning](https://raw.githubusercontent.com/wiki/projecthydra-labs/hydra-works/images/warning.jpg) **Warning:** The Hydra:Works API is under active development.  It may have changed since the last update to this tutorial.
 
-Last Update: 2016-02-21
+Last Update: 2016-06-13
 
-Being Tested now with latest gems.  The Last Update date will change when testing is complete.
+All base lessons are confirmed operational.  The Bonus lessons have not been tested with the latest gems.
 
 ***
 
@@ -16,7 +16,7 @@ gem 'hydra', '10.0.0'
 gem 'hydra-works', '0.12.0'
 ```
 
-At 2016-02-21, the gems tested were...
+At 2016-02-21, the gems tested were...  NOTE: There may be issues with the Bonus lessons as they have not been tested with the latest gems.
 
 ```
 gem 'hydra', '9.1.0'
