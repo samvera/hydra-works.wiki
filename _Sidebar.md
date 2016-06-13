@@ -8,8 +8,9 @@
  * [[Lesson: Create instances of Hydra-Works models]]
  * [[Lesson: Explore Objects in Fedora and Solr]]
  * [[Lesson: Make Blacklight Return Search Results]]
- * [[Lesson: Add pages to a bibliographic work]]
- * [[Lesson: Add attached files]]
- * [[Lesson: Generate Rails Scaffolding for Creating and Editing]]
+ * BONUS Lessons
+   * [[Lesson: Add pages to a bibliographic work]]
+   * [[Lesson: Add attached files]]
+   * [[Lesson: Generate Rails Scaffolding for Creating and Editing]]
 * [[Aggregations API Documentation]]
 * [Application Profile](https://github.com/duraspace/pcdm/wiki)
