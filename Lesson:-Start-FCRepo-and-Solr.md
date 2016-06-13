@@ -11,18 +11,11 @@ For developer environments, we have created a `solr_wrapper` and `fcrepo_wrapper
 **TIP** *DO NOT* use `solr_wrapper` or `fcrepo_wrapper` for production installations.
 >
 
-# Install fcrepo_wrapper and solr_wrapper Gems
+# Steps
 
-### Step 1: Install fcrepo_wrapper
-```
-gem install fcrepo_wrapper
-```
+Run fcrepo_wrapper and solr_wrapper
 
-### Step 2: Install solr_wrapper
-```
-gem install solr_wrapper
-```
-# Using FCRepo and Solr
+*NOTE: fcrepo_wrapper and solr_wrapper gems were included in your demo app by the hydra gem.*
 
 >
 **TIP** Running solr_wrapper in a tmux panel can silently fail. Use a separate new terminal window, or install https://github.com/ChrisJohnsen/tmux-MacOSX-pasteboard for Mac OSX.

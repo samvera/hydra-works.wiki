@@ -15,8 +15,8 @@ Hydra builds on and extends the features provided by Blacklight, the hydra gener
 Open up `Gemfile` in your editor.   We're going to add the following lines after the `source` line:
 
 ```ruby
-gem 'hydra', '9.1.0'
-gem 'hydra-works', '0.7.0'
+gem 'hydra', '10.0.0'
+gem 'hydra-works', '0.12.0'
 ```
 
 This includes the hydra-gem and hydra-works gems in our application.  Bundler will then ensure that the hydra-head, blacklight, active-fedora and other gems required by hydra get included (required) correctly.
