@@ -15,7 +15,7 @@ Hydra builds on and extends the features provided by Blacklight, the hydra gener
 Open up `Gemfile` in your editor.   We're going to add the following lines after the `source` line:
 
 ```ruby
-gem 'hydra', '10.0.0'
+gem 'hydra', '10.0.1'
 gem 'hydra-works', '0.12.0'
 ```
 
