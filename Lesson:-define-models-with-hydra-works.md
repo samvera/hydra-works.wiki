@@ -58,7 +58,7 @@ class BibliographicWork < ActiveFedora::Base
 end
 ```
 
-This class extends from ActiveFedora::Base the abstract class which all ActiveFedora models should descend.  It includes Hydra::Works::WorkBehavior to use the Hydra::Works behaviors for generic works.  The code says, create one property called title, which will be expressed in RDF using the Dublin Core RDF title predicate.  Since multiple is set to false, there may only be one title on each BibliographicWork.   Author and abstract are similar, except they uses the Dublin Core RDF 'creator' and 'abstract' predicates, respectively.
+This class also extends from ActiveFedora::Base, the abstract class from which all ActiveFedora models should descend.  It includes Hydra::Works::WorkBehavior to use the Hydra::Works behaviors for generic works.  The code says, create one property called title, which will be expressed in RDF using the Dublin Core RDF title predicate.  Since multiple is set to false, there may only be one title on each BibliographicWork.   Author and abstract are similar, except they uses the Dublin Core RDF 'creator' and 'abstract' predicates, respectively.
 
 ### Step 3: Create a BibliographicFileSet model
 Create a new file at `app/models/bibliographic_file_set.rb`. We'll paste in this code:
