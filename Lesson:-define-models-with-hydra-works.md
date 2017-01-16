@@ -70,7 +70,7 @@ class BibliographicFileSet < ActiveFedora::Base
 end
 ```
 
-This class extends from ActiveFedora::Base the abstract class which all ActiveFedora models should descend.  It includes Hydra::Works::FileSetBehavior to use the Hydra::Works behaviors for file sets.  The code says, create one property called title, which will be expressed in RDF using the Dublin Core RDF title predicate.  Since multiple is set to false, there may only be one title on each BibliographicFileSet.
+This class also extends from ActiveFedora::Base, the abstract class from which all ActiveFedora models should descend.  It includes Hydra::Works::FileSetBehavior to use the Hydra::Works behaviors for file sets.  The code says, create one property called title, which will be expressed in RDF using the Dublin Core RDF title predicate.  Since multiple is set to false, there may only be one title on each BibliographicFileSet.
 
 ### Step 4: Commit your changes
 
