@@ -17,7 +17,7 @@ We are going to define models using Hydra::Works which extends the concepts of H
 
 ### Hydra-Works
 
-**works-collection** is a pcdm-collection that can have collections and/or works as members.  It is used to organization.
+**works-collection** is a pcdm-collection that can have collections and/or works as members.  It is used for organization.
 
 **work** is a pcdm-object that can have works and/or file sets as members.  A work does not have files representing the work.  Each file of the work is added as a separate file set.
 
