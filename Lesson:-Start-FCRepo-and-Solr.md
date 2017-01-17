@@ -44,6 +44,8 @@ You can check to see if Solr is started by going to [[http://localhost:8983/]]
 
 *NOTE: There are additional parameters that control how solr_wrapper is started, including specifying where to start solr and store the index.*  See [solr_wrapper](https://github.com/cbeer/solr_wrapper#solrwrapper) documentation for more details.*
 
+*NOTE: If you leave the tutorial and come back, restart solr with the same command, but remove the --collection-name flag. Otherwise, it will try to create a collection called hydra-development, find that it already exists, and throw an error.* 
+
 ### Step 2: Start FCRepo
 Open a new terminal window and type:
 
