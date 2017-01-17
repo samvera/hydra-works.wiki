@@ -4,7 +4,7 @@
 
 # Explanation
 
-So far, we've only added metadata to our objects.  Let's attach a file that has some content to it.  For example, for our BibliographicFileSet model, this could be a image of the bibliographic resource's cover or a pdf of the bibliographic resource's content, or for the PageFileSet model, an image or pdf of a single page.
+So far, we've only added metadata to our objects.  Let's attach a file that has some content to it.  For example, for our BibliographicFileSet model, this could be an image of the bibliographic resource's cover or a pdf of the bibliographic resource's content, or for the PageFileSet model, an image or pdf of a single page.
 
 In this case, we'll add a file where we can store a pdf of a page.
 
