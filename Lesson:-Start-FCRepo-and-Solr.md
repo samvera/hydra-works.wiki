@@ -27,6 +27,18 @@ Open a new terminal window and type:
 cd <hydra-demo app path>
 solr_wrapper -d solr/config/ --collection_name hydra-development
 ```
+You may get 404 errors while starting Solr, which looks something like this:
+
+```
+Starting Solr 6.0.1 on port 8983 ...                                                                                                    .../.rbenv/versions/2.3.1/lib/ruby/2.3.0/open-uri.rb:359:in `open_http': 404 Not Found (OpenURI::HTTPError)% ( ETA: ??:??:?? )
+	from .../.rbenv/versions/2.3.1/lib/ruby/2.3.0/open-uri.rb:737:in `buffer_open'
+```
+
+This is due to Solr archiving older versions of their software to a different location on their website. To get around this, you can tell `solr_wrapper` to use the most recent version of Solr. First, go to the [Solr website](https://lucene.apache.org/solr/) and determine what the latest version number is. Then pass that version number to  `solr_wrapper` as an additional parameter to the above command. If the current version is 6.3.0, the command will now look like this:
+
+```
+solr_wrapper -d solr/config/ --collection_name hydra-development --version 6.3.0
+```
 
 You can check to see if Solr is started by going to [[http://localhost:8983/]]
 
