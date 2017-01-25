@@ -39,7 +39,7 @@ Pre-PCDM and Hydra-Works, you had to explicitly define a relationship between th
 Start the `rails console` and let's create a page.
 
 ```ruby
-pf1 = PageFileSet.new("page-1")
+pf1 = PageFileSet.new(id: "page-1")
 => #<PageFileSet id: "page-1", page_number: nil, text: nil, head_id: nil, tail_id: nil>
 
 pf1.page_number = 1
