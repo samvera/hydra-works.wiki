@@ -140,7 +140,7 @@ def page?
 end
 ```
 
-It is also necessary to add the same method to all file sets that can be members of BibliographicWork.  So also add this method to `app/models/bibliographic_file_set.rb` AND `app/models/bibliographic_work.rb`.  NOTE: the method returns false to identify that this class is NOT a page.
+It is also necessary to add the same method to all file sets that can be members of BibliographicWork, so also add this method to `app/models/bibliographic_file_set.rb` AND `app/models/bibliographic_work.rb`.  NOTE: the method returns false to identify that this class is NOT a page.
 
 ```ruby
 def page?
