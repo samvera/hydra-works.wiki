@@ -7,7 +7,7 @@ This tutorial is tested to work with the following versions of [hydra](https://g
 
 ```
 gem 'hydra', '11.0.0'
-gem 'hydra-works', '0.12.0'
+gem 'hydra-works', '0.15.0'
 ```
 
 _Please update this wiki to reflect any other versions that have been tested._
