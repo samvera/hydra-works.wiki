@@ -16,7 +16,7 @@ We'll also initialize our Git repository in this lesson so we can track incremen
 
 ### Step 1: Create a new rails application
 
-Once you have installed a suitable rails gem (4.x releases work best for this tutorial), begin by using it to generate a new rails application.  You can choose any name for your application.  In this tutorial we are calling it hydra-works-demo 
+Once you have installed a suitable rails gem (5.0.x releases work best for this tutorial), begin by using it to generate a new rails application.  You can choose any name for your application.  In this tutorial we are calling it hydra-works-demo 
 
 ```text
 rails new hydra-works-demo
