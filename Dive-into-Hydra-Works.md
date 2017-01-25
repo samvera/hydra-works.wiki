@@ -3,24 +3,11 @@
 
 ![warning](https://raw.githubusercontent.com/wiki/projecthydra-labs/hydra-works/images/warning.jpg) **Warning:** The Hydra:Works API is under active development.  It may have changed since the last update to this tutorial.
 
-Last Update: 2016-06-13
-
-All base lessons are confirmed operational.  The Bonus lessons have not been tested with the latest gems.
-
-***
-
 This tutorial is tested to work with the following versions of [hydra](https://github.com/projecthydra/hydra/) and [hydra works](https://github.com/projecthydra-labs/hydra-works)
 
 ```
-gem 'hydra', '10.0.0'
+gem 'hydra', '11.0.0'
 gem 'hydra-works', '0.12.0'
-```
-
-At 2016-02-21, the gems tested were...  NOTE: There may be issues with the Bonus lessons as they have not been tested with the latest gems.
-
-```
-gem 'hydra', '9.1.0'
-gem 'hydra-works', '0.7.0'
 ```
 
 _Please update this wiki to reflect any other versions that have been tested._
@@ -37,7 +24,7 @@ The tutorial also mentions using [Ruby Version Manager](http://rvm.io), a.k.a RV
 Your system should have the following installed to successfully complete this tutorial:
 + [Ruby](http://www.ruby-lang.org/en/) >= 2.1
 + [Rubygems](http://rubygems.org/) >= 2.2.3
-+ [Rails](http://rubyonrails.org/)  ~> 4.2
++ [Rails](http://rubyonrails.org/)  ~> 5.0.1
 + [git](http://git-scm.com/)
 + [Java](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) Development Kit >= 8  
 
