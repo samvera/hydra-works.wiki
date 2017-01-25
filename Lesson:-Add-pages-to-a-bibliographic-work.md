@@ -68,7 +68,7 @@ bw.members << pf1
 For fun, let's create another page so we can have more than one page to play around with.
 
 ```ruby
-pf2 = PageFileSet.new("page-2")
+pf2 = PageFileSet.new(id: "page-2")
 => #<PageFileSet id: "page-2", page_number: nil, text: nil, head_id: nil, tail_id: nil>
 
 pf2.page_number = 2
