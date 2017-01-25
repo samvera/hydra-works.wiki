@@ -160,7 +160,7 @@ bw.pages
 => [#<PageFileSet id: "page-1", page_number: 1, text: "Once upon a midnight dreary...", head_id: nil, tail_id: nil>, #<PageFileSet id: "page-2", page_number: 2, text: "The End", head_id: nil, tail_id: nil>]
 ```
 
-NOTE: At the 12-20-2015 update, `bw.pages` threw an error "(Object doesn't support #inspect)".  `### TODO Look into this error to determine if filters are still supported.`
+NOTE: At the 12-20-2015 update (and still on 1-25-2017), `bw.pages` threw an error "(Object doesn't support #inspect)".  `### TODO Look into this error to determine if filters are still supported.`
 
 You can side-step the "Object doesn't support #inspect" error by issuing `bw.pages.to_s` in the console. This shows that `pages` is in fact an `ActiveFedora::Associations::CollectionProxy` object:
 
