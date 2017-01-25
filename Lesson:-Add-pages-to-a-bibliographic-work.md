@@ -106,8 +106,6 @@ Hmmm, that returns the bibliographic resource file and all the page files.  Can 
 
 ### Step 4: Use filters to return only pages
 
-![warning](https://raw.githubusercontent.com/wiki/projecthydra-labs/hydra-works/images/warning.jpg) **Warning:**  At the last update (02-21-2016), this section on filtering does not seem to be working.
-
 Let's add a filter to the BibliographicWork that understands pages.  Add the filters_association line between the include of WorkBehavior and the property statements. 
 
 ```
@@ -142,7 +140,7 @@ def page?
 end
 ```
 
-At this time, it is also necessary to add the same method to all file sets that can be members of BibliographicWork.  So also add this method to `app/models/bibliographic_file_set.rb`.  NOTE: In `bibliographic_file_set.rb`, the method returns false to identify that this class is NOT a page.
+It is also necessary to add the same method to all file sets that can be members of BibliographicWork.  So also add this method to `app/models/bibliographic_file_set.rb` AND `app/models/bibliographic_work.rb`.  NOTE: the method returns false to identify that this class is NOT a page.
 
 ```ruby
 def page?
@@ -158,22 +156,6 @@ bw = BibliographicWork.find("work-1")
  
 bw.pages
 => [#<PageFileSet id: "page-1", page_number: 1, text: "Once upon a midnight dreary...", head_id: nil, tail_id: nil>, #<PageFileSet id: "page-2", page_number: 2, text: "The End", head_id: nil, tail_id: nil>]
-```
-
-NOTE: At the 12-20-2015 update (and still on 1-25-2017), `bw.pages` threw an error "(Object doesn't support #inspect)".  `### TODO Look into this error to determine if filters are still supported.`
-
-You can side-step the "Object doesn't support #inspect" error by issuing `bw.pages.to_s` in the console. This shows that `pages` is in fact an `ActiveFedora::Associations::CollectionProxy` object:
-
-```ruby
-bw.pages.to_s
-=> "#<ActiveFedora::Associations::CollectionProxy:0x007f7ff22557c8>" 
-```
-
-Declare a `page?` method in the `BibliographicWork` class and have it return `false`. After this you can access the `pages` collection as you would expect:
-
-```ruby
-bw.pages[0]
-=> #<PageFileSet id: "page-1", head: [], tail: [], page_number: 1, text: "the first page">
 ```
 
 ### Step 4: How does this look in Fedora?
