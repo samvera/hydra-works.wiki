@@ -120,13 +120,13 @@ such that BibliographicWork model at `app/models/bibliographic_work.rb` now look
 class BibliographicWork < ActiveFedora::Base
   include Hydra::Works::WorkBehavior
   filters_association :members, as: :pages, condition: :page?
-  property :title, predicate: ::RDF::DC.title, multiple: false do |index|
+  property :title, predicate: ::RDF::Vocab::DC.title, multiple: false do |index|
     index.as :stored_searchable
   end
-  property :author, predicate: ::RDF::DC.creator, multiple: false do |index|
+  property :author, predicate: ::RDF::Vocab::DC.creator, multiple: false do |index|
     index.as :stored_searchable
   end
-  property :abstract, predicate: ::RDF::DC.abstract, multiple: false do |index|
+  property :abstract, predicate: ::RDF::Vocab::DC.abstract, multiple: false do |index|
     index.as :stored_searchable
   end
 end
