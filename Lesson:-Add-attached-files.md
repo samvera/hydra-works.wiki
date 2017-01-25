@@ -73,9 +73,12 @@ f1.mime_type = 'application/pdf'
 
 pf1.files.first.mime_type
 => "application/pdf"
+
 ```
 
 ### Step 4: Generate standard derivatives
+
+NOTE: Could not get this running in 1-25-2017 (Hydra 11) update to this tutorial.
 
 There are dependencies that have to be installed prior to being able to generate a thumbnail.  See [hydra-derivatives](https://github.com/projecthydra/hydra-derivatives) for the dependency list and other useful information on working with the hydra-derivatives gem.
 
