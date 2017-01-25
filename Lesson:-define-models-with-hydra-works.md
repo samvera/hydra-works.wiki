@@ -38,7 +38,7 @@ Create a new file at `app/models/collection.rb`. We'll paste in this code:
 ```ruby
 class Collection < ActiveFedora::Base
   include Hydra::Works::CollectionBehavior
-  property :title, predicate: ::RDF::DC.title, multiple: false
+  property :title, predicate: ::RDF::Vocab::DC.title, multiple: false
 end
 ```
 
@@ -52,9 +52,9 @@ Create a new file at `app/models/bibliographic_work.rb`. We'll paste in this cod
 ```ruby
 class BibliographicWork < ActiveFedora::Base
   include Hydra::Works::WorkBehavior
-  property :title, predicate: ::RDF::DC.title, multiple: false
-  property :author, predicate: ::RDF::DC.creator, multiple: false
-  property :abstract, predicate: ::RDF::DC.abstract, multiple: false
+  property :title, predicate: ::RDF::Vocab::DC.title, multiple: false
+  property :author, predicate: ::RDF::Vocab::DC.creator, multiple: false
+  property :abstract, predicate: ::RDF::Vocab::DC.abstract, multiple: false
 end
 ```
 
@@ -66,7 +66,7 @@ Create a new file at `app/models/bibliographic_file_set.rb`. We'll paste in this
 ```ruby
 class BibliographicFileSet < ActiveFedora::Base
   include Hydra::Works::FileSetBehavior
-  property :title, predicate: ::RDF::DC.title, multiple: false
+  property :title, predicate: ::RDF::Vocab::DC.title, multiple: false
 end
 ```
 
